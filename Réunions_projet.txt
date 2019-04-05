@@ -1,0 +1,38 @@
+									Réunion du Mardi 02.04.19
+
+Bilan avancement
+
+Terminé
+
+Bête à cornes
+Besoin fonctionnels & non fonctionnels
+
+Terminé
+
+Contraintes 
+Exclusions
+Diagrammes :
+	- tâches
+	- responsablités
+
+
+En cours
+
+Maquette :
+	Etape 1 : affichage de la carte (avec cercles de couleur qui symbolisent les panneaux publicitaires)
+	Etape 2 : fenêtre d'infos sous forme de bulle qui apparaît au survol de la souris
+	Etaps 3 : quand on clique sur un panneau (représenté par un cercle de couleur) --> une fenêtre apparait sur le côté de la carte avec des infos complémentaires
+
+Acteurs et principaux risques
+
+Matrice RACI
+
+
+A faire 
+
+Diagramme de PERT et GANTT
+
+
+Questions :
+
+Prise en compte des clients (clients des mairies et des publicistes) des clients dans la bête à cornes (à qui ça sert) ?
