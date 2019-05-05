@@ -9,10 +9,8 @@ import javafx.stage.Screen;
 public class Map extends Pane {
     private double startPosX, startPosY, offsetX, offsetY = 0;
     private ImageView imageView;
-    private Image mapImage;
 
     public Map(Image mapImage) {
-        this.mapImage = mapImage;
         imageView = new ImageView(mapImage);
         this.getChildren().add(imageView);
 
@@ -21,45 +19,47 @@ public class Map extends Pane {
         double screenWidth = screenBounds.getWidth();
         double screenHeight = screenBounds.getHeight();
 
-        //Set map container width and height
+        //Set map container width and height TODO: calculate the right size that the pane must have
         this.setWidth(screenWidth + (screenWidth - mapImage.getWidth() * 2));
         this.setHeight(screenHeight + (screenHeight - mapImage.getHeight() * 2));
-        this.setLayoutX(screenWidth - (this.getWidth() / 2));
-        this.setLayoutY(screenHeight + (this.getHeight() / 2));
 
         this.getStyleClass().add("container");
         System.out.println(getWidth());
         System.out.println(getHeight());
-        System.out.println(getLayoutX());
-        System.out.println(getLayoutY());
-
-        imageView.setLayoutX(0 - this.getLayoutX());
-        imageView.setLayoutY(0 - this.getLayoutY());
         handleDrag();
     }
 
     public void handleDrag() {
-        this.setOnMousePressed(mouseEvent -> {
+        imageView.setOnMousePressed(mouseEvent -> {
             startPosX = mouseEvent.getSceneX();
             startPosY = mouseEvent.getSceneY();
             mouseEvent.consume();
         });
 
-        this.setOnMouseDragged(mouseEvent -> {
+        imageView.setOnMouseDragged(mouseEvent -> {
             offsetX = mouseEvent.getSceneX() - startPosX;
             offsetY = mouseEvent.getSceneY() - startPosY;
 
-            this.setLayoutX(offsetX + this.getLayoutX());
-            this.setLayoutY(offsetY + this.getLayoutY());
+            imageView.setLayoutX(offsetX + imageView.getLayoutX());
+            imageView.setLayoutY(offsetY + imageView.getLayoutY());
 
             startPosX = mouseEvent.getSceneX();
             startPosY = mouseEvent.getSceneY();
+
+            //Verify if the image is going out of the pane. If so, put it back in
+            if (imageView.getLayoutX() <= this.getLayoutX()) {
+                imageView.setLayoutX(this.getLayoutX());
+            } else if (imageView.getLayoutX() >= this.getLayoutX() + this.getWidth()) {
+                imageView.setLayoutX(this.getLayoutX() + this.getWidth());
+            }
+
+            if (imageView.getLayoutY() <= this.getLayoutY()) {
+                imageView.setLayoutY(this.getLayoutY());
+            } else if (imageView.getLayoutY() >= this.getLayoutY() + this.getHeight()) {
+                imageView.setLayoutY(this.getLayoutY() + this.getHeight());
+            }
+
             mouseEvent.consume();
         });
-    }
-
-    public void setImageMap(Image mapImage) {
-        this.mapImage = mapImage;
-        this.imageView.setImage(mapImage);
     }
 }
