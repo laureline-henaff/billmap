@@ -40,4 +40,6 @@ public class BillboardMenu extends Pane {
         //Remove this menu when it has finished hiding itself
         timeline.setOnFinished(event -> ((AnchorPane) getParent()).getChildren().remove(this));
     }
+
+
 }

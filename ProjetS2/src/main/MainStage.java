@@ -14,8 +14,6 @@ import javafx.stage.Stage;
 import nodes.BillboardMenu;
 import nodes.Map;
 
-import java.util.function.Predicate;
-
 public class MainStage extends Stage {
     private Scene scene;
     private AnchorPane root;
@@ -46,7 +44,7 @@ public class MainStage extends Stage {
             //Delete the menu showing a billboard if there is one existing
             if (event.getTarget() instanceof Map || event.getTarget() instanceof ImageView) {
                 for (Node n : root.getChildren()) {
-                    if(n instanceof BillboardMenu) {
+                    if (n instanceof BillboardMenu) {
                         ((BillboardMenu) n).playHideAnim();
                         //root.getChildren().remove(n);
                     }

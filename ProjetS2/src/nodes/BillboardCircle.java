@@ -6,8 +6,6 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import main.Billboard;
 
-import java.util.concurrent.TimeUnit;
-
 /**
  * Class to display a billboard on a map
  *
@@ -49,11 +47,11 @@ public class BillboardCircle extends Circle {
     private void handleClicks() {
         this.setOnMouseClicked(mouseEvent -> {
             AnchorPane root = (AnchorPane) getScene().getRoot();
+            //If the menu is displayed
             if (root.getChildren().contains(menu)) {
                 menu.playHideAnim();
-            } else {
+            } else { //If there is no menu displayed
                 menu = new BillboardMenu(billboard);
-                menu.setPrefHeight(500);
                 menu.setPrefWidth(100);
                 root.getChildren().add(menu);
                 AnchorPane.setBottomAnchor(menu, 0.0);
