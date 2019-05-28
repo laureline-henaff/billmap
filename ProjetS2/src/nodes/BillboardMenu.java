@@ -33,6 +33,8 @@ public class BillboardMenu extends Pane {
 
     public void playHideAnim() {
         KeyValue keyValue = new KeyValue(this.layoutXProperty(), getScene().getWidth());
+        System.out.println(layoutXProperty());
+        System.out.println(getScene().getWidth());
         KeyFrame keyFrame = new KeyFrame(Duration.millis(500), keyValue);
         Timeline timeline = new Timeline(keyFrame);
         timeline.play();

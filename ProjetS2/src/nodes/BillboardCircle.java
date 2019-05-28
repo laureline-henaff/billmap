@@ -56,7 +56,7 @@ public class BillboardCircle extends Circle {
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
-                //root.getChildren().remove(menu);
+                root.getChildren().remove(menu);
             } else {
                 menu = new BillboardMenu(billboard);
                 menu.setPrefHeight(500);
