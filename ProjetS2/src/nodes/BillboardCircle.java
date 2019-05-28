@@ -51,12 +51,6 @@ public class BillboardCircle extends Circle {
             AnchorPane root = (AnchorPane) getScene().getRoot();
             if (root.getChildren().contains(menu)) {
                 menu.playHideAnim();
-                try {
-                    TimeUnit.MILLISECONDS.sleep(500);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-                root.getChildren().remove(menu);
             } else {
                 menu = new BillboardMenu(billboard);
                 menu.setPrefHeight(500);

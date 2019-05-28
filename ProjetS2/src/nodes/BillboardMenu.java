@@ -4,6 +4,7 @@ import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
 import javafx.scene.control.Label;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.util.Duration;
 import main.Billboard;
@@ -38,5 +39,6 @@ public class BillboardMenu extends Pane {
         KeyFrame keyFrame = new KeyFrame(Duration.millis(500), keyValue);
         Timeline timeline = new Timeline(keyFrame);
         timeline.play();
+        timeline.setOnFinished(event -> ((AnchorPane) getParent()).getChildren().remove(this));
     }
 }
