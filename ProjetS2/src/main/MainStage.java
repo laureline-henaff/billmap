@@ -1,14 +1,20 @@
 package main;
 
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.MenuItem;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import nodes.BillboardMenu;
+import nodes.Map;
+
+import java.util.function.Predicate;
 
 public class MainStage extends Stage {
     private Scene scene;
@@ -37,6 +43,16 @@ public class MainStage extends Stage {
             //Hide the menu in case it is already showed
             rightClickMenu.hide();
 
+            //Delete the menu showing a billboard if there is one existing
+            if (event.getTarget() instanceof Map || event.getTarget() instanceof ImageView) {
+                for (Node n : root.getChildren()) {
+                    if(n instanceof BillboardMenu) {
+                        ((BillboardMenu) n).playHideAnim();
+                        //root.getChildren().remove(n);
+                    }
+                }
+            }
+
             //Detect right clicks
             if (event.getButton() == MouseButton.SECONDARY) {
                 rightClickMenu.show(root, event.getScreenX(), event.getScreenY());
@@ -44,20 +60,20 @@ public class MainStage extends Stage {
             event.consume();
         });
 
-        //Detect scrolling on map and zoom TODO: handle this
-        root.setOnScroll(event -> {
-            double mapCenterX = map.getWidth() / 2;
-            double mapCenterY = map.getHeight() / 2;
-        });
-
         menuBar.toFront();
+        Billboard b = new Billboard(50);
+        b.setAvailable(1);
+        map.addBillboard(b);
     }
 
+    /**
+     * Set the content of the menu bar of the top
+     */
     private void setMenuBar() {
         menuBar = new MenuBar();
-        Menu fileMenu = new Menu("file");
+        Menu fileMenu = new Menu("File");
         fileMenu.getItems().add(new MenuItem("Close"));
-        Menu editMenu = new Menu("edit");
+        Menu editMenu = new Menu("Edit");
         editMenu.getItems().add(new MenuItem("Delete"));
         menuBar.getMenus().addAll(fileMenu, editMenu);
 
@@ -67,11 +83,15 @@ public class MainStage extends Stage {
         AnchorPane.setTopAnchor(menuBar, 0.0);
     }
 
+    /**
+     * Initialize the map
+     */
     private void initMap() {
         //Set image for the map
-        Image mapImage = new Image("file:res/drawable/mapEx.jpg");
+        Image mapImage = new Image("file:res/drawable/mapEx.png");
         map = new Map(mapImage);
         root.getChildren().add(map);
+        map.setLayoutY(11);
     }
 
     private void populateRightClickMenu() {
