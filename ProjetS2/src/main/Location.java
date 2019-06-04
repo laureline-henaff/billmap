@@ -4,22 +4,22 @@ import java.util.Date;
 
 public class Location {
 
-	private String descriptionContenu;
+	private  String  descriptionContenu;
 	private Date dateDebut;
 	private Date dateFin;
 	private Double montantFacture;
-	private boolean renouvelable;
+	private boolean renouvellable;
 	private int nbTrancheReserve; // il s'agit du nombre de trancheDureeLocation reserve
 	private Client client;
 	private Billboard panneau;
 	
-	public Location(Client client, Billboard panneau, int nbTrancheReserve, String descriptionContenu){
+	public Location(Client cleint, Billboard panneau, int nbTrancheReserve, Double tarif, String  descriptionContenu){
 		this.client = client;
 		this.panneau = panneau;
 		this.nbTrancheReserve = nbTrancheReserve;
 		this.descriptionContenu = descriptionContenu;
 		this.dateDebut = new Date();
-		//this.montantFacture = calculerMontantFacture(this.nbTrancheReserve, tarif);
+		this.montantFacture = calculerMontantFacture(this.nbTrancheReserve, tarif);
 		
 	}
 	
