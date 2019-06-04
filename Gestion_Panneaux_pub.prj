@@ -188,7 +188,7 @@ format 217
        end
     end
 
-    usecase 128861 "Réserver panneaux"
+    usecase 128861 "Rserver panneaux"
       
       usecasediagramsettings end
       
