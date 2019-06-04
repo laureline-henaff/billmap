@@ -1,6 +1,6 @@
 package main;
 
-//import java.util.Collection;
+import java.util.ArrayList;
 
 public class Client 
 {
@@ -10,7 +10,7 @@ public class Client
 	private String adresse;
 	private String mail;
 	private String telephone;
-	private Collection<Panneau> collec;
+	private ArrayList<Panneau> panneaux;
 	public Client(String nom,String adr, String mal,String tel)
 	{
 		this.numID++;
@@ -47,11 +47,11 @@ public class Client
 	public String getTelephone() {
 		return telephone;
 	}
-	public Collection<Panneau> getCollec() {
-		return collec;
+	public ArrayList<Panneau> getPanneaux() {
+		return panneaux;
 	}
-	public void setCollec(Collection<Panneau> collec) {
-		this.collec = collec;
+	public void setCollec(ArrayList<Panneau> collec) {
+		this.panneaux = collec;
 	}
 	public void setTelephone(String telephone) {
 		this.telephone = telephone;
