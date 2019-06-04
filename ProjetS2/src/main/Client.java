@@ -10,7 +10,7 @@ public class Client
 	private String adresse;
 	private String mail;
 	private String telephone;
-	private ArrayList<Billboard> panneaux;
+	private ArrayList<Billboard> billboards;
 	public Client(String nom,String adr, String mal,String tel)
 	{
 		this.numID++;
@@ -47,11 +47,11 @@ public class Client
 	public String getTelephone() {
 		return telephone;
 	}
-	public ArrayList<Billboard> getPanneaux() {
-		return panneaux;
+	public ArrayList<Billboard> getBillboards() {
+		return billboards;
 	}
-	public void setCollec(ArrayList<Billboard> collec) {
-		this.panneaux = collec;
+	public void setBillboards(ArrayList<Billboard> billboards) {
+		this.billboards = billboards;
 	}
 	public void setTelephone(String telephone) {
 		this.telephone = telephone;
