@@ -16,7 +16,7 @@ import nodes.MapNode;
 import java.io.File;
 import java.util.Optional;
 
-public class MainStage extends Stage {
+public class MainStage extends Stage implements Displayable {
     private Scene scene;
     private AnchorPane root;
     private MapNode mapNode;
@@ -26,10 +26,10 @@ public class MainStage extends Stage {
 
     public MainStage() {
         root = new AnchorPane();
-        this.setTitle("Gestion de panneaux publicitaires");
+        this.setTitle(strings.getString("title"));
         scene = new Scene(root);
         this.setScene(scene);
-        this.getIcons().add(new Image("file:res/drawable/icon.png"));
+        this.getIcons().add(icon);
         this.setMaximized(true);
         this.setMinHeight(600);
         this.setMinWidth(1000);
@@ -70,9 +70,9 @@ public class MainStage extends Stage {
      */
     private void setMenuBar() {
         menuBar = new MenuBar();
-        Menu fileMenu = new Menu("File");
-        Menu editMenu = new Menu("Edit");
-        editMenu.getItems().add(new MenuItem("Delete"));
+        Menu fileMenu = new Menu(strings.getString("file"));
+        Menu editMenu = new Menu(strings.getString("edit"));
+        editMenu.getItems().add(new MenuItem(strings.getString("delete")));
         menuBar.getMenus().addAll(fileMenu, editMenu);
 
         root.getChildren().add(menuBar);
@@ -150,8 +150,8 @@ public class MainStage extends Stage {
             mapNode.save();
         } else { //Else ask for a name and save it
             TextInputDialog dialog = new TextInputDialog();
-            dialog.setTitle("Sauvegarder");
-            dialog.setContentText("Quel nom voulez-vous donner à cette carte ?");
+            dialog.setTitle(strings.getString("save"));
+            dialog.setContentText(strings.getString("whatNameMap"));
             Optional<String> result = dialog.showAndWait();
             result.ifPresent(name -> {
                 File file = new File("maps/" + name + ".map");

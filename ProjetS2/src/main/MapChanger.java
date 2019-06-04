@@ -16,7 +16,7 @@ import java.io.File;
  *
  * @author Yanis Buis
  */
-public class MapChanger extends Stage {
+public class MapChanger extends Stage implements Displayable {
     private AnchorPane root;
     private Scene scene;
     private ListView<String> mapsList;
@@ -31,7 +31,8 @@ public class MapChanger extends Stage {
         this.ownerWindow = ownerWindow;
         firstMap = ownerWindow.getMapNode();
         newMap = null;
-        setTitle("Changer de carte");
+        setTitle(strings.getString("changeMap"));
+        getIcons().add(icon);
         root = new AnchorPane();
         scene = new Scene(root);
         setScene(scene);
@@ -62,7 +63,7 @@ public class MapChanger extends Stage {
     }
 
     private void setButtons() {
-        Button addMap = new Button("Add map...");
+        Button addMap = new Button(strings.getString("addMap..."));
         addMap.setOnAction(event -> {
             File chosen = explorer.showOpenDialog(this);
             if (chosen != null) {
@@ -78,7 +79,7 @@ public class MapChanger extends Stage {
                 ownerWindow.setMapNode(newMap);
             close();
         });
-        Button cancel = new Button("Cancel");
+        Button cancel = new Button(strings.getString("cancel"));
         cancel.setOnAction(event -> {
             ownerWindow.setMapNode(firstMap);
             close();

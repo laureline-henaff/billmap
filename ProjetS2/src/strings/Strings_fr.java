@@ -1,0 +1,29 @@
+package strings;
+
+import java.util.Set;
+
+public class Strings_fr extends Strings {
+
+    public Strings_fr() {
+
+    }
+
+    @Override
+    protected Object handleGetObject(String key) {
+        if (key.equals("title")) return "Gestion de Panneaux Publicitaires";
+        if (key.equals("file")) return "Fichier";
+        if (key.equals("edit")) return "Edition";
+        if (key.equals("delete")) return "Supprimer";
+        if (key.equals("save")) return "Sauvegarder";
+        if (key.equals("whatNameMap")) return "Quel nom voulez-vous donner à cette carte ?";
+        if (key.equals("changeMap")) return "Changer de carte";
+        if (key.equals("cancel")) return "Annuler";
+        if (key.equals("addMap...")) return "Ajouter carte...";
+        return null;
+    }
+
+    @Override
+    protected Set<String> handleKeySet() {
+        return super.handleKeySet();
+    }
+}
