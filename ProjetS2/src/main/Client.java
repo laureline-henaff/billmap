@@ -2,6 +2,7 @@ package main;
 
 import java.util.ArrayList;
 
+
 public class Client 
 {
 	private static int numID=0;
@@ -11,6 +12,7 @@ public class Client
 	private String mail;
 	private String telephone;
 	private ArrayList<Billboard> billboards;
+	
 	public Client(String nom,String adr, String mal,String tel)
 	{
 		this.numID++;
@@ -20,6 +22,8 @@ public class Client
 		this.telephone=tel;
 		this.numClient=this.numID;
 	}
+	
+	//--------------------------------Getters and Setters
 	public int getNumClient() {
 		return numClient;
 	}
@@ -56,5 +60,15 @@ public class Client
 	public void setTelephone(String telephone) {
 		this.telephone = telephone;
 	}
-	
+	//-------Other methods 
+	public double getBill()
+	{
+		int i=0;
+		double bill=0;
+		while(i<= billboards.size())
+		{
+			bill=bill + billboards.get(i).loca.calculerMontantFacture();
+		}
+		return bill;
+	}
 }
