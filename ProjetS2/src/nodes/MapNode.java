@@ -6,24 +6,26 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.stage.Screen;
 import main.Billboard;
+import main.Map;
 
-import java.util.ArrayList;
+import java.io.*;
 
-public class Map extends Pane {
+public class MapNode extends Pane {
     private double startPosX, startPosY, offsetX, offsetY = 0;
+    private Image image;
     private ImageView imageView;
     private double screenWidth, screenHeight;
-    private Image mapImage;
-    private ArrayList<Billboard> billboards;
+    private Map map;
 
     /**
      * Construct a map with a background image. To use when creating a new map, not when loading one
      *
-     * @param mapImage the <code>Image</code> to put in the background of the map
+     * @param map the <code>Map</code> to link to this map node
      */
-    public Map(Image mapImage) {
-        this.mapImage = mapImage;
-        imageView = new ImageView(mapImage);
+    public MapNode(Map map) {
+        this.map = map;
+        image = new Image(map.getImagePath());
+        imageView = new ImageView(image);
         this.getChildren().add(imageView);
 
         //Get screen height and width
@@ -32,11 +34,9 @@ public class Map extends Pane {
         screenHeight = screenBounds.getHeight();
 
         //Set map container width and height
-        this.setWidth(mapImage.getWidth());
-        this.setHeight(mapImage.getHeight());
+        this.setWidth(width());
+        this.setHeight(height());
         handleDrag();
-
-        billboards = new ArrayList<>();
         placeBillboards();
     }
 
@@ -61,15 +61,15 @@ public class Map extends Pane {
             startPosY = mouseEvent.getSceneY();
 
             //Verify if the image is going out of the pane. If so, put it back in
-            if (this.getLayoutX() <= 0 && this.getLayoutX() + mapImage.getWidth() <= screenWidth) {
-                this.setLayoutX(screenWidth - mapImage.getWidth());
-            } else if (this.getLayoutX() + mapImage.getWidth() >= screenWidth && this.getLayoutX() >= 0) {
-                this.setLayoutX(0);
+            if (this.getLayoutX() <= 0 && this.getLayoutX() + width() <= screenWidth) {
+                this.setLayoutX(screenWidth - width());
+            } else if (this.getLayoutX() + width() >= screenWidth && this.getLayoutX() >= 150) {
+                this.setLayoutX(150);
             }
 
-            if (this.getLayoutY() <= 0 && this.getLayoutY() + mapImage.getHeight() <= screenHeight) {
-                this.setLayoutY(screenHeight - mapImage.getHeight());
-            } else if (this.getLayoutY() + mapImage.getHeight() >= screenHeight && this.getLayoutY() >= 11) {
+            if (this.getLayoutY() <= 0 && this.getLayoutY() + height() <= screenHeight) {
+                this.setLayoutY(screenHeight - height());
+            } else if (this.getLayoutY() + height() >= screenHeight && this.getLayoutY() >= 11) {
                 this.setLayoutY(11.0);
             }
 
@@ -78,7 +78,7 @@ public class Map extends Pane {
     }
 
     private void placeBillboards() {
-        for (Billboard b : billboards) {
+        for (Billboard b : map.getBillboards()) {
             BillboardCircle circle = new BillboardCircle(b);
             this.getChildren().add(circle);
             circle.setCenterX(50);
@@ -87,16 +87,36 @@ public class Map extends Pane {
     }
 
     public void addBillboard(Billboard b) {
-        billboards.add(b);
+        map.getBillboards().add(b);
         placeBillboards();
     }
 
-    public boolean removeBillboard(Billboard b) {
-        return billboards.remove(b);
+    public void save() {
+        try {
+            FileOutputStream fos = new FileOutputStream(map.getFile());
+            ObjectOutputStream oos = new ObjectOutputStream(fos);
+            oos.writeObject(map);
+            oos.close();
+        } catch (IOException e) {
+            System.out.println("Erreur de sauvegarde"); //TODO: show alert
+            e.printStackTrace();
+        }
     }
 
-    public Billboard removeBillboard(int i) {
-        return billboards.remove(i);
+    public void save(File file) {
+        map.setFile(file);
+        save();
     }
 
+    public double width() {
+        return image.getWidth();
+    }
+
+    public double height() {
+        return image.getHeight();
+    }
+
+    public Map getMap() {
+        return map;
+    }
 }

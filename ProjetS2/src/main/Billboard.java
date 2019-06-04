@@ -1,6 +1,8 @@
 package main;
 
-public class Billboard {
+import java.io.Serializable;
+
+public class Billboard implements Serializable {
     private int available;
     private double price;
 

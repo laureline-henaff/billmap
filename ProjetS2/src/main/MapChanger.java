@@ -1,0 +1,95 @@
+package main;
+
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.ListView;
+import javafx.scene.layout.AnchorPane;
+import javafx.stage.FileChooser;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import nodes.MapNode;
+
+import java.io.File;
+
+public class MapChanger extends Stage {
+    private AnchorPane root;
+    private Scene scene;
+    private ListView<String> mapsList;
+    private FileChooser explorer;
+    private FileChooser.ExtensionFilter imageFilter = new FileChooser.ExtensionFilter("Image", "*.jpg", "*.jpeg", "*.png", "*.gif", "*.webm");
+    private MainStage ownerWindow;
+    private MapNode firstMap;
+    private MapNode newMap;
+
+
+    public MapChanger(MainStage ownerWindow) {
+        this.ownerWindow = ownerWindow;
+        firstMap = ownerWindow.getMapNode();
+        newMap = null;
+        setTitle("Changer de carte");
+        root = new AnchorPane();
+        scene = new Scene(root);
+        setScene(scene);
+        setResizable(false);
+        setWidth(500);
+        setHeight(500);
+        initModality(Modality.APPLICATION_MODAL);
+
+        setList();
+        setButtons();
+        setExplorer();
+    }
+
+    private void setList() {
+        File mapsDir = new File("maps");
+        File[] maps = mapsDir.listFiles();
+        mapsList = new ListView<>();
+        assert maps != null;
+        for (File map : maps) {
+            mapsList.getItems().add(map.getName());
+        }
+        root.getChildren().add(mapsList);
+        mapsList.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            File chosen = new File("maps/" + newValue);
+            Map map = Map.fromFile(chosen);
+            newMap = new MapNode(map);
+        });
+    }
+
+    private void setButtons() {
+        Button addMap = new Button("Add map...");
+        addMap.setOnAction(event -> {
+            File chosen = explorer.showOpenDialog(this);
+            if (chosen != null) {
+                Map map = new Map("file:" + chosen.getAbsolutePath());
+                MapNode mapNode = new MapNode(map);
+                ownerWindow.setMapNode(mapNode);
+            }
+        });
+
+        Button change = new Button("Ok");
+        change.setOnAction(event -> {
+            if (newMap != null)
+                ownerWindow.setMapNode(newMap);
+            close();
+        });
+        Button cancel = new Button("Cancel");
+        cancel.setOnAction(event -> {
+            ownerWindow.setMapNode(firstMap);
+            close();
+        });
+        root.getChildren().addAll(addMap, change, cancel);
+        AnchorPane.setBottomAnchor(addMap, 0.0);
+        AnchorPane.setRightAnchor(addMap, 0.0);
+        AnchorPane.setBottomAnchor(change, 0.0);
+        AnchorPane.setRightAnchor(change, 80.0);
+        AnchorPane.setBottomAnchor(cancel, 0.0);
+        AnchorPane.setRightAnchor(cancel, 120.0);
+    }
+
+    private void setExplorer() {
+        explorer = new FileChooser();
+        explorer.getExtensionFilters().add(imageFilter);
+        show();
+    }
+}

@@ -1,25 +1,27 @@
 package main;
 
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.ContextMenu;
-import javafx.scene.control.Menu;
-import javafx.scene.control.MenuBar;
-import javafx.scene.control.MenuItem;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import nodes.BillboardMenu;
-import nodes.Map;
+import nodes.MapNode;
+
+import java.io.File;
 
 public class MainStage extends Stage {
     private Scene scene;
     private AnchorPane root;
-    private Map map;
+    private MapNode mapNode;
     private ContextMenu rightClickMenu;
     private MenuBar menuBar;
+    private VBox actionsMenu;
 
     public MainStage() {
         root = new AnchorPane();
@@ -33,6 +35,7 @@ public class MainStage extends Stage {
 
         setMenuBar();
         initMap();
+        setActionsMenu();
         //Initializing and populating the right click menu
         populateRightClickMenu();
 
@@ -42,7 +45,7 @@ public class MainStage extends Stage {
             rightClickMenu.hide();
 
             //Delete the menu showing a billboard if there is one existing
-            if (event.getTarget() instanceof Map || event.getTarget() instanceof ImageView) {
+            if (event.getTarget() instanceof MapNode || event.getTarget() instanceof ImageView) {
                 for (Node n : root.getChildren()) {
                     if (n instanceof BillboardMenu) {
                         ((BillboardMenu) n).playHideAnim();
@@ -59,9 +62,6 @@ public class MainStage extends Stage {
         });
 
         menuBar.toFront();
-        Billboard b = new Billboard(50);
-        b.setAvailable(1);
-        map.addBillboard(b);
     }
 
     /**
@@ -70,7 +70,6 @@ public class MainStage extends Stage {
     private void setMenuBar() {
         menuBar = new MenuBar();
         Menu fileMenu = new Menu("File");
-        fileMenu.getItems().add(new MenuItem("Close"));
         Menu editMenu = new Menu("Edit");
         editMenu.getItems().add(new MenuItem("Delete"));
         menuBar.getMenus().addAll(fileMenu, editMenu);
@@ -82,21 +81,69 @@ public class MainStage extends Stage {
     }
 
     /**
-     * Initialize the map
+     * Initialize the mapNode
      */
     private void initMap() {
-        //Set image for the map
-        Image mapImage = new Image("file:res/drawable/mapEx.png");
-        map = new Map(mapImage);
-        root.getChildren().add(map);
-        map.setLayoutY(11);
+        File maps = new File("maps");
+        File[] allMaps = maps.listFiles();
+        if(allMaps != null && allMaps.length > 0) {
+            Map map = Map.fromFile(allMaps[0]);
+            MapNode mapNode = new MapNode(map);
+            root.getChildren().add(mapNode);
+            this.mapNode = mapNode;
+            mapNode.setLayoutX(150);
+            mapNode.setLayoutY(11);
+        }
+    }
+
+    public void setMapNode(MapNode mapNode) {
+        if(mapNode != null) {
+            root.getChildren().remove(this.mapNode);
+            this.mapNode = mapNode;
+            root.getChildren().add(mapNode);
+            mapNode.setLayoutX(150);
+            mapNode.setLayoutY(11);
+            mapNode.toBack();
+        }
+
+    }
+
+    private void setActionsMenu() {
+        actionsMenu = new VBox();
+        Button listCli = new Button("Voir liste clients");
+        Button listPan = new Button("Voir liste panneaux");
+        Button searchPan = new Button("Rechercher panneau");
+        Button ajouPan = new Button("Ajouter panneaux");
+        Button enrCli = new Button("Enregistrer clients");
+        Button chaMap = new Button("Changer map");
+        chaMap.setOnAction(event -> {
+            MapChanger mapChanger = new MapChanger(this);
+            mapChanger.show();
+        });
+        actionsMenu.getChildren().addAll(listCli, listPan, searchPan, ajouPan, enrCli, chaMap);
+        actionsMenu.setStyle("-fx-background-color: white");
+        actionsMenu.setAlignment(Pos.TOP_CENTER);
+        actionsMenu.setPrefWidth(150);
+
+        root.getChildren().add(actionsMenu);
+        AnchorPane.setTopAnchor(actionsMenu, 0.0);
+        AnchorPane.setLeftAnchor(actionsMenu, 0.0);
+        AnchorPane.setBottomAnchor(actionsMenu, 0.0);
     }
 
     private void populateRightClickMenu() {
         rightClickMenu = new ContextMenu();
         MenuItem test = new MenuItem();
         test.setText("test");
-        test.setOnAction(event -> System.out.println("test activé"));
+        test.setOnAction(event -> save());
         rightClickMenu.getItems().add(test);
+    }
+
+    public MapNode getMapNode() {
+        return mapNode;
+    }
+
+    private void save() {
+        mapNode.save(new File("maps/testMap.map"));
     }
 }
