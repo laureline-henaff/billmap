@@ -17,7 +17,7 @@ public class BillboardMenu extends Pane {
         this.billboard = billboard;
         this.setStyle("-fx-background-color: white");
 
-        priceLabel = new Label(Double.toString(billboard.getPrice()));
+        priceLabel = new Label(Double.toString(billboard.getTarif()));
         this.getChildren().add(priceLabel);
     }
 

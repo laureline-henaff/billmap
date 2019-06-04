@@ -2,6 +2,7 @@ package main;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
+import windows.MainStage;
 
 import java.io.File;
 

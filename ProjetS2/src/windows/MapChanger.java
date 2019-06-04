@@ -1,4 +1,4 @@
-package main;
+package windows;
 
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -7,7 +7,10 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import main.Displayable;
+import main.Map;
 import nodes.MapNode;
+import windows.MainStage;
 
 import java.io.File;
 

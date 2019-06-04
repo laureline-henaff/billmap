@@ -46,7 +46,7 @@ public class Billboard {
     		System.out.println("Le client qui veut louer le panneau n'est pas valide !"); // TODO: error message.
     	} else {
 	    	Location loc = new Location(this.client, this, nbTrancheReserve, this.tarif, contenu);
-	    	this.location = loc;
+	    	//this.location = loc;
 	    	setClient(cli);
 	    	this.disponible = -1;
     	}
@@ -55,18 +55,13 @@ public class Billboard {
     public String toString(){
     	String aAffiche = "";
     	if(this.disponible == 1){
-    		aAffiche = "Billboard: " + this.getReferencePanneau() + " Disponible " + this.getTarif() + " " + this.getTrancheDureeLocation()
+    		aAffiche = "Billboard: " + this.getReferencePanneau() + " Disponible " + this.getTarif() + " " + this.getTrancheDureeLocation();
     	} else if(this.disponible == 0) {
-    		aAffiche = "Billboard: " + this.getReferencePanneau() + " Renouvelable " + this.getTarif() + " " + this.getTrancheDureeLocation() + this.getClient() + " " + this.loca.getDateDebut() + " " +this.trancheDureeLocation.getDateFin();
+    		aAffiche = "Billboard: " + this.getReferencePanneau() + " Renouvelable " + this.getTarif() + " " + this.getTrancheDureeLocation() + this.getClient() + " " + this.loca.getDateDebut() + " " +this.trancheDureeLocation;//.getDateFin();
     	} else {
-    		aAffiche = "Billboard: " + this.getReferencePanneau() + " Indisponible " + this.getTarif() + " " + this.getTrancheDureeLocation() + this.getClient() + " " + this.loca.getDateDebut() + " " +this.trancheDureeLocation.getDateFin();
+    		aAffiche = "Billboard: " + this.getReferencePanneau() + " Indisponible " + this.getTarif() + " " + this.getTrancheDureeLocation() + this.getClient() + " " + this.loca.getDateDebut() + " " +this.trancheDureeLocation;//.getDateFin();
     	}
     	return aAffiche;
-    }
-
-    @Override
-    public String toString() {
-        return "Billboard with price : " + tarif;
     }
 
     public static int getReferencePanneauAuto() {
@@ -117,4 +112,7 @@ public class Billboard {
 		return client;
 	}
 
+	public Location getLoca() {
+		return loca;
+	}
 }

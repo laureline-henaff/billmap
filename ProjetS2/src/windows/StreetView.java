@@ -1,4 +1,4 @@
-package main;
+package windows;
 
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;

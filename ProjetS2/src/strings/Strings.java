@@ -30,6 +30,6 @@ public class Strings extends ResourceBundle {
 
     @Override
     protected Set<String> handleKeySet() {
-        return new HashSet<>(Arrays.asList("addMap..."));
+        return new HashSet<>(Arrays.asList("title", "file", "edit", "delete", "save", "whatNameMap", "changeMap", "cancel", "addMap..."));
     }
 }

@@ -23,7 +23,7 @@ public class BillboardCircle extends Circle {
         this.billboard = billboard;
 
         //Set color in function of the availability of the billboard
-        switch (billboard.getAvailable()) {
+        switch (billboard.getDisponible()) {
             case 1:
                 this.setFill(OK);
                 break;
