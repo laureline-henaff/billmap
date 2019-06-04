@@ -2,7 +2,9 @@ package main;
 
 //import java.util.Collection;
 
-public class Client 
+import java.util.Collection;
+
+public class Client
 {
 	private static int numID=0;
 	private int numClient;
@@ -10,7 +12,7 @@ public class Client
 	private String adresse;
 	private String mail;
 	private String telephone;
-	private Collection<Panneau> collec;
+	private Collection<Billboard> collec;
 	public Client(String nom,String adr, String mal,String tel)
 	{
 		this.numID++;
@@ -47,10 +49,10 @@ public class Client
 	public String getTelephone() {
 		return telephone;
 	}
-	public Collection<Panneau> getCollec() {
+	public Collection<Billboard> getCollec() {
 		return collec;
 	}
-	public void setCollec(Collection<Panneau> collec) {
+	public void setCollec(Collection<Billboard> collec) {
 		this.collec = collec;
 	}
 	public void setTelephone(String telephone) {

@@ -11,6 +11,11 @@ import nodes.MapNode;
 
 import java.io.File;
 
+/**
+ * The MapChanger is a window that allows the user to load a map or create a new one.
+ *
+ * @author Yanis Buis
+ */
 public class MapChanger extends Stage {
     private AnchorPane root;
     private Scene scene;

@@ -14,6 +14,7 @@ import nodes.BillboardMenu;
 import nodes.MapNode;
 
 import java.io.File;
+import java.util.Optional;
 
 public class MainStage extends Stage {
     private Scene scene;
@@ -86,7 +87,7 @@ public class MainStage extends Stage {
     private void initMap() {
         File maps = new File("maps");
         File[] allMaps = maps.listFiles();
-        if(allMaps != null && allMaps.length > 0) {
+        if (allMaps != null && allMaps.length > 0) {
             Map map = Map.fromFile(allMaps[0]);
             MapNode mapNode = new MapNode(map);
             root.getChildren().add(mapNode);
@@ -97,7 +98,7 @@ public class MainStage extends Stage {
     }
 
     public void setMapNode(MapNode mapNode) {
-        if(mapNode != null) {
+        if (mapNode != null) {
             root.getChildren().remove(this.mapNode);
             this.mapNode = mapNode;
             root.getChildren().add(mapNode);
@@ -144,6 +145,18 @@ public class MainStage extends Stage {
     }
 
     private void save() {
-        mapNode.save(new File("maps/testMap.map"));
+        //Check if it has already been saved, if it has just save it again
+        if (mapNode.getMap().getFile() != null) {
+            mapNode.save();
+        } else { //Else ask for a name and save it
+            TextInputDialog dialog = new TextInputDialog();
+            dialog.setTitle("Sauvegarder");
+            dialog.setContentText("Quel nom voulez-vous donner à cette carte ?");
+            Optional<String> result = dialog.showAndWait();
+            result.ifPresent(name -> {
+                File file = new File("maps/" + name + ".map");
+                mapNode.save(file);
+            });
+        }
     }
 }

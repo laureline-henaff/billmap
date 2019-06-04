@@ -19,7 +19,7 @@ public class Location {
 		this.nbTrancheReserve = nbTrancheReserve;
 		this.descriptionContenu = descriptionContenu;
 		this.dateDebut = new Date();
-		this.montantFacture = calculerMontantFacture(this.nbTrancheReserve, tarif);
+		//this.montantFacture = calculerMontantFacture(this.nbTrancheReserve, tarif);
 		
 	}
 	

@@ -8,7 +8,10 @@ import javafx.stage.Screen;
 import main.Billboard;
 import main.Map;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
 
 public class MapNode extends Pane {
     private double startPosX, startPosY, offsetX, offsetY = 0;
