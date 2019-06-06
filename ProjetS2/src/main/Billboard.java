@@ -52,7 +52,7 @@ public class Billboard implements Serializable {
     		System.out.println("Le client qui veut louer le panneau n'est pas valide !"); // TODO: error message.
     	} else {
 	    	Location loc = new Location(this.client, this, nbTrancheReserve, this.tarif, contenu);
-	    	this.location = loc;
+	    	this.loca = loc;
 	    	setClient(cli);
 	    	this.disponible = -1;
     	}

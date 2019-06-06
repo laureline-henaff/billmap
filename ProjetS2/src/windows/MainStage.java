@@ -14,6 +14,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import main.Displayable;
 import main.Map;
+import nodes.BillboardCircle;
 import nodes.BillboardMenu;
 import nodes.MapNode;
 
@@ -58,9 +59,16 @@ public class MainStage extends Stage implements Displayable {
         root.setOnMouseClicked(event -> {
 
             //Delete the menu showing a billboard if there is one existing
-            if (event.getTarget() instanceof MapNode || event.getTarget() instanceof ImageView) {
+            if (event.getTarget() instanceof BillboardCircle) {
+                BillboardCircle circle = (BillboardCircle) event.getTarget();
                 for (Node n : root.getChildren()) {
-                    if (n instanceof BillboardMenu) { //TODO: hide it if we click a Circle that is not the one displayed
+                    if (n instanceof BillboardMenu && n != circle.getMenu()) {
+                        circle.getMenu().playHideAnim();
+                    }
+                }
+            } else if (event.getTarget() instanceof MapNode || event.getTarget() instanceof ImageView) {
+                for (Node n : root.getChildren()) {
+                    if (n instanceof BillboardMenu) {
                         ((BillboardMenu) n).playHideAnim();
                     }
                 }
@@ -129,6 +137,10 @@ public class MainStage extends Stage implements Displayable {
     private void setActionsMenu() {
         actionsMenu = new VBox();
         Button listCli = new Button("Voir liste clients");
+        listCli.setOnAction(event -> {
+            ClientManagementStage clientManagementStage = new ClientManagementStage(mapNode.getMap().getClients(), this);
+            clientManagementStage.show();
+        });
         Button listPan = new Button("Voir liste panneaux");
         Button searchPan = new Button("Rechercher panneau");
         Button enrCli = new Button("Enregistrer clients");
@@ -146,7 +158,7 @@ public class MainStage extends Stage implements Displayable {
         actionsMenu.setPrefWidth(150);
 
         root.getChildren().add(actionsMenu);
-        AnchorPane.setTopAnchor(actionsMenu, 0.0);
+        AnchorPane.setTopAnchor(actionsMenu, 25.0);
         AnchorPane.setLeftAnchor(actionsMenu, 0.0);
         AnchorPane.setBottomAnchor(actionsMenu, 0.0);
     }

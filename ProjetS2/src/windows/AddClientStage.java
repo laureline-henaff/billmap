@@ -10,8 +10,15 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import main.Client;
 import main.Displayable;
+import main.Main;
 
+/**
+ * Window that allows the user to add a new client.
+ *
+ * @author Yanis Buis
+ */
 public class AddClientStage extends Stage implements Displayable {
     private AnchorPane root;
     private Label nameLbl;
@@ -45,6 +52,10 @@ public class AddClientStage extends Stage implements Displayable {
         ButtonBar bar = new ButtonBar();
         okBtn = new Button("Ok");
         okBtn.setDisable(true);
+        okBtn.setOnAction(event -> {
+            Main.addClient(new Client(nameTxt.getText(), addressTxt.getText(), mailTxt.getText(), telTxt.getText()));
+            close();
+        });
         cancelBtn = new Button("Annuler");
         cancelBtn.setOnAction(event -> close());
 
@@ -125,5 +136,41 @@ public class AddClientStage extends Stage implements Displayable {
             mailError.setText("");
 
         return errors;
+    }
+
+    public void setName(String name) {
+        nameTxt.setText(name);
+    }
+
+    public void setAddress(String address) {
+        addressTxt.setText(address);
+    }
+
+    public void setMail(String mail) {
+        mailTxt.setText(mail);
+    }
+
+    public void setPhone(String phone) {
+        telTxt.setText(phone);
+    }
+
+    public String getName() {
+        return nameTxt.getText();
+    }
+
+    public String getAddress() {
+        return addressTxt.getText();
+    }
+
+    public String getMail() {
+        return mailTxt.getText();
+    }
+
+    public String getPhone() {
+        return telTxt.getText();
+    }
+
+    public Button getOkBtn() {
+        return okBtn;
     }
 }

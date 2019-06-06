@@ -123,7 +123,7 @@ public class MapNode extends Pane {
     private void initContextMenu() {
         contextMenu = new ContextMenu();
         MenuItem addBillboard = new MenuItem("Ajouter Panneau");
-        addBillboard.setOnAction(event -> addBillboard(new Billboard(55, "lannion", 78), contextMenu.getX() - contextMenu.getWidth(), contextMenu.getY()));
+        addBillboard.setOnAction(event -> addBillboard(new Billboard(55, "lannion", 78), contextMenu.getX() + getLayoutX() - 150 - contextMenu.getWidth(), contextMenu.getY()));
         contextMenu.getItems().addAll(addBillboard);
         this.setOnContextMenuRequested(event -> {
             contextMenu.show(this, event.getScreenX(), event.getScreenY());
@@ -138,6 +138,7 @@ public class MapNode extends Pane {
             oos.close();
         } catch (IOException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR, "Erreur lors de la sauvegarde."); //TODO: translate
+            alert.show();
             e.printStackTrace();
         }
     }
