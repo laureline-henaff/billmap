@@ -1,5 +1,7 @@
 package main;
 
+import javafx.scene.control.Alert;
+
 import java.io.*;
 import java.util.ArrayList;
 
@@ -29,10 +31,12 @@ public class Map implements Serializable {
             ois.close();
             return map;
         } catch (IOException e) {
-            System.out.println("Erreur de chargement de la carte"); //TODO: show alert
+            Alert alert = new Alert(Alert.AlertType.ERROR, "Erreur lors du chargement de la carte"); //TODO: translate
+            alert.show();
             return null;
         } catch (ClassNotFoundException e) {
-            System.out.println("class not found");
+            Alert alert = new Alert(Alert.AlertType.ERROR, "Erreur lors du chargement de la carte. Votre fichier pourrait être corrompu."); //TODO: translate
+            alert.show();
             e.printStackTrace();
             return null;
         }

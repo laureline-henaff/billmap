@@ -1,6 +1,8 @@
 package main;
 
-public class Billboard {
+import java.io.Serializable;
+
+public class Billboard implements Serializable {
 	
 	private static int referencePanneauAuto = 0;
 	
@@ -11,6 +13,8 @@ public class Billboard {
     private Location loca; // Link between Location and BillBoard.
     private Client client; // Link between Client and Billboard.
     private int trancheDureeLocation; // this instance variable is the minimum value of day you can rent a billboard. You can choose the number (a positive one) you want.
+	private double posX;
+	private double posY;
 
     public Billboard(double tarif,String adresse, int tDL) {
         this.tarif = tarif;
@@ -78,6 +82,22 @@ public class Billboard {
 
 	public double getTarif() {
 		return tarif;
+	}
+
+	public double getPosX() {
+		return posX;
+	}
+
+	public void setPosX(double posX) {
+		this.posX = posX;
+	}
+
+	public double getPosY() {
+		return posY;
+	}
+
+	public void setPosY(double posY) {
+		this.posY = posY;
 	}
 
 	public void setTarif(double tarif) {

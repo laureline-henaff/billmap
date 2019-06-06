@@ -10,7 +10,6 @@ import javafx.stage.Stage;
 import main.Displayable;
 import main.Map;
 import nodes.MapNode;
-import windows.MainStage;
 
 import java.io.File;
 
@@ -28,6 +27,7 @@ public class MapChanger extends Stage implements Displayable {
     private MainStage ownerWindow;
     private MapNode firstMap;
     private MapNode newMap;
+    private File chosen;
 
 
     public MapChanger(MainStage ownerWindow) {
@@ -59,9 +59,7 @@ public class MapChanger extends Stage implements Displayable {
         }
         root.getChildren().add(mapsList);
         mapsList.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-            File chosen = new File("maps/" + newValue);
-            Map map = Map.fromFile(chosen);
-            newMap = new MapNode(map);
+            chosen = new File("maps/" + newValue);
         });
     }
 
@@ -70,7 +68,7 @@ public class MapChanger extends Stage implements Displayable {
         addMap.setOnAction(event -> {
             File chosen = explorer.showOpenDialog(this);
             if (chosen != null) {
-                Map map = new Map("file:" + chosen.getAbsolutePath());
+                Map map = new Map(chosen.getAbsolutePath());
                 MapNode mapNode = new MapNode(map);
                 ownerWindow.setMapNode(mapNode);
             }
@@ -78,8 +76,13 @@ public class MapChanger extends Stage implements Displayable {
 
         Button change = new Button("Ok");
         change.setOnAction(event -> {
-            if (newMap != null)
+            if (chosen != null) {
+                Map map = Map.fromFile(chosen);
+
+                assert map != null; //Map cannot be null as it comes from a saved file
+                newMap = new MapNode(map);
                 ownerWindow.setMapNode(newMap);
+            }
             close();
         });
         Button cancel = new Button(strings.getString("cancel"));

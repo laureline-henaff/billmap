@@ -1,9 +1,13 @@
 package nodes;
 
 import javafx.geometry.Rectangle2D;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ChoiceDialog;
+import javafx.scene.control.Dialog;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import javafx.stage.Modality;
 import javafx.stage.Screen;
 import main.Billboard;
 import main.Map;
@@ -27,7 +31,17 @@ public class MapNode extends Pane {
      */
     public MapNode(Map map) {
         this.map = map;
-        image = new Image(map.getImagePath());
+        File img = new File(map.getImagePath());
+        System.out.println(map.getImagePath());
+        //Verify that the image still exists
+        if (img.exists())
+            image = new Image("file:" + map.getImagePath());
+        else {
+            Dialog dialog = new ChoiceDialog();
+            dialog.setContentText("L'image de la carte n'existe plus !");
+            dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.show();
+        }
         imageView = new ImageView(image);
         this.getChildren().add(imageView);
 
@@ -84,12 +98,12 @@ public class MapNode extends Pane {
         for (Billboard b : map.getBillboards()) {
             BillboardCircle circle = new BillboardCircle(b);
             this.getChildren().add(circle);
-            circle.setCenterX(50);
-            circle.setCenterY(50);
         }
     }
 
-    public void addBillboard(Billboard b) {
+    public void addBillboard(Billboard b, double posX, double posY) {
+        b.setPosX(posX);
+        b.setPosY(posY);
         map.getBillboards().add(b);
         placeBillboards();
     }
@@ -101,7 +115,7 @@ public class MapNode extends Pane {
             oos.writeObject(map);
             oos.close();
         } catch (IOException e) {
-            System.out.println("Erreur de sauvegarde"); //TODO: show alert
+            Alert alert = new Alert(Alert.AlertType.ERROR, "Erreur lors de la sauvegarde."); //TODO: translate
             e.printStackTrace();
         }
     }
@@ -112,11 +126,11 @@ public class MapNode extends Pane {
     }
 
     public double width() {
-        return image.getWidth();
+        return (image == null) ? 0.0 : image.getWidth();
     }
 
     public double height() {
-        return image.getHeight();
+        return (image == null) ? 0.0 : image.getHeight();
     }
 
     public Map getMap() {

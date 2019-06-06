@@ -19,6 +19,8 @@ public class Strings extends ResourceBundle {
         if (key.equals("changeMap")) return "Change map";
         if (key.equals("cancel")) return "Cancel";
         if (key.equals("addMap...")) return "Add map...";
+        if(key.equals("close")) return "Close";
+        if(key.equals("newMap")) return "New map";
 
         return null;
     }

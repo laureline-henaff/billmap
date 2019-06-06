@@ -5,25 +5,33 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseButton;
+import javafx.scene.input.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import main.Billboard;
 import main.Displayable;
 import main.Map;
 import nodes.BillboardMenu;
+import nodes.ContextMenu;
 import nodes.MapNode;
 
 import java.io.File;
 import java.util.Optional;
 
+/**
+ * Main window of the application. It contains the map that displays billboards, and the main controls of the app.
+ *
+ * @author Yanis Buis
+ */
 public class MainStage extends Stage implements Displayable {
     private Scene scene;
     private AnchorPane root;
     private MapNode mapNode;
-    private ContextMenu rightClickMenu;
+    private nodes.ContextMenu rightClickMenu;
     private MenuBar menuBar;
     private VBox actionsMenu;
+    private final KeyCodeCombination SAVE = new KeyCodeCombination(KeyCode.S, KeyCombination.CONTROL_DOWN);
 
     public MainStage() {
         root = new AnchorPane();
@@ -40,8 +48,15 @@ public class MainStage extends Stage implements Displayable {
         setActionsMenu();
         //Initializing and populating the right click menu
         populateRightClickMenu();
+        setShortcuts();
 
         //Detect clicks
+        handleClicks();
+
+        menuBar.toFront();
+    }
+
+    private void handleClicks() {
         root.setOnMouseClicked(event -> {
             //Hide the menu in case it is already showed
             rightClickMenu.hide();
@@ -49,9 +64,8 @@ public class MainStage extends Stage implements Displayable {
             //Delete the menu showing a billboard if there is one existing
             if (event.getTarget() instanceof MapNode || event.getTarget() instanceof ImageView) {
                 for (Node n : root.getChildren()) {
-                    if (n instanceof BillboardMenu) {
+                    if (n instanceof BillboardMenu) { //TODO: hide it if we click a Circle that is not the one displayed
                         ((BillboardMenu) n).playHideAnim();
-                        //root.getChildren().remove(n);
                     }
                 }
             }
@@ -62,8 +76,6 @@ public class MainStage extends Stage implements Displayable {
             }
             event.consume();
         });
-
-        menuBar.toFront();
     }
 
     /**
@@ -72,8 +84,15 @@ public class MainStage extends Stage implements Displayable {
     private void setMenuBar() {
         menuBar = new MenuBar();
         Menu fileMenu = new Menu(strings.getString("file"));
+
+        MenuItem save = new MenuItem(strings.getString("save"));
+        save.setOnAction(event -> save());
+        MenuItem close = new MenuItem(strings.getString("close"));
+        close.setOnAction(event -> close());
+
+        fileMenu.getItems().addAll(save, close);
+
         Menu editMenu = new Menu(strings.getString("edit"));
-        editMenu.getItems().add(new MenuItem(strings.getString("delete")));
         menuBar.getMenus().addAll(fileMenu, editMenu);
 
         root.getChildren().add(menuBar);
@@ -95,6 +114,7 @@ public class MainStage extends Stage implements Displayable {
             this.mapNode = mapNode;
             mapNode.setLayoutX(150);
             mapNode.setLayoutY(11);
+            setTitle(strings.getString("title") + " - " + mapNode.getMap().getFile().getName());
         }
     }
 
@@ -106,6 +126,11 @@ public class MainStage extends Stage implements Displayable {
             mapNode.setLayoutX(150);
             mapNode.setLayoutY(11);
             mapNode.toBack();
+
+            if (mapNode.getMap().getFile() != null && mapNode.getMap().getFile().exists())
+                setTitle(strings.getString("title") + " - " + mapNode.getMap().getFile().getName());
+            else
+                setTitle(strings.getString("title") + " - " + strings.getString("newMap"));
         }
 
     }
@@ -115,14 +140,13 @@ public class MainStage extends Stage implements Displayable {
         Button listCli = new Button("Voir liste clients");
         Button listPan = new Button("Voir liste panneaux");
         Button searchPan = new Button("Rechercher panneau");
-        Button ajouPan = new Button("Ajouter panneaux");
         Button enrCli = new Button("Enregistrer clients");
         Button chaMap = new Button("Changer map");
         chaMap.setOnAction(event -> {
             MapChanger mapChanger = new MapChanger(this);
             mapChanger.show();
         });
-        actionsMenu.getChildren().addAll(listCli, listPan, searchPan, ajouPan, enrCli, chaMap);
+        actionsMenu.getChildren().addAll(listCli, listPan, searchPan, enrCli, chaMap);
         actionsMenu.setStyle("-fx-background-color: white");
         actionsMenu.setAlignment(Pos.TOP_CENTER);
         actionsMenu.setPrefWidth(150);
@@ -135,10 +159,24 @@ public class MainStage extends Stage implements Displayable {
 
     private void populateRightClickMenu() {
         rightClickMenu = new ContextMenu();
-        MenuItem test = new MenuItem();
-        test.setText("test");
-        test.setOnAction(event -> save());
-        rightClickMenu.getItems().add(test);
+        MenuItem addBillBoard = new MenuItem();
+        addBillBoard.setText("Ajouter Panneau"); //Todo: translate
+        addBillBoard.setOnAction(event -> {
+            //Open the window to create a Billboard and add it where the click was registered
+            mapNode.addBillboard(new Billboard(15, "aad", 15), rightClickMenu.getPosX(), rightClickMenu.getPosY());
+        });
+        rightClickMenu.getItems().add(addBillBoard);
+    }
+
+    /**
+     * Set all the shortcuts available on this scene
+     */
+    private void setShortcuts() {
+        root.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            if (SAVE.match(event)) {
+                save();
+            }
+        });
     }
 
     public MapNode getMapNode() {
@@ -157,6 +195,7 @@ public class MainStage extends Stage implements Displayable {
             result.ifPresent(name -> {
                 File file = new File("maps/" + name + ".map");
                 mapNode.save(file);
+                setTitle(strings.getString("title") + " - " + mapNode.getMap().getFile().getName());
             });
         }
     }
