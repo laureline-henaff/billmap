@@ -5,15 +5,16 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.*;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import main.Billboard;
 import main.Displayable;
 import main.Map;
 import nodes.BillboardMenu;
-import nodes.ContextMenu;
 import nodes.MapNode;
 
 import java.io.File;
@@ -28,7 +29,6 @@ public class MainStage extends Stage implements Displayable {
     private Scene scene;
     private AnchorPane root;
     private MapNode mapNode;
-    private nodes.ContextMenu rightClickMenu;
     private MenuBar menuBar;
     private VBox actionsMenu;
     private final KeyCodeCombination SAVE = new KeyCodeCombination(KeyCode.S, KeyCombination.CONTROL_DOWN);
@@ -46,8 +46,6 @@ public class MainStage extends Stage implements Displayable {
         setMenuBar();
         initMap();
         setActionsMenu();
-        //Initializing and populating the right click menu
-        populateRightClickMenu();
         setShortcuts();
 
         //Detect clicks
@@ -58,8 +56,6 @@ public class MainStage extends Stage implements Displayable {
 
     private void handleClicks() {
         root.setOnMouseClicked(event -> {
-            //Hide the menu in case it is already showed
-            rightClickMenu.hide();
 
             //Delete the menu showing a billboard if there is one existing
             if (event.getTarget() instanceof MapNode || event.getTarget() instanceof ImageView) {
@@ -68,11 +64,6 @@ public class MainStage extends Stage implements Displayable {
                         ((BillboardMenu) n).playHideAnim();
                     }
                 }
-            }
-
-            //Detect right clicks
-            if (event.getButton() == MouseButton.SECONDARY) {
-                rightClickMenu.show(root, event.getScreenX(), event.getScreenY());
             }
             event.consume();
         });
@@ -155,17 +146,6 @@ public class MainStage extends Stage implements Displayable {
         AnchorPane.setTopAnchor(actionsMenu, 0.0);
         AnchorPane.setLeftAnchor(actionsMenu, 0.0);
         AnchorPane.setBottomAnchor(actionsMenu, 0.0);
-    }
-
-    private void populateRightClickMenu() {
-        rightClickMenu = new ContextMenu();
-        MenuItem addBillBoard = new MenuItem();
-        addBillBoard.setText("Ajouter Panneau"); //Todo: translate
-        addBillBoard.setOnAction(event -> {
-            //Open the window to create a Billboard and add it where the click was registered
-            mapNode.addBillboard(new Billboard(15, "aad", 15), rightClickMenu.getPosX(), rightClickMenu.getPosY());
-        });
-        rightClickMenu.getItems().add(addBillBoard);
     }
 
     /**

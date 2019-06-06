@@ -2,6 +2,11 @@ package strings;
 
 import java.util.*;
 
+/**
+ * Strings for the english version of the application
+ *
+ * @author Yanis Buis
+ */
 public class Strings extends ResourceBundle {
 
     public Strings() {

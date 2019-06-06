@@ -35,8 +35,8 @@ public class BillboardCircle extends Circle {
                 break;
         }
 
-        setLayoutX(billboard.getPosX());
-        setLayoutY(billboard.getPosY());
+        setCenterX(billboard.getPosX());
+        setCenterY(billboard.getPosY());
 
         this.setRadius(20);
         this.setCursor(Cursor.HAND);

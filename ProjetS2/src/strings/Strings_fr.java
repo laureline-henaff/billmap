@@ -2,6 +2,11 @@ package strings;
 
 import java.util.Set;
 
+/**
+ * Strings for the french version of the application
+ *
+ * @author Yanis Buis
+ */
 public class Strings_fr extends Strings {
 
     public Strings_fr() {
@@ -19,8 +24,8 @@ public class Strings_fr extends Strings {
         if (key.equals("changeMap")) return "Changer de carte";
         if (key.equals("cancel")) return "Annuler";
         if (key.equals("addMap...")) return "Ajouter carte...";
-        if(key.equals("close")) return "Fermer";
-        if(key.equals("newMap")) return "Nouvelle carte";
+        if (key.equals("close")) return "Fermer";
+        if (key.equals("newMap")) return "Nouvelle carte";
         return null;
     }
 
