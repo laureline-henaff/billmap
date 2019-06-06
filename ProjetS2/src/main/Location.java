@@ -18,7 +18,7 @@ public class Location {
     private Billboard panneau;
     private boolean accepteRenouveller = false;
 
-    public Location(Client cleint, Billboard panneau, int nbTrancheReserve, Double tarif, String descriptionContenu) {
+    public Location(Client client, Billboard panneau, int nbTrancheReserve, Double tarif, String descriptionContenu) {
         this.client = client;
         this.panneau = panneau;
         this.nbTrancheReserve = nbTrancheReserve;
