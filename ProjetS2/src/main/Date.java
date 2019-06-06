@@ -37,8 +37,10 @@ public class Date {
         return date;
     }
 
-    public void addDays(int days) {
-        date = date.plusDays(days);
+    public Date addDays(int days) {
+    	Date date = new Date();
+    	date.setDate(date.date.plusDays(days));
+        return date;
     }
 
     public void addWeeks(int weeks) {
@@ -55,6 +57,10 @@ public class Date {
 
     public Period remains(Date date) {
         return Period.between(this.date, date.date);
+    }
+    
+    public void setDate(LocalDate date) {
+    	this.date = date;
     }
 
     @Override

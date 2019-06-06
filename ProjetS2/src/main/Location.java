@@ -1,7 +1,13 @@
 package main;
 
-public class Location {
+/**
+ * Class used to set the rent of the billboards
+ *
+ * @author Helary Valentin
+ */
 
+public class Location {
+	private final int JOUR_RESTANT = 5;
     private String descriptionContenu;
     private Date dateDebut;
     private Date dateFin;
@@ -10,6 +16,7 @@ public class Location {
     private int nbTrancheReserve; // il s'agit du nombre de trancheDureeLocation reserve
     private Client client;
     private Billboard panneau;
+    private boolean accepteRenouveller = false;
 
     public Location(Client cleint, Billboard panneau, int nbTrancheReserve, Double tarif, String descriptionContenu) {
         this.client = client;
@@ -18,6 +25,11 @@ public class Location {
         this.descriptionContenu = descriptionContenu;
         this.dateDebut = new Date();
         this.montantFacture = calculerMontantFacture(this.nbTrancheReserve, tarif);
+        this.dateFin = dateDebut.addDays(panneau.getTrancheDureeLocation() * nbTrancheReserve);
+        
+        if(accepteRenouveller){
+        	renouvellerLocation();
+        }
 
     }
 
@@ -28,7 +40,34 @@ public class Location {
         facture = nbTrancheReserve * tarif;
         return facture;
     }
-
+    
+    public String toString(){
+    	return this.getClient().getNomClient() + " début location : " +this.getDateDebut()+ "nombre de tranche de temps réservé "
+    			+this.getNbTrancheReserve() + " montant de la location : "+this.calculerMontantFacture(nbTrancheReserve, this.panneau.getTarif())+" description du contenu du panneau : "+this.getDescriptionContenu()+
+    			" fin de la location";
+    }
+    
+    public void afficherFacture() {
+    	System.out.println(this.toString());
+    }
+    
+    public boolean panneauRenouvellable(){
+    	boolean renouvellable = false;
+    	if( dateDebut.remains(dateFin).getDays() <= JOUR_RESTANT){
+    		renouvellable = true;
+    	}
+    		
+    	return renouvellable;
+    }
+    
+    public void renouvellerLocation(){
+    	if( panneauRenouvellable()  && accepteRenouveller){
+    		if(new Date() == dateFin){
+    			dateDebut = dateFin;
+    		}
+    	}
+    }
+   
 
     public String getDescriptionContenu() {
         return descriptionContenu;
@@ -79,9 +118,27 @@ public class Location {
         this.nbTrancheReserve = nbTrancheReserve;
     }
 
-    public void afficherFacture() {
 
-    }
+	public Client getClient() {
+		return client;
+	}
 
 
+	public void setClient(Client client) {
+		this.client = client;
+	}
+
+
+	public boolean isAccepteRenouveller() {
+		return accepteRenouveller;
+	}
+
+
+	public void setAccepteRenouveller(boolean accepteRenouveller) {
+		this.accepteRenouveller = accepteRenouveller;
+	}
+	
+	
+
+    
 }
