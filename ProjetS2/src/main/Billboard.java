@@ -2,6 +2,12 @@ package main;
 
 import java.io.Serializable;
 
+/**
+ * Class which allows billboard creation, update and to rent one of them.
+ * 
+ * @author Louis Gaubert
+ */
+
 public class Billboard implements Serializable {
 	
 	private static int referencePanneauAuto = 0;
@@ -13,8 +19,8 @@ public class Billboard implements Serializable {
     private Location loca; // Link between Location and BillBoard.
     private Client client; // Link between Client and Billboard.
     private int trancheDureeLocation; // this instance variable is the minimum value of day you can rent a billboard. You can choose the number (a positive one) you want.
-	private double posX;
-	private double posY;
+	private double posX; // posX and posY are used to place a billboard on a map.
+	private double posY; //
 
     public Billboard(double tarif,String adresse, int tDL) {
         this.tarif = tarif;
@@ -25,10 +31,6 @@ public class Billboard implements Serializable {
         this.disponible = 1;
         this.client = null;
         this.loca = null;
-    }
-    
-    public void setClient(Client cli){
-    		this.client = cli;
     }
     
     public void finLoue(){
@@ -50,7 +52,7 @@ public class Billboard implements Serializable {
     		System.out.println("Le client qui veut louer le panneau n'est pas valide !"); // TODO: error message.
     	} else {
 	    	Location loc = new Location(this.client, this, nbTrancheReserve, this.tarif, contenu);
-	    	//this.location = loc;
+	    	this.location = loc;
 	    	setClient(cli);
 	    	this.disponible = -1;
     	}
@@ -61,11 +63,15 @@ public class Billboard implements Serializable {
     	if(this.disponible == 1){
     		aAffiche = "Billboard: " + this.getReferencePanneau() + " Disponible " + this.getTarif() + " " + this.getTrancheDureeLocation();
     	} else if(this.disponible == 0) {
-    		aAffiche = "Billboard: " + this.getReferencePanneau() + " Renouvelable " + this.getTarif() + " " + this.getTrancheDureeLocation() + this.getClient() + " " + this.loca.getDateDebut() + " " +this.trancheDureeLocation;//.getDateFin();
+    		aAffiche = "Billboard: " + this.getReferencePanneau() + " Renouvelable " + this.getTarif() + " " + this.getTrancheDureeLocation() + this.getClient() + " " + this.loca.getDateDebut() + " " +this.trancheDureeLocation+ " " + this.loca.getDateFin();
     	} else {
-    		aAffiche = "Billboard: " + this.getReferencePanneau() + " Indisponible " + this.getTarif() + " " + this.getTrancheDureeLocation() + this.getClient() + " " + this.loca.getDateDebut() + " " +this.trancheDureeLocation;//.getDateFin();
+    		aAffiche = "Billboard: " + this.getReferencePanneau() + " Indisponible " + this.getTarif() + " " + this.getTrancheDureeLocation() + this.getClient() + " " + this.loca.getDateDebut() + " " +this.trancheDureeLocation + " "+ this.loca.getDateFin();
     	}
     	return aAffiche;
+    }
+    
+    public void setClient(Client cli){
+		this.client = cli;
     }
 
     public static int getReferencePanneauAuto() {
