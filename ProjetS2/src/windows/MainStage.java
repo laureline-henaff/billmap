@@ -132,6 +132,9 @@ public class MainStage extends Stage implements Displayable {
         Button listPan = new Button("Voir liste panneaux");
         Button searchPan = new Button("Rechercher panneau");
         Button enrCli = new Button("Enregistrer clients");
+        enrCli.setOnAction(event -> {
+            new AddClientStage().show();
+        });
         Button chaMap = new Button("Changer map");
         chaMap.setOnAction(event -> {
             MapChanger mapChanger = new MapChanger(this);

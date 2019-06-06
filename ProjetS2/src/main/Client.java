@@ -13,12 +13,12 @@ public class Client {
     private ArrayList<Billboard> billboards;
 
     public Client(String nom, String adr, String mal, String tel) {
-        this.numID++;
+        numID++;
         this.adresse = adr;
         this.mail = mal;
         this.nomClient = nom;
         this.telephone = tel;
-        this.numClient = this.numID;
+        this.numClient = numID;
     }
 
     //--------------------------------Getters and Setters
