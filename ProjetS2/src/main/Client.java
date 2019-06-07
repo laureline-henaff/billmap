@@ -1,41 +1,46 @@
 package main;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
-
-public class Client {
+/**
+ * Class to manage clients
+ *
+ * @author Robin Jauzelon
+ */
+public class Client implements Serializable {
     private static int numID = 0;
-    private int numClient;
-    private String nomClient;
+    private int id;
+    private String name;
     private String adresse;
     private String mail;
     private String telephone;
     private ArrayList<Billboard> billboards;
 
-    public Client(String nom, String adr, String mal, String tel) {
-        this.numID++;
+    public Client(String nom, String adr, String mail, String tel) {
+        numID++;
         this.adresse = adr;
-        this.mail = mal;
-        this.nomClient = nom;
+        this.mail = mail;
+        this.name = nom;
         this.telephone = tel;
-        this.numClient = this.numID;
+        this.id = numID;
     }
 
     //--------------------------------Getters and Setters
-    public int getNumClient() {
-        return numClient;
+    public int getId() {
+        return id;
     }
 
-    public void setNumClient(int numClient) {
-        this.numClient = numClient;
+    public void setId(int id) {
+        this.id = id;
     }
 
-    public String getNomClient() {
-        return nomClient;
+    public String getName() {
+        return name;
     }
 
-    public void setNomClient(String nomClient) {
-        this.nomClient = nomClient;
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getAdresse() {

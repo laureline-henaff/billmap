@@ -2,10 +2,16 @@ package main;
 
 import java.io.Serializable;
 
+/**
+ * Class which allows billboard creation, update and to rent one of them.
+ *
+ * @author Louis Gaubert
+ */
+
 public class Billboard implements Serializable {
-	
-	private static int referencePanneauAuto = 0;
-	
+
+    private static int referencePanneauAuto = 0;
+
     private int disponible; //1: available | 0: almost available | -1: not available
     private double tarif;
     private String adresse;
@@ -13,10 +19,10 @@ public class Billboard implements Serializable {
     private Location loca; // Link between Location and BillBoard.
     private Client client; // Link between Client and Billboard.
     private int trancheDureeLocation; // this instance variable is the minimum value of day you can rent a billboard. You can choose the number (a positive one) you want.
-	private double posX;
-	private double posY;
+    private double posX; // posX and posY are used to place a billboard on a map.
+    private double posY; //
 
-    public Billboard(double tarif,String adresse, int tDL) {
+    public Billboard(double tarif, String adresse, int tDL) {
         this.tarif = tarif;
         this.adresse = adresse;
         this.trancheDureeLocation = tDL;
@@ -26,113 +32,113 @@ public class Billboard implements Serializable {
         this.client = null;
         this.loca = null;
     }
-    
-    public void setClient(Client cli){
-    		this.client = cli;
+
+    public void finLoue() {
+        Date dateToday = new Date();
+        if (dateToday == this.loca.getDateFin()) {
+            this.client = null;
+            this.loca = null;
+            this.disponible = 1;
+            System.out.println("La location est terminée.");
+        } else {
+            System.out.println("La location n'est pas terminée"); // TODO: error message.
+        }
     }
-    
-    public void finLoue(){
-    	Date dateToday = new Date();
-    	if(dateToday == this.loca.getDateFin()){
-    		this.client = null;
-    		this.loca = null;
-    		this.disponible = 1;
-    		System.out.println("La location est terminée.");
-    	} else {
-    		System.out.println("La location n'est pas terminée"); // TODO: error message.
-    	}
+
+    public void loue(int nbTrancheReserve, String contenu, Client cli) {
+        if (this.client != null) {
+            System.out.println("Le panneau est déjà loué !"); // TODO: error message.
+        } else if (cli == null) {
+            System.out.println("Le client qui veut louer le panneau n'est pas valide !"); // TODO: error message.
+        } else {
+            Location loc = new Location(this.client, this, nbTrancheReserve, this.tarif, contenu);
+            this.loca = loc;
+            setClient(cli);
+            this.disponible = -1;
+        }
     }
-    
-    public void loue(int nbTrancheReserve, String contenu, Client cli){
-    	if(this.client != null){
-    		System.out.println("Le panneau est déjà loué !"); // TODO: error message.
-    	} else if(cli == null){
-    		System.out.println("Le client qui veut louer le panneau n'est pas valide !"); // TODO: error message.
-    	} else {
-	    	Location loc = new Location(this.client, this, nbTrancheReserve, this.tarif, contenu);
-	    	//this.location = loc;
-	    	setClient(cli);
-	    	this.disponible = -1;
-    	}
+
+    public String toString() {
+        String aAffiche = "";
+        if (this.disponible == 1) {
+            aAffiche = "Billboard: " + this.getReferencePanneau() + " Disponible " + this.getTarif() + " " + this.getTrancheDureeLocation();
+        } else if (this.disponible == 0) {
+            aAffiche = "Billboard: " + this.getReferencePanneau() + " Renouvelable " + this.getTarif() + " " + this.getTrancheDureeLocation() + this.getClient() + " " + this.loca.getDateDebut() + " " + this.trancheDureeLocation + " " + this.loca.getDateFin();
+        } else {
+            aAffiche = "Billboard: " + this.getReferencePanneau() + " Indisponible " + this.getTarif() + " " + this.getTrancheDureeLocation() + this.getClient() + " " + this.loca.getDateDebut() + " " + this.trancheDureeLocation + " " + this.loca.getDateFin();
+        }
+        return aAffiche;
     }
-    
-    public String toString(){
-    	String aAffiche = "";
-    	if(this.disponible == 1){
-    		aAffiche = "Billboard: " + this.getReferencePanneau() + " Disponible " + this.getTarif() + " " + this.getTrancheDureeLocation();
-    	} else if(this.disponible == 0) {
-    		aAffiche = "Billboard: " + this.getReferencePanneau() + " Renouvelable " + this.getTarif() + " " + this.getTrancheDureeLocation() + this.getClient() + " " + this.loca.getDateDebut() + " " +this.trancheDureeLocation;//.getDateFin();
-    	} else {
-    		aAffiche = "Billboard: " + this.getReferencePanneau() + " Indisponible " + this.getTarif() + " " + this.getTrancheDureeLocation() + this.getClient() + " " + this.loca.getDateDebut() + " " +this.trancheDureeLocation;//.getDateFin();
-    	}
-    	return aAffiche;
+
+    public void setClient(Client cli) {
+        this.client = cli;
     }
 
     public static int getReferencePanneauAuto() {
-		return referencePanneauAuto;
-	}
+        return referencePanneauAuto;
+    }
 
-	public static void setReferencePanneauAuto(int referencePanneauAuto) {
-		Billboard.referencePanneauAuto = referencePanneauAuto;
-	}
+    public static void setReferencePanneauAuto(int referencePanneauAuto) {
+        Billboard.referencePanneauAuto = referencePanneauAuto;
+    }
 
-	public int getDisponible() {
-		return disponible;
-	}
+    public int getDisponible() {
+        return disponible;
+    }
 
-	public double getTarif() {
-		return tarif;
-	}
+    public double getTarif() {
+        return tarif;
+    }
 
-	public double getPosX() {
-		return posX;
-	}
+    public double getPosX() {
+        return posX;
+    }
 
-	public void setPosX(double posX) {
-		this.posX = posX;
-	}
+    public void setPosX(double posX) {
+        this.posX = posX;
+    }
 
-	public double getPosY() {
-		return posY;
-	}
+    public double getPosY() {
+        return posY;
+    }
 
-	public void setPosY(double posY) {
-		this.posY = posY;
-	}
+    public void setPosY(double posY) {
+        this.posY = posY;
+    }
 
-	public void setTarif(double tarif) {
-		this.tarif = tarif;
-	}
+    public void setTarif(double tarif) {
+        this.tarif = tarif;
+    }
 
-	public String getAdresse() {
-		return adresse;
-	}
+    public String getAdresse() {
+        return adresse;
+    }
 
-	public void setAdresse(String adresse) {
-		this.adresse = adresse;
-	}
+    public void setAdresse(String adresse) {
+        this.adresse = adresse;
+    }
 
-	public int getReferencePanneau() {
-		return referencePanneau;
-	}
+    public int getReferencePanneau() {
+        return referencePanneau;
+    }
 
-	public void setReferencePanneau(int referencePanneau) {
-		this.referencePanneau = referencePanneau;
-	}
+    public void setReferencePanneau(int referencePanneau) {
+        this.referencePanneau = referencePanneau;
+    }
 
-	public int getTrancheDureeLocation() {
-		return trancheDureeLocation;
-	}
+    public int getTrancheDureeLocation() {
+        return trancheDureeLocation;
+    }
 
-	public void setTrancheDureeLocation(int trancheDureeLocation) {
-		this.trancheDureeLocation = trancheDureeLocation;
-	}
-	
-	public Client getClient(){
-		return client;
-	}
+    public void setTrancheDureeLocation(int trancheDureeLocation) {
+        this.trancheDureeLocation = trancheDureeLocation;
+    }
 
-	public Location getLoca() {
-		return loca;
-	}
+    public Client getClient() {
+        return client;
+    }
+
+    public Location getLoca() {
+        return loca;
+    }
 }

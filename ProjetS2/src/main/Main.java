@@ -7,16 +7,24 @@ import windows.MainStage;
 import java.io.File;
 
 public class Main extends Application {
+    private static MainStage mainStage;
 
     @Override
     public void start(Stage primaryStage) {
         File mapsDir = new File("maps");
-        if(!mapsDir.exists())
+        if (!mapsDir.exists())
             mapsDir.mkdir();
 
+        mainStage = new MainStage();
+        mainStage.show();
+    }
 
-        primaryStage = new MainStage();
-        primaryStage.show();
+    public static void addClient(Client client) {
+        mainStage.getMapNode().getMap().getClients().add(client);
+    }
+
+    public static MainStage getMainStage() {
+        return mainStage;
     }
 
     public static void main(String[] args) {

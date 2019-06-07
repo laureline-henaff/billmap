@@ -2,8 +2,9 @@ package nodes;
 
 import javafx.geometry.Rectangle2D;
 import javafx.scene.control.Alert;
-import javafx.scene.control.ChoiceDialog;
-import javafx.scene.control.Dialog;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.MenuItem;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
@@ -16,6 +17,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
+import java.util.Optional;
 
 public class MapNode extends Pane {
     private double startPosX, startPosY, offsetX, offsetY = 0;
@@ -23,6 +25,7 @@ public class MapNode extends Pane {
     private ImageView imageView;
     private double screenWidth, screenHeight;
     private Map map;
+    private ContextMenu contextMenu;
 
     /**
      * Construct a map with a background image. To use when creating a new map, not when loading one
@@ -32,15 +35,26 @@ public class MapNode extends Pane {
     public MapNode(Map map) {
         this.map = map;
         File img = new File(map.getImagePath());
-        System.out.println(map.getImagePath());
         //Verify that the image still exists
         if (img.exists())
             image = new Image("file:" + map.getImagePath());
         else {
-            Dialog dialog = new ChoiceDialog();
-            dialog.setContentText("L'image de la carte n'existe plus !");
-            dialog.initModality(Modality.APPLICATION_MODAL);
-            dialog.show();
+            //Show an error message
+            Alert alert = new Alert(Alert.AlertType.ERROR, "L'image de la carte n'existe plus !"); //TODO: translate
+            alert.initModality(Modality.APPLICATION_MODAL);
+            alert.setTitle("Erreur");
+            alert.setHeaderText("Image introuvable");
+            ButtonType delete = new ButtonType("Supprimer la carte");
+            ButtonType ignore = new ButtonType("Ignorer");
+            alert.getButtonTypes().setAll(delete, ignore);
+
+            Optional<ButtonType> result = alert.showAndWait();
+            if (result.isPresent()) {
+                if (result.get() == delete)
+                    map.getFile().delete();
+
+            }
+
         }
         imageView = new ImageView(image);
         this.getChildren().add(imageView);
@@ -53,6 +67,7 @@ public class MapNode extends Pane {
         //Set map container width and height
         this.setWidth(width());
         this.setHeight(height());
+        initContextMenu();
         handleDrag();
         placeBillboards();
     }
@@ -108,6 +123,30 @@ public class MapNode extends Pane {
         placeBillboards();
     }
 
+    private void initContextMenu() {
+        contextMenu = new ContextMenu();
+        MenuItem addBillboard = new MenuItem("Ajouter Panneau");
+        addBillboard.setOnAction(event -> {
+            //Handle Billboard positioning when the map has been moved
+            double layoutX = getLayoutX();
+            double layoutY = getLayoutY();
+            if (layoutX < 150)
+                layoutX = -layoutX;
+            else
+                layoutX = -contextMenu.getWidth();
+
+            if (layoutY < 11)
+                layoutY = -layoutY;
+
+            //Place the new billboard
+            addBillboard(new Billboard(55, "lannion", 78), contextMenu.getX() + layoutX, contextMenu.getY() + layoutY);
+        });
+        contextMenu.getItems().addAll(addBillboard);
+        this.setOnContextMenuRequested(event -> {
+            contextMenu.show(this, event.getScreenX(), event.getScreenY());
+        });
+    }
+
     public void save() {
         try {
             FileOutputStream fos = new FileOutputStream(map.getFile());
@@ -116,6 +155,7 @@ public class MapNode extends Pane {
             oos.close();
         } catch (IOException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR, "Erreur lors de la sauvegarde."); //TODO: translate
+            alert.show();
             e.printStackTrace();
         }
     }

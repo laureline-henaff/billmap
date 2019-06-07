@@ -1,10 +1,16 @@
 package main;
 
+<<<<<<< HEAD
 /**
  * Class used to set the rent of the billboards
  *
  * @author Helary Valentin
  */
+=======
+import java.io.Serializable;
+
+public class Location implements Serializable {
+>>>>>>> 60e2a5ea2d8db219cf101e18ad6dc6c51207ce7c
 
 public class Location {
 	private final int JOUR_RESTANT = 5;

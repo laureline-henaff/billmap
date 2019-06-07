@@ -2,9 +2,9 @@ package windows;
 
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.AnchorPane;
-import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import main.Displayable;
@@ -19,17 +19,25 @@ import java.io.File;
  * @author Yanis Buis
  */
 public class MapChanger extends Stage implements Displayable {
+    //Nodes
     private AnchorPane root;
     private Scene scene;
     private ListView<String> mapsList;
-    private FileChooser explorer;
-    private FileChooser.ExtensionFilter imageFilter = new FileChooser.ExtensionFilter("Image", "*.jpg", "*.jpeg", "*.png", "*.gif", "*.webm");
     private MainStage ownerWindow;
     private MapNode firstMap;
     private MapNode newMap;
+
+    //Windows
+    private ImageExplorer explorer;
+
+    //Data
     private File chosen;
 
-
+    /**
+     * Constructor for the Map Changer Window.
+     *
+     * @param ownerWindow the window from where this was called
+     */
     public MapChanger(MainStage ownerWindow) {
         this.ownerWindow = ownerWindow;
         firstMap = ownerWindow.getMapNode();
@@ -46,9 +54,11 @@ public class MapChanger extends Stage implements Displayable {
 
         setList();
         setButtons();
-        setExplorer();
     }
 
+    /**
+     * Set the list of maps from the files stored in the maps/ directory
+     */
     private void setList() {
         File mapsDir = new File("maps");
         File[] maps = mapsDir.listFiles();
@@ -63,9 +73,16 @@ public class MapChanger extends Stage implements Displayable {
         });
     }
 
+    /**
+     * Initialize the buttons of the window : Add Map, Ok, Cancel
+     */
     private void setButtons() {
+        ButtonBar buttonBar = new ButtonBar();
+
+        //Create the button for add a map from an image and set its effect
         Button addMap = new Button(strings.getString("addMap..."));
         addMap.setOnAction(event -> {
+            explorer = new ImageExplorer();
             File chosen = explorer.showOpenDialog(this);
             if (chosen != null) {
                 Map map = new Map(chosen.getAbsolutePath());
@@ -74,6 +91,7 @@ public class MapChanger extends Stage implements Displayable {
             }
         });
 
+        //Create the button for applying changes and set its effect
         Button change = new Button("Ok");
         change.setOnAction(event -> {
             if (chosen != null) {
@@ -90,18 +108,12 @@ public class MapChanger extends Stage implements Displayable {
             ownerWindow.setMapNode(firstMap);
             close();
         });
-        root.getChildren().addAll(addMap, change, cancel);
-        AnchorPane.setBottomAnchor(addMap, 0.0);
-        AnchorPane.setRightAnchor(addMap, 0.0);
-        AnchorPane.setBottomAnchor(change, 0.0);
-        AnchorPane.setRightAnchor(change, 80.0);
-        AnchorPane.setBottomAnchor(cancel, 0.0);
-        AnchorPane.setRightAnchor(cancel, 120.0);
-    }
 
-    private void setExplorer() {
-        explorer = new FileChooser();
-        explorer.getExtensionFilters().add(imageFilter);
-        show();
+        buttonBar.getButtons().addAll(addMap, change, cancel);
+        buttonBar.setButtonMinWidth(100);
+
+        root.getChildren().add(buttonBar);
+        AnchorPane.setBottomAnchor(buttonBar, 10.0);
+        AnchorPane.setRightAnchor(buttonBar, 10.0);
     }
 }
