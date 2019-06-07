@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="ASCII"?>
 <application:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:advanced="http://www.eclipse.org/ui/2010/UIModel/application/ui/advanced" xmlns:application="http://www.eclipse.org/ui/2010/UIModel/application" xmlns:basic="http://www.eclipse.org/ui/2010/UIModel/application/ui/basic" xmlns:menu="http://www.eclipse.org/ui/2010/UIModel/application/ui/menu" xmi:id="_qOt10YhSEemUcP003o1z3Q" elementId="org.eclipse.e4.legacy.ide.application" contributorURI="platform:/plugin/org.eclipse.platform" selectedElement="_qOt10ohSEemUcP003o1z3Q" bindingContexts="_qOt11IhSEemUcP003o1z3Q">
-  <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;workbench>&#xA;&lt;mruList>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;Main.java&quot; tooltip=&quot;ProjetS2/src/main/Main.java&quot;>&#xA;&lt;persistable path=&quot;/ProjetS2/src/main/Main.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;Location.java&quot; tooltip=&quot;ProjetS2/src/main/Location.java&quot;>&#xA;&lt;persistable path=&quot;/ProjetS2/src/main/Location.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;Date.java&quot; tooltip=&quot;ProjetS2/src/main/Date.java&quot;>&#xA;&lt;persistable path=&quot;/ProjetS2/src/main/Date.java&quot;/>&#xA;&lt;/file>&#xA;&lt;/mruList>&#xA;&lt;/workbench>"/>
+  <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;workbench>&#xA;&lt;mruList>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;AddRental.java&quot; tooltip=&quot;ProjetS2/src/windows/AddRental.java&quot;>&#xA;&lt;persistable path=&quot;/ProjetS2/src/windows/AddRental.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;BillboardMenu.java&quot; tooltip=&quot;ProjetS2/src/nodes/BillboardMenu.java&quot;>&#xA;&lt;persistable path=&quot;/ProjetS2/src/nodes/BillboardMenu.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;BillboardCircle.java&quot; tooltip=&quot;ProjetS2/src/nodes/BillboardCircle.java&quot;>&#xA;&lt;persistable path=&quot;/ProjetS2/src/nodes/BillboardCircle.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;ClientManagementStage.java&quot; tooltip=&quot;ProjetS2/src/windows/ClientManagementStage.java&quot;>&#xA;&lt;persistable path=&quot;/ProjetS2/src/windows/ClientManagementStage.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;Main.java&quot; tooltip=&quot;ProjetS2/src/main/Main.java&quot;>&#xA;&lt;persistable path=&quot;/ProjetS2/src/main/Main.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;addRental.java&quot; tooltip=&quot;ProjetS2/src/windows/addRental.java&quot;>&#xA;&lt;persistable path=&quot;/ProjetS2/src/windows/addRental.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;AddClientStage.java&quot; tooltip=&quot;ProjetS2/src/windows/AddClientStage.java&quot;>&#xA;&lt;persistable path=&quot;/ProjetS2/src/windows/AddClientStage.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;Location.java&quot; tooltip=&quot;ProjetS2/src/main/Location.java&quot;>&#xA;&lt;persistable path=&quot;/ProjetS2/src/main/Location.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;Date.java&quot; tooltip=&quot;ProjetS2/src/main/Date.java&quot;>&#xA;&lt;persistable path=&quot;/ProjetS2/src/main/Date.java&quot;/>&#xA;&lt;/file>&#xA;&lt;file factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;Billboard.java&quot; tooltip=&quot;ProjetS2/src/main/Billboard.java&quot;>&#xA;&lt;persistable path=&quot;/ProjetS2/src/main/Billboard.java&quot;/>&#xA;&lt;/file>&#xA;&lt;/mruList>&#xA;&lt;/workbench>"/>
   <tags>activeSchemeId:org.eclipse.ui.defaultAcceleratorConfiguration</tags>
   <tags>ModelMigrationProcessor.001</tags>
-  <children xsi:type="basic:TrimmedWindow" xmi:id="_qOt10ohSEemUcP003o1z3Q" elementId="IDEWindow" contributorURI="platform:/plugin/org.eclipse.platform" selectedElement="_qwnpAohSEemUcP003o1z3Q" label="%trimmedwindow.label.eclipseSDK" x="0" y="0" width="1600" height="496">
+  <children xsi:type="basic:TrimmedWindow" xmi:id="_qOt10ohSEemUcP003o1z3Q" elementId="IDEWindow" contributorURI="platform:/plugin/org.eclipse.platform" selectedElement="_qwnpAohSEemUcP003o1z3Q" label="%trimmedwindow.label.eclipseSDK" x="0" y="0" width="640" height="1000">
     <persistedState key="coolBarVisible" value="true"/>
     <persistedState key="perspectiveBarVisible" value="true"/>
     <persistedState key="isRestored" value="true"/>
@@ -72,14 +72,14 @@
           <tags>persp.showIn:org.eclipse.tm.terminal.view.ui.TerminalsView</tags>
           <tags>persp.actionSet:org.eclipse.wst.ws.explorer.explorer</tags>
           <children xsi:type="basic:PartSashContainer" xmi:id="_q5USAYhSEemUcP003o1z3Q" selectedElement="_q5USB4hSEemUcP003o1z3Q" horizontal="true">
-            <children xsi:type="basic:PartStack" xmi:id="_q5USAohSEemUcP003o1z3Q" elementId="topLeft" containerData="1503" selectedElement="_q5USA4hSEemUcP003o1z3Q">
+            <children xsi:type="basic:PartStack" xmi:id="_q5USAohSEemUcP003o1z3Q" elementId="topLeft" containerData="1617" selectedElement="_q5USA4hSEemUcP003o1z3Q">
               <children xsi:type="advanced:Placeholder" xmi:id="_q5USA4hSEemUcP003o1z3Q" elementId="org.eclipse.ui.navigator.ProjectExplorer" ref="_q5LvIIhSEemUcP003o1z3Q"/>
               <children xsi:type="advanced:Placeholder" xmi:id="_q5USBIhSEemUcP003o1z3Q" elementId="org.eclipse.ui.views.ResourceNavigator" toBeRendered="false" ref="_q5M9QIhSEemUcP003o1z3Q"/>
               <children xsi:type="advanced:Placeholder" xmi:id="_q5USBYhSEemUcP003o1z3Q" elementId="org.eclipse.jdt.ui.TypeHierarchy" toBeRendered="false" ref="_q5M9QYhSEemUcP003o1z3Q"/>
               <children xsi:type="advanced:Placeholder" xmi:id="_q5USBohSEemUcP003o1z3Q" elementId="org.eclipse.jdt.ui.PackagesView" toBeRendered="false" ref="_q5QAkIhSEemUcP003o1z3Q"/>
             </children>
-            <children xsi:type="basic:PartSashContainer" xmi:id="_q5USB4hSEemUcP003o1z3Q" containerData="8497" selectedElement="_q5USCIhSEemUcP003o1z3Q">
-              <children xsi:type="basic:PartSashContainer" xmi:id="_q5USCIhSEemUcP003o1z3Q" containerData="9000" selectedElement="_q5USCYhSEemUcP003o1z3Q" horizontal="true">
+            <children xsi:type="basic:PartSashContainer" xmi:id="_q5USB4hSEemUcP003o1z3Q" containerData="8383" selectedElement="_q5USDYhSEemUcP003o1z3Q">
+              <children xsi:type="basic:PartSashContainer" xmi:id="_q5USCIhSEemUcP003o1z3Q" containerData="7943" selectedElement="_q5USCYhSEemUcP003o1z3Q" horizontal="true">
                 <children xsi:type="advanced:Placeholder" xmi:id="_q5USCYhSEemUcP003o1z3Q" elementId="org.eclipse.ui.editorss" containerData="7000" ref="_q5GPkIhSEemUcP003o1z3Q"/>
                 <children xsi:type="basic:PartStack" xmi:id="_q5USCohSEemUcP003o1z3Q" elementId="topRight" visible="false" containerData="3000" selectedElement="_q5USC4hSEemUcP003o1z3Q">
                   <tags>Minimized</tags>
@@ -87,7 +87,7 @@
                   <children xsi:type="advanced:Placeholder" xmi:id="_q5USDIhSEemUcP003o1z3Q" elementId="org.eclipse.mylyn.tasks.ui.views.tasks" ref="_q5Sc0ohSEemUcP003o1z3Q"/>
                 </children>
               </children>
-              <children xsi:type="basic:PartStack" xmi:id="_q5USDYhSEemUcP003o1z3Q" elementId="bottomRight" containerData="1000" selectedElement="_q5USFYhSEemUcP003o1z3Q">
+              <children xsi:type="basic:PartStack" xmi:id="_q5USDYhSEemUcP003o1z3Q" elementId="bottomRight" containerData="2057" selectedElement="_q5USFYhSEemUcP003o1z3Q">
                 <children xsi:type="advanced:Placeholder" xmi:id="_q5USDohSEemUcP003o1z3Q" elementId="org.eclipse.ui.views.AllMarkersView" ref="_q5QnoIhSEemUcP003o1z3Q"/>
                 <children xsi:type="advanced:Placeholder" xmi:id="_q5USD4hSEemUcP003o1z3Q" elementId="org.eclipse.ui.views.PropertySheet" ref="_q5QnoYhSEemUcP003o1z3Q"/>
                 <children xsi:type="advanced:Placeholder" xmi:id="_q5USEIhSEemUcP003o1z3Q" elementId="org.eclipse.wst.server.ui.ServersView" ref="_q5ROsIhSEemUcP003o1z3Q"/>
@@ -134,27 +134,63 @@
       <tags>categoryTag:Help</tags>
     </sharedElements>
     <sharedElements xsi:type="advanced:Area" xmi:id="_q5GPkIhSEemUcP003o1z3Q" elementId="org.eclipse.ui.editorss" selectedElement="_q5GPkYhSEemUcP003o1z3Q">
-      <children xsi:type="basic:PartStack" xmi:id="_q5GPkYhSEemUcP003o1z3Q" elementId="org.eclipse.e4.primaryDataStack" selectedElement="_6Gw3IIhTEemnkI8EjBoOKQ">
+      <children xsi:type="basic:PartStack" xmi:id="_q5GPkYhSEemUcP003o1z3Q" elementId="org.eclipse.e4.primaryDataStack" selectedElement="_5S5icIkdEemFA6JcC1plqg">
         <tags>org.eclipse.e4.primaryDataStack</tags>
         <tags>EditorStack</tags>
         <tags>active</tags>
         <tags>noFocus</tags>
         <children xsi:type="basic:Part" xmi:id="_6Gw3IIhTEemnkI8EjBoOKQ" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="Location.java" iconURI="platform:/plugin/org.eclipse.jdt.ui/icons/full/obj16/jcu_obj.png" closeable="true">
-          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;Location.java&quot; partName=&quot;Location.java&quot; title=&quot;Location.java&quot; tooltip=&quot;ProjetS2/src/main/Location.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProjetS2/src/main/Location.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;1023&quot; selectionTopPixel=&quot;534&quot;/>&#xA;&lt;/editor>"/>
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;Location.java&quot; partName=&quot;Location.java&quot; title=&quot;Location.java&quot; tooltip=&quot;ProjetS2/src/main/Location.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProjetS2/src/main/Location.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;96&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;1170&quot; selectionTopPixel=&quot;79&quot;/>&#xA;&lt;/editor>"/>
+          <tags>Editor</tags>
+          <tags>org.eclipse.jdt.ui.CompilationUnitEditor</tags>
+          <tags>removeOnHide</tags>
+        </children>
+        <children xsi:type="basic:Part" xmi:id="_5S5icIkdEemFA6JcC1plqg" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="AddRental.java" iconURI="platform:/plugin/org.eclipse.jdt.ui/icons/full/obj16/jcu_obj.png" closeable="true">
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;AddRental.java&quot; partName=&quot;AddRental.java&quot; title=&quot;AddRental.java&quot; tooltip=&quot;ProjetS2/src/windows/AddRental.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProjetS2/src/windows/AddRental.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;2062&quot; selectionTopPixel=&quot;119&quot;/>&#xA;&lt;/editor>"/>
           <tags>Editor</tags>
           <tags>org.eclipse.jdt.ui.CompilationUnitEditor</tags>
           <tags>removeOnHide</tags>
           <tags>active</tags>
           <tags>activeOnClose</tags>
         </children>
+        <children xsi:type="basic:Part" xmi:id="_ART0IIkgEemFA6JcC1plqg" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="ClientManagementStage.java" iconURI="platform:/plugin/org.eclipse.jdt.ui/icons/full/obj16/jcu_obj.png" closeable="true">
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;ClientManagementStage.java&quot; partName=&quot;ClientManagementStage.java&quot; title=&quot;ClientManagementStage.java&quot; tooltip=&quot;ProjetS2/src/windows/ClientManagementStage.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProjetS2/src/windows/ClientManagementStage.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;214&quot; selectionOffset=&quot;2797&quot; selectionTopPixel=&quot;819&quot;/>&#xA;&lt;/editor>"/>
+          <tags>Editor</tags>
+          <tags>org.eclipse.jdt.ui.CompilationUnitEditor</tags>
+          <tags>removeOnHide</tags>
+        </children>
+        <children xsi:type="basic:Part" xmi:id="_8QkU0IkaEemFA6JcC1plqg" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="Billboard.java" iconURI="platform:/plugin/org.eclipse.jdt.ui/icons/full/obj16/jcu_obj.png" closeable="true">
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;Billboard.java&quot; partName=&quot;Billboard.java&quot; title=&quot;Billboard.java&quot; tooltip=&quot;ProjetS2/src/main/Billboard.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProjetS2/src/main/Billboard.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;154&quot; selectionTopPixel=&quot;0&quot;/>&#xA;&lt;/editor>"/>
+          <tags>Editor</tags>
+          <tags>org.eclipse.jdt.ui.CompilationUnitEditor</tags>
+          <tags>removeOnHide</tags>
+        </children>
         <children xsi:type="basic:Part" xmi:id="_ht1vAIhUEemnkI8EjBoOKQ" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="Date.java" iconURI="platform:/plugin/org.eclipse.jdt.ui/icons/full/obj16/jcu_obj.png" closeable="true">
-          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;Date.java&quot; partName=&quot;Date.java&quot; title=&quot;Date.java&quot; tooltip=&quot;ProjetS2/src/main/Date.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProjetS2/src/main/Date.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;94&quot; selectionOffset=&quot;133&quot; selectionTopPixel=&quot;0&quot;/>&#xA;&lt;/editor>"/>
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;Date.java&quot; partName=&quot;Date.java&quot; title=&quot;Date.java&quot; tooltip=&quot;ProjetS2/src/main/Date.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProjetS2/src/main/Date.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;2&quot; selectionOffset=&quot;1266&quot; selectionTopPixel=&quot;330&quot;/>&#xA;&lt;/editor>"/>
           <tags>Editor</tags>
           <tags>org.eclipse.jdt.ui.CompilationUnitEditor</tags>
           <tags>removeOnHide</tags>
         </children>
         <children xsi:type="basic:Part" xmi:id="_ayM48IhcEemnkI8EjBoOKQ" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="Main.java" iconURI="platform:/plugin/org.eclipse.jdt.ui/icons/full/obj16/jcu_obj.png" closeable="true">
           <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;Main.java&quot; partName=&quot;Main.java&quot; title=&quot;Main.java&quot; tooltip=&quot;ProjetS2/src/main/Main.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProjetS2/src/main/Main.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;370&quot; selectionTopPixel=&quot;0&quot;/>&#xA;&lt;/editor>"/>
+          <tags>Editor</tags>
+          <tags>org.eclipse.jdt.ui.CompilationUnitEditor</tags>
+          <tags>removeOnHide</tags>
+        </children>
+        <children xsi:type="basic:Part" xmi:id="_53Z9sIkdEemFA6JcC1plqg" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="AddClientStage.java" iconURI="platform:/plugin/org.eclipse.jdt.ui/icons/full/obj16/jcu_obj.png" closeable="true">
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;AddClientStage.java&quot; partName=&quot;AddClientStage.java&quot; title=&quot;AddClientStage.java&quot; tooltip=&quot;ProjetS2/src/windows/AddClientStage.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProjetS2/src/windows/AddClientStage.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;0&quot; selectionTopPixel=&quot;0&quot;/>&#xA;&lt;/editor>"/>
+          <tags>Editor</tags>
+          <tags>org.eclipse.jdt.ui.CompilationUnitEditor</tags>
+          <tags>removeOnHide</tags>
+        </children>
+        <children xsi:type="basic:Part" xmi:id="_KhVgMIklEemFA6JcC1plqg" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="BillboardMenu.java" iconURI="platform:/plugin/org.eclipse.jdt.ui/icons/full/obj16/jcu_obj.png" closeable="true">
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;BillboardMenu.java&quot; partName=&quot;BillboardMenu.java&quot; title=&quot;BillboardMenu.java&quot; tooltip=&quot;ProjetS2/src/nodes/BillboardMenu.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProjetS2/src/nodes/BillboardMenu.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;32&quot; selectionOffset=&quot;1543&quot; selectionTopPixel=&quot;660&quot;/>&#xA;&lt;/editor>"/>
+          <tags>Editor</tags>
+          <tags>org.eclipse.jdt.ui.CompilationUnitEditor</tags>
+          <tags>removeOnHide</tags>
+        </children>
+        <children xsi:type="basic:Part" xmi:id="_edDAsIklEemFA6JcC1plqg" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="BillboardCircle.java" iconURI="platform:/plugin/org.eclipse.jdt.ui/icons/full/obj16/jcu_obj.png" closeable="true">
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;BillboardCircle.java&quot; partName=&quot;BillboardCircle.java&quot; title=&quot;BillboardCircle.java&quot; tooltip=&quot;ProjetS2/src/nodes/BillboardCircle.java&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/ProjetS2/src/nodes/BillboardCircle.java&quot;/>&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;699&quot; selectionTopPixel=&quot;158&quot;/>&#xA;&lt;/editor>"/>
           <tags>Editor</tags>
           <tags>org.eclipse.jdt.ui.CompilationUnitEditor</tags>
           <tags>removeOnHide</tags>
@@ -294,7 +330,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_qylX4IhSEemUcP003o1z3Q" elementId="org.eclipse.ui.workbench.file">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_cYM8gIhTEemnkI8EjBoOKQ" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.png" tooltip="Print" command="_qPIF74hSEemUcP003o1z3Q"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_3iQBAIkZEemFA6JcC1plqg" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.png" tooltip="Print" command="_qPIF74hSEemUcP003o1z3Q"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_qylX4YhSEemUcP003o1z3Q" elementId="additions" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -324,7 +360,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_qylX5YhSEemUcP003o1z3Q" elementId="org.eclipse.ui.workbench.navigate">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_cYOxsohTEemnkI8EjBoOKQ" elementId="org.eclipse.ui.window.pinEditor" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.png" tooltip="Pin Editor" type="Check" command="_qPIFjohSEemUcP003o1z3Q"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_3iSdQIkZEemFA6JcC1plqg" elementId="org.eclipse.ui.window.pinEditor" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.png" tooltip="Pin Editor" type="Check" command="_qPIFjohSEemUcP003o1z3Q"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_qylX5ohSEemUcP003o1z3Q" elementId="group.editor" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -3037,7 +3073,7 @@
   <addons xmi:id="_qOuc6YhSEemUcP003o1z3Q" elementId="MinMax Addon" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.minmax.MinMaxAddon"/>
   <addons xmi:id="_qOuc6ohSEemUcP003o1z3Q" elementId="org.eclipse.ui.workbench.addon.0" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.ui.workbench/org.eclipse.e4.ui.internal.workbench.addons.HandlerProcessingAddon"/>
   <addons xmi:id="_qOzVYIhSEemUcP003o1z3Q" elementId="SplitterAddon" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.splitteraddon.SplitterAddon"/>
-  <addons xmi:id="_bbrC0YhTEemnkI8EjBoOKQ" elementId="org.eclipse.ui.ide.addon.0" contributionURI="bundleclass://org.eclipse.ui.ide/org.eclipse.ui.internal.ide.addons.SaveAllDirtyPartsAddon"/>
+  <addons xmi:id="_IYS0IKimEeS11vbz3f9ezw" elementId="org.eclipse.ui.ide.addon.0" contributorURI="platform:/plugin/org.eclipse.ui.ide" contributionURI="bundleclass://org.eclipse.ui.ide/org.eclipse.ui.internal.ide.addons.SaveAllDirtyPartsAddon"/>
   <addons xmi:id="_dz0JgGOlEeSMMaPQU2nlzw" elementId="org.eclipse.ui.ide.application.addon.0" contributorURI="platform:/plugin/org.eclipse.ui.ide.application" contributionURI="bundleclass://org.eclipse.ui.ide.application/org.eclipse.ui.internal.ide.application.addons.ModelCleanupAddon"/>
   <categories xmi:id="_qPB-4IhSEemUcP003o1z3Q" elementId="org.eclipse.ui.category.edit" name="Edit"/>
   <categories xmi:id="_qPB-4YhSEemUcP003o1z3Q" elementId="org.eclipse.mylyn.wikitext.ui.editor.category" name="WikiText Markup Editing Commands" description="commands for editing lightweight markup"/>

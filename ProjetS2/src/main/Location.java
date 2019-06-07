@@ -1,18 +1,16 @@
 package main;
 
-<<<<<<< HEAD
+
 /**
  * Class used to set the rent of the billboards
  *
  * @author Helary Valentin
  */
-=======
+
 import java.io.Serializable;
 
 public class Location implements Serializable {
->>>>>>> 60e2a5ea2d8db219cf101e18ad6dc6c51207ce7c
 
-public class Location {
 	private final int JOUR_RESTANT = 5;
     private String descriptionContenu;
     private Date dateDebut;
@@ -39,7 +37,6 @@ public class Location {
 
     }
 
-
     public Double calculerMontantFacture(int nbTrancheReserve, double tarif) {
         Double facture = 0.0;
 
@@ -48,7 +45,7 @@ public class Location {
     }
     
     public String toString(){
-    	return this.getClient().getNomClient() + " début location : " +this.getDateDebut()+ "nombre de tranche de temps réservé "
+    	return this.getClient().getName() + " début location : " +this.getDateDebut()+ "nombre de tranche de temps réservé "
     			+this.getNbTrancheReserve() + " montant de la location : "+this.calculerMontantFacture(nbTrancheReserve, this.panneau.getTarif())+" description du contenu du panneau : "+this.getDescriptionContenu()+
     			" fin de la location";
     }
@@ -61,6 +58,7 @@ public class Location {
     	boolean renouvellable = false;
     	if( dateDebut.remains(dateFin).getDays() <= JOUR_RESTANT){
     		renouvellable = true;
+    		panneau.setDisponible(0);
     	}
     		
     	return renouvellable;
@@ -143,8 +141,4 @@ public class Location {
 	public void setAccepteRenouveller(boolean accepteRenouveller) {
 		this.accepteRenouveller = accepteRenouveller;
 	}
-	
-	
-
-    
 }

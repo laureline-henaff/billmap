@@ -37,17 +37,12 @@ public class Date {
         return date;
     }
 
-<<<<<<< HEAD
+
     public Date addDays(int days) {
     	Date date = new Date();
     	date.setDate(date.date.plusDays(days));
         return date;
-=======
-    public void addDays(int days) {
-        date = date.plusDays(days);
-
->>>>>>> 60e2a5ea2d8db219cf101e18ad6dc6c51207ce7c
-    }
+	}
 
     public void addWeeks(int weeks) {
         date = date.plusWeeks(weeks);
