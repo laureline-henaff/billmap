@@ -2,10 +2,7 @@ package windows;
 
 import javafx.collections.FXCollections;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
@@ -13,6 +10,7 @@ import javafx.stage.Stage;
 import main.Client;
 
 import java.util.ArrayList;
+import java.util.Optional;
 
 /**
  * This window is the gate to all clients manipulations : add, modify, delete
@@ -95,8 +93,14 @@ public class ClientManagementStage extends Stage {
         deleteBtn = new Button("Supprimer");
         deleteBtn.setDisable(true);
         deleteBtn.setOnAction(event -> {
-            ownerWindow.getMapNode().getMap().getClients().remove(clientsTable.getSelectionModel().getSelectedItem());
-            updateList();
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Voulez-vous vraiment supprimer ce client ?", ButtonType.YES, ButtonType.NO);
+            Optional<ButtonType> result = alert.showAndWait();
+            if(result.isPresent()) {
+                if(result.get() == ButtonType.YES) {
+                    ownerWindow.getMapNode().getMap().getClients().remove(clientsTable.getSelectionModel().getSelectedItem());
+                    updateList();
+                }
+            }
         });
 
         modifyBtn = new Button("Modifier...");
@@ -122,5 +126,21 @@ public class ClientManagementStage extends Stage {
     private void updateList() {
         clients = ownerWindow.getMapNode().getMap().getClients();
         clientsTable.setItems(FXCollections.observableArrayList(clients));
+    }
+
+    protected Button getDeleteBtn() {
+        return deleteBtn;
+    }
+
+    protected Button getModifyBtn() {
+        return modifyBtn;
+    }
+
+    protected Button getAddBtn() {
+        return addBtn;
+    }
+
+    public TableView<Client> getClientsTable() {
+        return clientsTable;
     }
 }

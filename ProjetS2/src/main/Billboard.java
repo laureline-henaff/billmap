@@ -48,17 +48,6 @@ public class Billboard implements Serializable {
         this.loca = null;
     }
 
-    public void finLoue() {
-        Date dateToday = new Date();
-        if (dateToday == this.loca.getDateFin()) {
-            this.client = null;
-            this.loca = null;
-            this.disponible = 1;
-            System.out.println("La location est terminée.");
-        } else {
-            System.out.println("La location n'est pas terminée"); // TODO: error message.
-        }
-    }
 
     public void loue(int nbTrancheReserve, String contenu, Client cli) {
         if (this.client != null) {
@@ -101,8 +90,14 @@ public class Billboard implements Serializable {
     public int getDisponible() {
         return disponible;
     }
+    
+    
+    public void setDisponible(int disponible) {
+		this.disponible = disponible;
+	}
 
-    public double getTarif() {
+
+	public double getTarif() {
         return tarif;
     }
 
