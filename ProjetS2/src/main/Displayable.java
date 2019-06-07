@@ -8,5 +8,5 @@ import java.util.ResourceBundle;
 public interface Displayable {
 
     ResourceBundle strings = StringsHandler.getLocalStrings();
-    Image icon = new Image("file:res/drawable/icon.png");
+    Image icon = new Image("file:res/raw/icon.jpg");
 }
