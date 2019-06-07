@@ -11,6 +11,7 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Modality;
 import javafx.stage.Screen;
 import main.Billboard;
+import main.Client;
 import main.Map;
 
 import java.io.File;
@@ -139,7 +140,9 @@ public class MapNode extends Pane {
                 layoutY = -layoutY;
 
             //Place the new billboard
-            addBillboard(new Billboard(55, "lannion", 78), contextMenu.getX() + layoutX, contextMenu.getY() + layoutY);
+            Billboard b = new Billboard(55, "lannion", 78, contextMenu.getX() + layoutX, contextMenu.getY() + layoutY);
+            Client c = new Client("JeanViLeTest", "queJeVaiFaire", "desuite@mtn.fr", "0213457878");
+            addBillboard(b, contextMenu.getX() + layoutX, contextMenu.getY() + layoutY);
         });
         contextMenu.getItems().addAll(addBillboard);
         this.setOnContextMenuRequested(event -> {

@@ -143,6 +143,11 @@ public class MainStage extends Stage implements Displayable {
             clientManagementStage.show();
         });
         Button listPan = new Button("Voir liste panneaux");
+        
+        listPan.setOnAction( e -> {
+        	new BillboardListStage(mapNode.getMap().getBillboards()).show();
+        });
+        
         Button searchPan = new Button("Rechercher panneau");
         Button enrCli = new Button("Enregistrer clients");
         enrCli.setOnAction(event -> {

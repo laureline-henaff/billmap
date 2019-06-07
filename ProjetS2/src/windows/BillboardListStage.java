@@ -1,13 +1,19 @@
 package windows;
 
+import java.util.ArrayList;
+
+import javafx.collections.FXCollections;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
+import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import main.Billboard;
+import main.Client;
 import main.Displayable;
 
 /**
@@ -24,12 +30,13 @@ public class BillboardListStage extends Stage implements Displayable {
 	private AnchorPane root = new AnchorPane();
 	private ButtonBar bnBar = new ButtonBar();
 	private TableView<Billboard> billboardList = new TableView<Billboard>();
+	private ArrayList<Billboard> bbList = new ArrayList<Billboard>();
 	private Button bnAdd = new Button("Ajouter Panneau");
 	private Button bnRemove = new Button("Supprimer Panneau");
 	private Button bnModify = new Button("Modifier Panneau");
 	private Button bnGoBack = new Button("Retour");
 	
-	public BillboardListStage(){
+	public BillboardListStage(ArrayList<Billboard> bbl){
         this.setTitle("Liste des panneaux");
         scene = new Scene(root);
         this.setScene(scene);
@@ -39,6 +46,7 @@ public class BillboardListStage extends Stage implements Displayable {
         this.setWidth(1000);
         this.setMinHeight(200);
         this.setMinWidth(642);
+        bbList = bbl;
         creerContenu();
         /*
         //The list of every actions possible.
@@ -60,6 +68,29 @@ public class BillboardListStage extends Stage implements Displayable {
 	}
 	
 	private Parent creerContenu(){
+		
+		billboardList.setItems(FXCollections.observableArrayList(bbList));
+		
+		TableColumn<Billboard, String> refCol = new TableColumn<>("Référence");
+		refCol.setCellValueFactory(new PropertyValueFactory<>("referencePanneau"));
+		
+		TableColumn<Billboard, String> adrCol = new TableColumn<>("Adresse");
+		adrCol.setCellValueFactory(new PropertyValueFactory<>("adresse"));
+		
+		TableColumn<Billboard, String> dispoCol = new TableColumn<>("Disponibilité");
+		dispoCol.setCellValueFactory(new PropertyValueFactory<>("disponible"));
+		
+		TableColumn<Billboard, String> tarifCol = new TableColumn<>("Tarif");
+		tarifCol.setCellValueFactory(new PropertyValueFactory<>("tarif"));
+		
+		TableColumn<Billboard, String> clientCol = new TableColumn<>("Locataire");
+		refCol.setCellValueFactory(new PropertyValueFactory<>("nomClient"));
+		
+		TableColumn<Client, String> telCol = new TableColumn<>("Téléphone");
+        telCol.setCellValueFactory(new PropertyValueFactory<>("telephone"));
+        
+        billboardList.getColumns().addAll(refCol, adrCol, dispoCol, tarifCol, clientCol);
+		
 		bnBar.getButtons().addAll(bnAdd, bnRemove, bnModify, bnGoBack);
 		bnBar.setButtonMinWidth(150);
 		root.getChildren().addAll(billboardList, bnBar);
