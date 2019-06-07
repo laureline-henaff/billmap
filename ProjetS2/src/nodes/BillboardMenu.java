@@ -9,6 +9,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import main.Billboard;
+import windows.AddRental;
 
 /**
  * This class displays information on a clicked Billboard and permits to modify its rental
@@ -53,6 +54,9 @@ public class BillboardMenu extends VBox {
 
     private void setButtons() {
         reserveBtn = new Button("Réserver");
+        reserveBtn.setOnAction(e -> {
+        	new AddRental().show();
+        });
         renewBtn = new Button("Renouveller la location");
         cancelRentalBtn = new Button("Annuler la location");
         modifyRentalBtn = new Button("Modifier la location");
