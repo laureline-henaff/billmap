@@ -61,7 +61,6 @@ public class BillboardCircle extends Circle {
                     menu.playHideAnim();
                 } else { //If there is no menu displayed
                     menu = new BillboardMenu(billboard);
-                    menu.setPrefWidth(100);
                     root.getChildren().add(menu);
                     AnchorPane.setBottomAnchor(menu, 0.0);
                     AnchorPane.setTopAnchor(menu, 25.0);

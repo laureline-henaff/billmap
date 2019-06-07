@@ -1,7 +1,10 @@
 package nodes;
 
 import javafx.geometry.Rectangle2D;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.MenuItem;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
@@ -123,7 +126,21 @@ public class MapNode extends Pane {
     private void initContextMenu() {
         contextMenu = new ContextMenu();
         MenuItem addBillboard = new MenuItem("Ajouter Panneau");
-        addBillboard.setOnAction(event -> addBillboard(new Billboard(55, "lannion", 78), contextMenu.getX() + getLayoutX() - 150 - contextMenu.getWidth(), contextMenu.getY()));
+        addBillboard.setOnAction(event -> {
+            //Handle Billboard positioning when the map has been moved
+            double layoutX = getLayoutX();
+            double layoutY = getLayoutY();
+            if (layoutX < 150)
+                layoutX = -layoutX;
+            else
+                layoutX = -contextMenu.getWidth();
+
+            if (layoutY < 11)
+                layoutY = -layoutY;
+
+            //Place the new billboard
+            addBillboard(new Billboard(55, "lannion", 78), contextMenu.getX() + layoutX, contextMenu.getY() + layoutY);
+        });
         contextMenu.getItems().addAll(addBillboard);
         this.setOnContextMenuRequested(event -> {
             contextMenu.show(this, event.getScreenX(), event.getScreenY());

@@ -33,6 +33,7 @@ public class MainStage extends Stage implements Displayable {
     private MenuBar menuBar;
     private VBox actionsMenu;
     private final KeyCodeCombination SAVE = new KeyCodeCombination(KeyCode.S, KeyCombination.CONTROL_DOWN);
+    private final KeyCodeCombination SAVE_AS = new KeyCodeCombination(KeyCode.S, KeyCombination.SHIFT_DOWN, KeyCombination.CONTROL_DOWN);
 
     public MainStage() {
         root = new AnchorPane();
@@ -170,6 +171,8 @@ public class MainStage extends Stage implements Displayable {
         root.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
             if (SAVE.match(event)) {
                 save();
+            } else if (SAVE_AS.match(event)) {
+                saveAs();
             }
         });
     }
@@ -183,15 +186,19 @@ public class MainStage extends Stage implements Displayable {
         if (mapNode.getMap().getFile() != null) {
             mapNode.save();
         } else { //Else ask for a name and save it
-            TextInputDialog dialog = new TextInputDialog();
-            dialog.setTitle(strings.getString("save"));
-            dialog.setContentText(strings.getString("whatNameMap"));
-            Optional<String> result = dialog.showAndWait();
-            result.ifPresent(name -> {
-                File file = new File("maps/" + name + ".map");
-                mapNode.save(file);
-                setTitle(strings.getString("title") + " - " + mapNode.getMap().getFile().getName());
-            });
+            saveAs();
         }
+    }
+
+    private void saveAs() {
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setTitle(strings.getString("save"));
+        dialog.setContentText(strings.getString("whatNameMap"));
+        Optional<String> result = dialog.showAndWait();
+        result.ifPresent(name -> {
+            File file = new File("maps/" + name + ".map");
+            mapNode.save(file);
+            setTitle(strings.getString("title") + " - " + mapNode.getMap().getFile().getName());
+        });
     }
 }

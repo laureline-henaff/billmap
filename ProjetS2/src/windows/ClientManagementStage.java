@@ -14,7 +14,11 @@ import main.Client;
 
 import java.util.ArrayList;
 
-
+/**
+ * This window is the gate to all clients manipulations : add, modify, delete
+ *
+ * @author Yanis Buis
+ */
 public class ClientManagementStage extends Stage {
     private AnchorPane root;
     private TableView<Client> clientsTable;

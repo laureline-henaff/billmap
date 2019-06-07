@@ -3,7 +3,11 @@ package main;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-
+/**
+ * Class to manage clients
+ *
+ * @author Robin Jauzelon
+ */
 public class Client implements Serializable {
     private static int numID = 0;
     private int id;

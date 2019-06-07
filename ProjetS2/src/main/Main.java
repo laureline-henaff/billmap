@@ -12,7 +12,7 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
         File mapsDir = new File("maps");
-        if(!mapsDir.exists())
+        if (!mapsDir.exists())
             mapsDir.mkdir();
 
         mainStage = new MainStage();

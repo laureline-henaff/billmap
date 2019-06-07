@@ -3,22 +3,71 @@ package nodes;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import main.Billboard;
 
-public class BillboardMenu extends Pane {
+/**
+ * This class displays information on a clicked Billboard and permits to modify its rental
+ *
+ * @author Yanis Buis
+ */
+public class BillboardMenu extends VBox {
     private Billboard billboard;
-    private Label priceLabel;
+
+    private Label priceLbl;
+    private Label addrLbl;
+    private Label refLbl;
+
+    //Button when the Billboard is for rent
+    private Button reserveBtn;
+
+    //Button when the Billboard is almost for rent
+    private Button renewBtn;
+
+    //Buttons when the Billboard is rented
+    private Button cancelRentalBtn;
+    private Button modifyRentalBtn;
+
 
     public BillboardMenu(Billboard billboard) {
         this.billboard = billboard;
         this.setStyle("-fx-background-color: white");
 
-        priceLabel = new Label(Double.toString(billboard.getTarif()));
-        this.getChildren().add(priceLabel);
+        setInfos();
+        setButtons();
+
+        setPrefWidth(300);
+    }
+
+    private void setInfos() {
+        priceLbl = new Label("Tarif : " + billboard.getTarif());
+        addrLbl = new Label("Localisation : " + billboard.getAdresse());
+        refLbl = new Label("Référence : " + billboard.getReferencePanneau());
+
+        this.getChildren().addAll(priceLbl, addrLbl, refLbl);
+    }
+
+    private void setButtons() {
+        reserveBtn = new Button("Réserver");
+        renewBtn = new Button("Renouveller la location");
+        cancelRentalBtn = new Button("Annuler la location");
+        modifyRentalBtn = new Button("Modifier la location");
+
+        switch (billboard.getDisponible()) {
+            case 1:
+                getChildren().add(reserveBtn);
+                break;
+            case 0:
+                getChildren().addAll(renewBtn, modifyRentalBtn, cancelRentalBtn);
+                break;
+            case -1:
+                getChildren().addAll(modifyRentalBtn, cancelRentalBtn);
+                break;
+        }
     }
 
     public void setBillboard(Billboard billboard) {

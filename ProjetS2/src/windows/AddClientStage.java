@@ -21,18 +21,24 @@ import main.Main;
  */
 public class AddClientStage extends Stage implements Displayable {
     private AnchorPane root;
+
     private Label nameLbl;
     private TextField nameTxt;
+
     private Label addressLbl;
     private TextField addressTxt;
+
     private Label mailLbl;
     private TextField mailTxt;
+
     private Label telLbl;
     private TextField telTxt;
-    private Button okBtn;
-    private Button cancelBtn;
+
     private Label telError;
     private Label mailError;
+
+    private Button okBtn;
+    private Button cancelBtn;
 
     public AddClientStage() {
         //TODO: translate all
