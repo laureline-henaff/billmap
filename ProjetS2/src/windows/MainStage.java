@@ -35,6 +35,9 @@ public class MainStage extends Stage implements Displayable {
     private final KeyCodeCombination SAVE = new KeyCodeCombination(KeyCode.S, KeyCombination.CONTROL_DOWN);
     private final KeyCodeCombination SAVE_AS = new KeyCodeCombination(KeyCode.S, KeyCombination.SHIFT_DOWN, KeyCombination.CONTROL_DOWN);
 
+    /**
+     * Constructor to instantiate a Main Stage
+     */
     public MainStage() {
         root = new AnchorPane();
         this.setTitle(strings.getString("title"));
@@ -56,6 +59,9 @@ public class MainStage extends Stage implements Displayable {
         menuBar.toFront();
     }
 
+    /**
+     * Handle the clicks on the root Node
+     */
     private void handleClicks() {
         root.setOnMouseClicked(event -> {
 
@@ -109,15 +115,24 @@ public class MainStage extends Stage implements Displayable {
         File[] allMaps = maps.listFiles();
         if (allMaps != null && allMaps.length > 0) {
             Map map = Map.fromFile(allMaps[0]);
-            MapNode mapNode = new MapNode(map);
-            root.getChildren().add(mapNode);
-            this.mapNode = mapNode;
-            mapNode.setLayoutX(150);
-            mapNode.setLayoutY(11);
-            setTitle(strings.getString("title") + " - " + mapNode.getMap().getFile().getName());
+
+            MapNode mapNode;
+            if (map != null) {
+                mapNode = new MapNode(map);
+                root.getChildren().add(mapNode);
+                this.mapNode = mapNode;
+                mapNode.setLayoutX(150);
+                mapNode.setLayoutY(11);
+                setTitle(strings.getString("title") + " - " + mapNode.getMap().getFile().getName());
+            }
         }
     }
 
+    /**
+     * Set the MapNode for this MainStage.
+     *
+     * @param mapNode the MapNode to set
+     */
     public void setMapNode(MapNode mapNode) {
         if (mapNode != null) {
             root.getChildren().remove(this.mapNode);
@@ -135,6 +150,9 @@ public class MainStage extends Stage implements Displayable {
 
     }
 
+    /**
+     * Initialize the Actions Menu which proposes the main options of the application
+     */
     private void setActionsMenu() {
         actionsMenu = new VBox();
         Button listCli = new Button("Voir liste clients");
@@ -143,11 +161,11 @@ public class MainStage extends Stage implements Displayable {
             clientManagementStage.show();
         });
         Button listPan = new Button("Voir liste panneaux");
-        
-        listPan.setOnAction( e -> {
-        	new BillboardListStage(mapNode.getMap().getBillboards()).show();
+
+        listPan.setOnAction(e -> {
+            new BillboardListStage(mapNode.getMap().getBillboards()).show();
         });
-        
+
         Button searchPan = new Button("Rechercher panneau");
         Button enrCli = new Button("Enregistrer clients");
         enrCli.setOnAction(event -> {
@@ -182,10 +200,18 @@ public class MainStage extends Stage implements Displayable {
         });
     }
 
+    /**
+     * Get the MapNode displayed
+     *
+     * @return the MapNode displayed on this stage
+     */
     public MapNode getMapNode() {
         return mapNode;
     }
 
+    /**
+     * Save the MapNode to the Map file if it exists, else save it to a new File
+     */
     private void save() {
         //Check if it has already been saved, if it has just save it again
         if (mapNode.getMap().getFile() != null) {
@@ -195,6 +221,9 @@ public class MainStage extends Stage implements Displayable {
         }
     }
 
+    /**
+     * Save the MapNode to a new File
+     */
     private void saveAs() {
         TextInputDialog dialog = new TextInputDialog();
         dialog.setTitle(strings.getString("save"));

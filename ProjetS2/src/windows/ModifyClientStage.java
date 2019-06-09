@@ -10,6 +10,12 @@ import main.Main;
  */
 public class ModifyClientStage extends AddClientStage {
 
+    /**
+     * Constructor for a Stage to modify a Client
+     *
+     * @param client the Client to modify
+     * @param index  the index of the Client in the List where it is stored
+     */
     public ModifyClientStage(Client client, int index) {
         setTitle("Modifier un client");
 

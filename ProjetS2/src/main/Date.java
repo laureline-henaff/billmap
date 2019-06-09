@@ -37,9 +37,10 @@ public class Date {
         return date;
     }
 
-    public void addDays(int days) {
-        date = date.plusDays(days);
-
+    public Date addDays(int days) {
+        Date d = this;
+        d.date = date.plusDays(days);
+        return d;
     }
 
     public void addWeeks(int weeks) {

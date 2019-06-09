@@ -20,6 +20,12 @@ import java.io.IOException;
 import java.io.ObjectOutputStream;
 import java.util.Optional;
 
+/**
+ * Visual representation of a Map
+ *
+ * @author Yanis Buis
+ * @see Map
+ */
 public class MapNode extends Pane {
     private double startPosX, startPosY, offsetX, offsetY = 0;
     private Image image;
@@ -110,6 +116,9 @@ public class MapNode extends Pane {
         });
     }
 
+    /**
+     * Place all the billboards on the MapNode
+     */
     private void placeBillboards() {
         for (Billboard b : map.getBillboards()) {
             BillboardCircle circle = new BillboardCircle(b);
@@ -117,6 +126,13 @@ public class MapNode extends Pane {
         }
     }
 
+    /**
+     * Adds a billboard to the Map and to the MapNode
+     *
+     * @param b    the billboard to add
+     * @param posX the position on the X axis of the billboard
+     * @param posY the position on the Y axis of the billboard
+     */
     public void addBillboard(Billboard b, double posX, double posY) {
         b.setPosX(posX);
         b.setPosY(posY);
@@ -124,6 +140,9 @@ public class MapNode extends Pane {
         placeBillboards();
     }
 
+    /**
+     * Initialization of the context menu for the MapNode.
+     */
     private void initContextMenu() {
         contextMenu = new ContextMenu();
         MenuItem addBillboard = new MenuItem("Ajouter Panneau");
@@ -146,10 +165,14 @@ public class MapNode extends Pane {
         });
         contextMenu.getItems().addAll(addBillboard);
         this.setOnContextMenuRequested(event -> {
-            contextMenu.show(this, event.getScreenX(), event.getScreenY());
+            if (!(event.getTarget() instanceof BillboardCircle))
+                contextMenu.show(this, event.getScreenX(), event.getScreenY());
         });
     }
 
+    /**
+     * Save the Map to its save file
+     */
     public void save() {
         try {
             FileOutputStream fos = new FileOutputStream(map.getFile());
@@ -163,19 +186,39 @@ public class MapNode extends Pane {
         }
     }
 
+    /**
+     * Save the Map to a new .map file
+     *
+     * @param file the file to save the Map
+     */
     public void save(File file) {
         map.setFile(file);
         save();
     }
 
+    /**
+     * Get the width of the MapNode in function of the image
+     *
+     * @return the width of the MapNode
+     */
     public double width() {
         return (image == null) ? 0.0 : image.getWidth();
     }
 
+    /**
+     * Get the height of the MapNode in function of the image
+     *
+     * @return the height of the MapNode
+     */
     public double height() {
         return (image == null) ? 0.0 : image.getHeight();
     }
 
+    /**
+     * Get the Map bound to this MapNode
+     *
+     * @return the Map bound to this MapNode
+     */
     public Map getMap() {
         return map;
     }

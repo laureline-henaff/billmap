@@ -28,6 +28,12 @@ public class ClientManagementStage extends Stage {
     private Button backBtn;
     private MainStage ownerWindow;
 
+    /**
+     * Constructor for a Client Management Stage
+     *
+     * @param clients the list of Clients to display
+     * @param owner   the window that called this
+     */
     public ClientManagementStage(ArrayList<Client> clients, MainStage owner) {
         this.clients = clients;
         ownerWindow = owner;
@@ -43,6 +49,9 @@ public class ClientManagementStage extends Stage {
         setScene(new Scene(root));
     }
 
+    /**
+     * Initialize the table that displays the Clients
+     */
     private void initTable() {
         clientsTable = new TableView<>();
         //TODO: translate all
@@ -75,6 +84,13 @@ public class ClientManagementStage extends Stage {
             }
         });
 
+        clientsTable.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                if (clientsTable.getSelectionModel().getSelectedIndex() != -1)
+                    openModify();
+            }
+        });
+
         root.getChildren().add(clientsTable);
         AnchorPane.setLeftAnchor(clientsTable, 0.0);
         AnchorPane.setTopAnchor(clientsTable, 0.0);
@@ -82,6 +98,9 @@ public class ClientManagementStage extends Stage {
         AnchorPane.setBottomAnchor(clientsTable, 50.0);
     }
 
+    /**
+     * Initialize the Buttons of the Stage
+     */
     private void setButtons() {
         addBtn = new Button("Nouveau Client...");
         addBtn.setOnAction(event -> {
@@ -95,8 +114,8 @@ public class ClientManagementStage extends Stage {
         deleteBtn.setOnAction(event -> {
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Voulez-vous vraiment supprimer ce client ?", ButtonType.YES, ButtonType.NO);
             Optional<ButtonType> result = alert.showAndWait();
-            if(result.isPresent()) {
-                if(result.get() == ButtonType.YES) {
+            if (result.isPresent()) {
+                if (result.get() == ButtonType.YES) {
                     ownerWindow.getMapNode().getMap().getClients().remove(clientsTable.getSelectionModel().getSelectedItem());
                     updateList();
                 }
@@ -106,8 +125,7 @@ public class ClientManagementStage extends Stage {
         modifyBtn = new Button("Modifier...");
         modifyBtn.setDisable(true);
         modifyBtn.setOnAction(event -> {
-            new ModifyClientStage(clientsTable.getSelectionModel().getSelectedItem(), clientsTable.getSelectionModel().getSelectedIndex()).showAndWait();
-            updateList();
+            openModify();
         });
 
         backBtn = new Button("Retour");
@@ -123,23 +141,56 @@ public class ClientManagementStage extends Stage {
         AnchorPane.setBottomAnchor(buttonBar, 10.0);
     }
 
+    /**
+     * Update the list of Clients and its display in the TableView
+     */
     private void updateList() {
         clients = ownerWindow.getMapNode().getMap().getClients();
         clientsTable.setItems(FXCollections.observableArrayList(clients));
     }
 
+    /**
+     * Open the ModifyClientStage with the selected Client
+     *
+     * @see ModifyClientStage
+     */
+    private void openModify() {
+        new ModifyClientStage(clientsTable.getSelectionModel().getSelectedItem(), clientsTable.getSelectionModel().getSelectedIndex()).showAndWait();
+        updateList();
+    }
+
+    /**
+     * Gets the delete Button
+     *
+     * @return the Button to delete a Client
+     */
     protected Button getDeleteBtn() {
         return deleteBtn;
     }
 
+    /**
+     * Gets the Modify Button
+     *
+     * @return the Button to modify a Client
+     */
     protected Button getModifyBtn() {
         return modifyBtn;
     }
 
+    /**
+     * Gets the Add Button
+     *
+     * @return the Button to add a Client
+     */
     protected Button getAddBtn() {
         return addBtn;
     }
 
+    /**
+     * Gets the TableView that contains the Clients
+     *
+     * @return the TableView of this Stage
+     */
     public TableView<Client> getClientsTable() {
         return clientsTable;
     }

@@ -3,6 +3,7 @@ package nodes;
 import javafx.scene.Cursor;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.Tooltip;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
@@ -13,6 +14,7 @@ import main.Billboard;
  * Class to display a billboard on a map
  *
  * @author Yanis Buis
+ * @see Billboard
  */
 public class BillboardCircle extends Circle {
     private Billboard billboard;
@@ -22,7 +24,11 @@ public class BillboardCircle extends Circle {
     private BillboardMenu menu;
     private ContextMenu contextMenu;
 
-
+    /**
+     * Constructor to create a new BillboardCircle from a Billboard
+     *
+     * @param billboard the billboard that will define how this Circle is shown
+     */
     public BillboardCircle(Billboard billboard) {
         this.billboard = billboard;
 
@@ -46,12 +52,21 @@ public class BillboardCircle extends Circle {
         this.setCursor(Cursor.HAND);
         initContextMenu();
         handleClicks();
+        setTooltip();
     }
 
+    /**
+     * Get the billboard bound to this BillboardCircle
+     *
+     * @return the billboard bound to this BillboardCircle
+     */
     public Billboard getBillboard() {
         return billboard;
     }
 
+    /**
+     * Handle the clicks on this Circle. When clicking on this, a menu shows.
+     */
     private void handleClicks() {
         this.setOnMouseClicked(mouseEvent -> {
             AnchorPane root = (AnchorPane) getScene().getRoot();
@@ -71,6 +86,39 @@ public class BillboardCircle extends Circle {
         });
     }
 
+    /**
+     * Set the information that are displayed when the mouse moves over this.
+     */
+    private void setTooltip() {
+        String descr = "";
+
+        String descrFree = "Tarif : " + billboard.getTarif() + "\n"
+                + "Localisation : " + billboard.getAdresse() + "\n"
+                + "Référence : " + billboard.getReferencePanneau() + "\n"
+                + "Durée de location : " + billboard.getTrancheDureeLocation();
+
+        switch (billboard.getDisponible()) {
+            case 1:
+                descr = descrFree;
+                break;
+            case 0:
+                descr = descrFree + "\nLocataire : " + billboard.getClient() + "\n"
+                        + "Description du contenu : " + billboard.getLoca().getDescriptionContenu();
+                break;
+            case -1:
+                descr = descrFree + "\nLocataire : " + billboard.getClient() + "\n"
+                        + "Description du contenu : " + billboard.getLoca().getDescriptionContenu()
+                        + "\n Temps restant : "; //TODO : do this
+                break;
+        }
+        Tooltip t = new Tooltip(descr);
+
+        Tooltip.install(this, t);
+    }
+
+    /**
+     * Initialize the context menu that shows when right-clicking on this.
+     */
     private void initContextMenu() {
         contextMenu = new ContextMenu();
         MenuItem delete = new MenuItem("Supprimer le panneau");
@@ -83,6 +131,11 @@ public class BillboardCircle extends Circle {
         setOnContextMenuRequested(event -> contextMenu.show(this, event.getSceneX(), event.getSceneY()));
     }
 
+    /**
+     * Get the menu bound to this circle and billboard
+     *
+     * @return a BillboardMenu
+     */
     public BillboardMenu getMenu() {
         return menu;
     }

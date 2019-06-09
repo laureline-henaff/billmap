@@ -36,7 +36,7 @@ public class Billboard implements Serializable {
         this.nomClient = null;
         this.loca = null;
     }
-    
+
     public Billboard(double tarif, String adresse, int tDL) {
         this.tarif = tarif;
         this.adresse = adresse;
@@ -90,14 +90,14 @@ public class Billboard implements Serializable {
     public int getDisponible() {
         return disponible;
     }
-    
-    
+
+
     public void setDisponible(int disponible) {
-		this.disponible = disponible;
-	}
+        this.disponible = disponible;
+    }
 
 
-	public double getTarif() {
+    public double getTarif() {
         return tarif;
     }
 

@@ -40,6 +40,9 @@ public class AddClientStage extends Stage implements Displayable {
     private Button okBtn;
     private Button cancelBtn;
 
+    /**
+     * Constructor for an AddClientStage
+     */
     public AddClientStage() {
         //TODO: translate all
         setTitle("Ajouter un client");
@@ -54,6 +57,9 @@ public class AddClientStage extends Stage implements Displayable {
         getIcons().add(icon);
     }
 
+    /**
+     * Initialize the buttons of this Stage
+     */
     private void setButtons() {
         ButtonBar bar = new ButtonBar();
         okBtn = new Button("Ok");
@@ -71,6 +77,9 @@ public class AddClientStage extends Stage implements Displayable {
         AnchorPane.setRightAnchor(bar, 10.0);
     }
 
+    /**
+     * Initialize the Text Fields of this Stage
+     */
     private void setFields() {
         nameLbl = new Label("Nom *");
         nameTxt = new TextField();
@@ -117,13 +126,22 @@ public class AddClientStage extends Stage implements Displayable {
         root.getChildren().addAll(nameLbl, nameTxt, addressLbl, addressTxt, mailLbl, mailTxt, telLbl, telTxt, mailError, telError);
     }
 
+    /**
+     * The EventHandler which handles a released key, set to all the Text Fields of this Stage
+     */
     private EventHandler<KeyEvent> keyReleased = event -> {
+        //Every time a key is released, we check if there are still errors or empty fields
         if (hasErrors())
             okBtn.setDisable(true);
         else
             okBtn.setDisable(false);
     };
 
+    /**
+     * Checks if there are errors or empty fields on the Stage. Messages are displayed in this method
+     *
+     * @return true is there are still errors, false if not
+     */
     private boolean hasErrors() {
         boolean errors = false;
         if (nameTxt.getText().isEmpty() || addressTxt.getText().isEmpty() || mailTxt.getText().isEmpty() || telTxt.getText().isEmpty())
@@ -144,38 +162,83 @@ public class AddClientStage extends Stage implements Displayable {
         return errors;
     }
 
+    /**
+     * Set the content of the name field
+     *
+     * @param name the name to set
+     */
     public void setName(String name) {
         nameTxt.setText(name);
     }
 
+    /**
+     * Set the content of the address field
+     *
+     * @param address the address to set
+     */
     public void setAddress(String address) {
         addressTxt.setText(address);
     }
 
+    /**
+     * Set the content of the mail field
+     *
+     * @param mail the mail to set
+     */
     public void setMail(String mail) {
         mailTxt.setText(mail);
     }
 
+    /**
+     * Set the content of the phone field
+     *
+     * @param phone
+     */
     public void setPhone(String phone) {
         telTxt.setText(phone);
     }
 
+    /**
+     * Gets the content of the name field
+     *
+     * @return the content of the name field
+     */
     public String getName() {
         return nameTxt.getText();
     }
 
+    /**
+     * Gets the content of the address field
+     *
+     * @return the content of the address field
+     */
     public String getAddress() {
         return addressTxt.getText();
     }
 
+    /**
+     * Gets the content of the mail field
+     *
+     * @return the content of the address field
+     */
     public String getMail() {
         return mailTxt.getText();
     }
 
+    /**
+     * Gets the content of the phone field
+     *
+     * @return the content of the phone field
+     */
     public String getPhone() {
         return telTxt.getText();
     }
 
+    /**
+     * Gets the Ok Button
+     *
+     * @return the Ok Button
+     */
     public Button getOkBtn() {
         return okBtn;
     }
