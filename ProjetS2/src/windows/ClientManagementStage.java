@@ -8,6 +8,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import main.Client;
+import main.Displayable;
 
 import java.util.ArrayList;
 import java.util.Optional;
@@ -17,7 +18,7 @@ import java.util.Optional;
  *
  * @author Yanis Buis
  */
-public class ClientManagementStage extends Stage {
+public class ClientManagementStage extends Stage implements Displayable {
     private AnchorPane root;
     private TableView<Client> clientsTable;
     private ArrayList<Client> clients;
@@ -45,6 +46,7 @@ public class ClientManagementStage extends Stage {
         root = new AnchorPane();
         initTable();
         setButtons();
+        getIcons().add(icon);
 
         setScene(new Scene(root));
     }
