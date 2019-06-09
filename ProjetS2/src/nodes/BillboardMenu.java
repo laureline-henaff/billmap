@@ -15,6 +15,7 @@ import windows.AddRental;
  * This class displays information on a clicked Billboard and permits to modify its rental
  *
  * @author Yanis Buis
+ * @see Billboard
  */
 public class BillboardMenu extends VBox {
     private Billboard billboard;
@@ -33,18 +34,25 @@ public class BillboardMenu extends VBox {
     private Button cancelRentalBtn;
     private Button modifyRentalBtn;
 
-
+    /**
+     * Constructor for a BillBoardMenu
+     *
+     * @param billboard the billboard which is displayed in this menu
+     */
     public BillboardMenu(Billboard billboard) {
         this.billboard = billboard;
         this.setStyle("-fx-background-color: white");
 
-        setInfos();
+        setInfo();
         setButtons();
 
         setPrefWidth(300);
     }
 
-    private void setInfos() {
+    /**
+     * Initialize the labels to the information of the Billboard
+     */
+    private void setInfo() {
         priceLbl = new Label("Tarif : " + billboard.getTarif());
         addrLbl = new Label("Localisation : " + billboard.getAdresse());
         refLbl = new Label("Référence : " + billboard.getReferencePanneau());
@@ -52,10 +60,13 @@ public class BillboardMenu extends VBox {
         this.getChildren().addAll(priceLbl, addrLbl, refLbl);
     }
 
+    /**
+     * Initialize the Buttons of the menu, in function of the state of the Billboard
+     */
     private void setButtons() {
         reserveBtn = new Button("Réserver");
         reserveBtn.setOnAction(e -> {
-        	new AddRental().show();
+            new AddRental().show();
         });
         renewBtn = new Button("Renouveller la location");
         cancelRentalBtn = new Button("Annuler la location");
@@ -74,10 +85,18 @@ public class BillboardMenu extends VBox {
         }
     }
 
+    /**
+     * Set the Billboard of this menu
+     *
+     * @param billboard the billboard to set
+     */
     public void setBillboard(Billboard billboard) {
         this.billboard = billboard;
     }
 
+    /**
+     * Play the animation to show this menu
+     */
     public void playShowAnim() {
         KeyValue kv = new KeyValue(this.layoutXProperty(), getScene().getWidth() - this.getPrefWidth());
         KeyFrame kf = new KeyFrame(Duration.millis(500), kv);
@@ -85,6 +104,9 @@ public class BillboardMenu extends VBox {
         timeline.play();
     }
 
+    /**
+     * Play the animation to hide this menu and remove it from its parents children when done
+     */
     public void playHideAnim() {
         KeyValue keyValue = new KeyValue(this.layoutXProperty(), getScene().getWidth());
         KeyFrame keyFrame = new KeyFrame(Duration.millis(500), keyValue);

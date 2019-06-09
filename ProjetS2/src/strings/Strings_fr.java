@@ -13,6 +13,12 @@ public class Strings_fr extends Strings {
 
     }
 
+    /**
+     * Set all the strings that should be translated
+     *
+     * @param key the key of the String to get
+     * @return the value bound to the key
+     */
     @Override
     protected Object handleGetObject(String key) {
         if (key.equals("title")) return "Gestion de Panneaux Publicitaires";
