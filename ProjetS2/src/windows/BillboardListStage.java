@@ -45,13 +45,14 @@ public class BillboardListStage extends Stage implements Displayable {
         this.setHeight(600);
         this.setWidth(1000);
         this.setMinHeight(200);
-        this.setMinWidth(642);
+        this.setMinWidth(525);
+        System.out.println("Coucou");
         bbList = bbl;
         creerContenu();
-        /*
+        
         //The list of every actions possible.
         this.bnAdd.setOnAction( e -> {
-        	addBillboard(e);
+        	new AddBillboardStage().show();
         });
         
         this.bnRemove.setOnAction( e -> {
@@ -59,8 +60,8 @@ public class BillboardListStage extends Stage implements Displayable {
         });
         
         this.bnModify.setOnAction( e -> {
-        	modifyBillboard();
-        });*/
+        	new ModifyBillboardStage().show();
+        });
         
         this.bnGoBack.setOnAction( e -> {
         	goBack();
@@ -80,16 +81,20 @@ public class BillboardListStage extends Stage implements Displayable {
 		TableColumn<Billboard, String> dispoCol = new TableColumn<>("Disponibilité");
 		dispoCol.setCellValueFactory(new PropertyValueFactory<>("disponible"));
 		
-		TableColumn<Billboard, String> tarifCol = new TableColumn<>("Tarif");
+		TableColumn<Billboard, String> tarifCol = new TableColumn<>("Tarif (€)");
 		tarifCol.setCellValueFactory(new PropertyValueFactory<>("tarif"));
 		
 		TableColumn<Billboard, String> clientCol = new TableColumn<>("Locataire");
 		refCol.setCellValueFactory(new PropertyValueFactory<>("nomClient"));
 		
-		TableColumn<Client, String> telCol = new TableColumn<>("Téléphone");
-        telCol.setCellValueFactory(new PropertyValueFactory<>("telephone"));
+		TableColumn<Billboard, String> dateDCol = new TableColumn<>("Date de début");
+        dateDCol.setCellValueFactory(new PropertyValueFactory<>("dateDebutLoca"));
         
-        billboardList.getColumns().addAll(refCol, adrCol, dispoCol, tarifCol, clientCol);
+        TableColumn<Billboard, String> dateFCol = new TableColumn<>("Date de fin");
+        dateFCol.setCellValueFactory(new PropertyValueFactory<>("dateFinLoca"));
+        
+        billboardList.getColumns().addAll(refCol, adrCol, dispoCol, tarifCol, clientCol, dateDCol, dateFCol);
+        System.out.println("test");
 		
 		bnBar.getButtons().addAll(bnAdd, bnRemove, bnModify, bnGoBack);
 		bnBar.setButtonMinWidth(150);
@@ -136,5 +141,7 @@ public class BillboardListStage extends Stage implements Displayable {
 	public Button getBnGoBack() {
 		return bnGoBack;
 	}
+	
+	//
 		
 }
