@@ -18,9 +18,25 @@ public class Billboard implements Serializable {
     private int referencePanneau;
     private Location loca; // Link between Location and BillBoard.
     private Client client; // Link between Client and Billboard.
+    private String nomClient; // Used to show the client's name of a billboard.
     private int trancheDureeLocation; // this instance variable is the minimum value of day you can rent a billboard. You can choose the number (a positive one) you want.
     private double posX; // posX and posY are used to place a billboard on a map.
     private double posY; //
+
+    public Billboard(double tarif, String adresse, int tDL, double posx, double posy) {
+        this.tarif = tarif;
+        this.adresse = adresse;
+        this.trancheDureeLocation = tDL;
+        referencePanneauAuto = referencePanneauAuto + 1;
+        this.referencePanneau = referencePanneauAuto;
+        this.posX = posx;
+        this.posY = posy;
+        this.disponible = 1;
+        this.client = null;
+        this.nomClient = null;
+        this.loca = null;
+    }
+
 
     public Billboard(double tarif, String adresse, int tDL) {
         this.tarif = tarif;
@@ -52,15 +68,16 @@ public class Billboard implements Serializable {
         if (this.disponible == 1) {
             aAffiche = "Billboard: " + this.getReferencePanneau() + " Disponible " + this.getTarif() + " " + this.getTrancheDureeLocation();
         } else if (this.disponible == 0) {
-            aAffiche = "Billboard: " + this.getReferencePanneau() + " Renouvelable " + this.getTarif() + " " + this.getTrancheDureeLocation() + this.getClient() + " " + this.loca.getDateDebut() + " " + this.trancheDureeLocation + " " + this.loca.getDateFin();
+            aAffiche = "Billboard: " + this.getReferencePanneau() + " Renouvelable " + this.getTarif() + " " + this.getTrancheDureeLocation() + " " + this.getClient().getName() + " " + this.loca.getDateDebut() + " " + this.trancheDureeLocation + " " + this.loca.getDateFin();
         } else {
-            aAffiche = "Billboard: " + this.getReferencePanneau() + " Indisponible " + this.getTarif() + " " + this.getTrancheDureeLocation() + this.getClient() + " " + this.loca.getDateDebut() + " " + this.trancheDureeLocation + " " + this.loca.getDateFin();
+            aAffiche = "Billboard: " + this.getReferencePanneau() + " Indisponible " + this.getTarif() + " " + this.getTrancheDureeLocation() + " " + this.getClient().getName() + " " + this.loca.getDateDebut() + " " + this.trancheDureeLocation + " " + this.loca.getDateFin();
         }
         return aAffiche;
     }
 
     public void setClient(Client cli) {
         this.client = cli;
+        this.nomClient = cli.getName();
     }
 
     public static int getReferencePanneauAuto() {
@@ -80,8 +97,8 @@ public class Billboard implements Serializable {
 		this.disponible = disponible;
 	}
 
-
-	public double getTarif() {
+   
+    public double getTarif() {
         return tarif;
     }
 

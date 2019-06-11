@@ -1,6 +1,7 @@
 package windows;
 
 
+
 import java.util.ArrayList;
 
 import javafx.event.ActionEvent;
@@ -12,7 +13,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
@@ -26,7 +29,11 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import main.Client;
 
-
+/**
+ * Class used to create the window to set the rent of the billboards
+ *
+ * @author Helary Valentin
+ */
 
 
 public class AddRental extends Stage{
@@ -37,18 +44,22 @@ public class AddRental extends Stage{
     private Button bnValide = new Button("Valider");
     private Button bnChoisirClient = new Button("Choisir...");
     private TextField tfNbTrancheReserve = new TextField();
-    private TextField tfDescription = new TextField();
+    private TextArea tfDescription = new TextArea();
     private Label labelClient = new Label("Ajouter un client : *") ;
     private Label labelNbTranche = new Label("Nombre de tranches quotidiennes : *");
     private Label labelDescription = new Label("Ajouter la description du contenu du panneau : *");
-		
+    private Button bnDescriptionImage = new Button("Choisir ...");
+    private Label imageDescription = new Label("Ajouter un visuelle de votre publicité *");
+
+    		
 	public AddRental(){
 		
         setTitle("Ajouter Location");
         initModality(Modality.APPLICATION_MODAL);
         setResizable(false);
         
-		Scene laScene = new Scene(creerContenu(),800,500);
+        tfDescription.setWrapText(true);
+		Scene laScene = new Scene(creerContenu(),550,350);
 		this.setScene(laScene);
 		this.sizeToScene();
 		
@@ -57,15 +68,37 @@ public class AddRental extends Stage{
 	Parent creerContenu(){
 		
 		bnBar.getButtons().addAll(bnAnnuler,bnValide);
-		root.getChildren().addAll(labelClient, bnChoisirClient, labelNbTranche, tfNbTrancheReserve, labelDescription, tfDescription);
+		root.getChildren().addAll(labelClient, bnChoisirClient, labelNbTranche, tfNbTrancheReserve, labelDescription, tfDescription,imageDescription, bnDescriptionImage, bnBar);
 		
 		
-        root.setLeftAnchor(labelClient, 0.0);
-        root.setTopAnchor(labelClient, 0.0);
-        root.setRightAnchor(labelClient, 0.0);
-        root.setBottomAnchor(labelClient, 50.0);
-		
-		
+        root.setLeftAnchor(labelClient, 20.0);
+        root.setTopAnchor(labelClient, 10.0);
+   
+        root.setLeftAnchor(bnChoisirClient, 150.0);
+        root.setTopAnchor(bnChoisirClient, 10.0);
+           
+        root.setLeftAnchor(labelNbTranche, 20.0);
+        root.setTopAnchor(labelNbTranche, 80.0);
+               
+        root.setLeftAnchor(tfNbTrancheReserve, 20.0);
+        root.setTopAnchor(tfNbTrancheReserve, 100.0);
+     
+        root.setLeftAnchor(labelDescription, 20.0);
+        root.setTopAnchor(labelDescription, 150.0);
+          
+        root.setLeftAnchor(tfDescription, 20.0);
+        root.setTopAnchor(tfDescription, 170.0);
+        root.setRightAnchor(tfDescription, 20.0);
+        root.setBottomAnchor(tfDescription, 70.0);
+
+        root.setLeftAnchor(imageDescription, 20.0);
+        root.setTopAnchor(imageDescription, 290.0);
+        
+        root.setLeftAnchor(bnDescriptionImage, 200.0);
+        root.setTopAnchor(bnChoisirClient, 300.0);
+        
+        root.setRightAnchor(bnBar, 20.0);
+        root.setBottomAnchor(bnBar, 10.0);		
 		
 		return root;
 	}

@@ -1,6 +1,7 @@
 package strings;
 
-import java.util.*;
+import java.util.Enumeration;
+import java.util.ResourceBundle;
 
 /**
  * Strings for the english version of the application
@@ -13,6 +14,12 @@ public class Strings extends ResourceBundle {
 
     }
 
+    /**
+     * Set all the strings that should be translated
+     *
+     * @param key the key of the String to get
+     * @return the value bound to the key
+     */
     @Override
     protected Object handleGetObject(String key) {
         if (key.equals("title")) return "Billboards Management";
@@ -24,8 +31,8 @@ public class Strings extends ResourceBundle {
         if (key.equals("changeMap")) return "Change map";
         if (key.equals("cancel")) return "Cancel";
         if (key.equals("addMap...")) return "Add map...";
-        if(key.equals("close")) return "Close";
-        if(key.equals("newMap")) return "New map";
+        if (key.equals("close")) return "Close";
+        if (key.equals("newMap")) return "New map";
 
         return null;
     }
@@ -33,10 +40,5 @@ public class Strings extends ResourceBundle {
     @Override
     public Enumeration<String> getKeys() {
         return null;
-    }
-
-    @Override
-    protected Set<String> handleKeySet() {
-        return new HashSet<>(Arrays.asList("title", "file", "edit", "delete", "save", "whatNameMap", "changeMap", "cancel", "addMap..."));
     }
 }

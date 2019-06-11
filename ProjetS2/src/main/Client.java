@@ -84,4 +84,8 @@ public class Client implements Serializable {
         }
         return bill;
     }
+    
+    public String toString(){
+    	return this.name;
+    }
 }
