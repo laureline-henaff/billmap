@@ -70,7 +70,7 @@ public class MainStage extends Stage implements Displayable {
                 BillboardCircle circle = (BillboardCircle) event.getTarget();
                 for (Node n : root.getChildren()) {
                     if (n instanceof BillboardMenu && n != circle.getMenu()) {
-                        circle.getMenu().playHideAnim();
+                        ((BillboardMenu) n).playHideAnim();
                     }
                 }
             } else if (event.getTarget() instanceof MapNode || event.getTarget() instanceof ImageView) {
