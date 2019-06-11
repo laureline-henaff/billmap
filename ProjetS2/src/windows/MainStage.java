@@ -124,6 +124,8 @@ public class MainStage extends Stage implements Displayable {
                 mapNode.setLayoutX(150);
                 mapNode.setLayoutY(11);
                 setTitle(strings.getString("title") + " - " + mapNode.getMap().getFile().getName());
+            } else {
+                //TODO: disable some buttons
             }
         }
     }
@@ -146,6 +148,8 @@ public class MainStage extends Stage implements Displayable {
                 setTitle(strings.getString("title") + " - " + mapNode.getMap().getFile().getName());
             else
                 setTitle(strings.getString("title") + " - " + strings.getString("newMap"));
+        } else {
+            //TODO: disable some buttons
         }
 
     }

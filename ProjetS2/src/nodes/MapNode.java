@@ -137,7 +137,15 @@ public class MapNode extends Pane {
         b.setPosX(posX);
         b.setPosY(posY);
         map.getBillboards().add(b);
-        placeBillboards();
+        BillboardCircle c = new BillboardCircle(b);
+        getChildren().add(c);
+    }
+
+    public void removeBillboard(BillboardCircle c) {
+        this.getChildren().remove(c);
+        map.getBillboards().remove(c.getBillboard());
+        if(c.getMenu().isDisplayed())
+            c.getMenu().playHideAnim();
     }
 
     /**

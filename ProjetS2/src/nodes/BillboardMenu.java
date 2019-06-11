@@ -34,6 +34,8 @@ public class BillboardMenu extends VBox {
     private Button cancelRentalBtn;
     private Button modifyRentalBtn;
 
+    private boolean displayed;
+
     /**
      * Constructor for a BillBoardMenu
      *
@@ -47,6 +49,7 @@ public class BillboardMenu extends VBox {
         setButtons();
 
         setPrefWidth(300);
+        displayed = false;
     }
 
     /**
@@ -102,6 +105,7 @@ public class BillboardMenu extends VBox {
         KeyFrame kf = new KeyFrame(Duration.millis(500), kv);
         Timeline timeline = new Timeline(kf);
         timeline.play();
+        displayed = true;
     }
 
     /**
@@ -113,8 +117,13 @@ public class BillboardMenu extends VBox {
         Timeline timeline = new Timeline(keyFrame);
         timeline.play();
         //Remove this menu when it has finished hiding itself
-        timeline.setOnFinished(event -> ((AnchorPane) getParent()).getChildren().remove(this));
+        timeline.setOnFinished(event -> {
+            ((AnchorPane) getParent()).getChildren().remove(this);
+            displayed = false;
+        });
     }
 
-
+    public boolean isDisplayed() {
+        return displayed;
+    }
 }
