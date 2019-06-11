@@ -17,6 +17,9 @@ public class Billboard implements Serializable {
     private String adresse;
     private int referencePanneau;
     private Location loca; // Link between Location and BillBoard.
+    private Date dateDebutLoca; // Used to show the start date of a billboard.
+    private Date dateFinLoca; // Used to show the end date of a billboard.
+    private boolean renouvellable; // Used to show if the 
     private Client client; // Link between Client and Billboard.
     private String nomClient; // Used to show the client's name of a billboard.
     private int trancheDureeLocation; // this instance variable is the minimum value of day you can rent a billboard. You can choose the number (a positive one) you want.
@@ -35,6 +38,8 @@ public class Billboard implements Serializable {
         this.client = null;
         this.nomClient = null;
         this.loca = null;
+        this.dateDebutLoca = null;
+        this.dateFinLoca = null;
     }
 
 
@@ -58,6 +63,8 @@ public class Billboard implements Serializable {
         } else {
             Location loc = new Location(this.client, this, nbTrancheReserve, this.tarif, contenu);
             this.loca = loc;
+            this.dateDebutLoca = loc.getDateDebut();
+            this.dateFinLoca = loc.getDateFin();
             setClient(cli);
             this.disponible = -1;
         }

@@ -137,7 +137,21 @@ public class MapNode extends Pane {
         b.setPosX(posX);
         b.setPosY(posY);
         map.getBillboards().add(b);
-        placeBillboards();
+        BillboardCircle c = new BillboardCircle(b);
+        getChildren().add(c);
+    }
+
+    public void removeBillboard(BillboardCircle c) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Voulez-vous vraiment supprimer ce panneau ?", ButtonType.YES, ButtonType.NO);
+        alert.setTitle("Suppresion de panneau");
+        alert.setHeaderText("");
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.YES) {
+            this.getChildren().remove(c);
+            map.getBillboards().remove(c.getBillboard());
+            if (c.getMenu() != null && c.getMenu().isDisplayed())
+                c.getMenu().playHideAnim();
+        }
     }
 
     /**

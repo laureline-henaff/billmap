@@ -23,6 +23,8 @@ public class BillboardCircle extends Circle {
     private final Color OK = Color.GREEN;
     private BillboardMenu menu;
     private ContextMenu contextMenu;
+    private double startPosX, startPosY, offsetX, offsetY = 0.0;
+    private boolean dragging = false;
 
     /**
      * Constructor to create a new BillboardCircle from a Billboard
@@ -52,6 +54,7 @@ public class BillboardCircle extends Circle {
         this.setCursor(Cursor.HAND);
         initContextMenu();
         handleClicks();
+        handleDrag();
         setTooltip();
     }
 
@@ -70,19 +73,21 @@ public class BillboardCircle extends Circle {
     private void handleClicks() {
         this.setOnMouseClicked(mouseEvent -> {
             AnchorPane root = (AnchorPane) getScene().getRoot();
-            if (mouseEvent.getButton() == MouseButton.PRIMARY) {
-                //If the menu is displayed
-                if (root.getChildren().contains(menu)) {
-                    menu.playHideAnim();
-                } else { //If there is no menu displayed
-                    menu = new BillboardMenu(billboard);
-                    root.getChildren().add(menu);
-                    AnchorPane.setBottomAnchor(menu, 0.0);
-                    AnchorPane.setTopAnchor(menu, 25.0);
-                    menu.layoutXProperty().set(getScene().getWidth());
-                    menu.playShowAnim();
+            if (!dragging) {
+                if (mouseEvent.getButton() == MouseButton.PRIMARY) {
+                    //If the menu is displayed
+                    if (root.getChildren().contains(menu)) {
+                        menu.playHideAnim();
+                    } else { //If there is no menu displayed
+                        menu = new BillboardMenu(billboard);
+                        root.getChildren().add(menu);
+                        AnchorPane.setBottomAnchor(menu, 0.0);
+                        AnchorPane.setTopAnchor(menu, 25.0);
+                        menu.layoutXProperty().set(getScene().getWidth());
+                        menu.playShowAnim();
+                    }
                 }
-            }
+            } else dragging = false;
         });
     }
 
@@ -124,11 +129,37 @@ public class BillboardCircle extends Circle {
         MenuItem delete = new MenuItem("Supprimer le panneau");
         delete.setOnAction(event -> {
             MapNode parent = (MapNode) this.getParent();
-            parent.getChildren().remove(this);
-            parent.getMap().getBillboards().remove(billboard);
+            parent.removeBillboard(this);
         });
         contextMenu.getItems().addAll(delete);
         setOnContextMenuRequested(event -> contextMenu.show(this, event.getSceneX(), event.getSceneY()));
+    }
+
+    /**
+     * Method to handle the dragging of the circle and specify the borders
+     */
+    private void handleDrag() {
+        this.setOnMousePressed(mouseEvent -> {
+            startPosX = mouseEvent.getSceneX();
+            startPosY = mouseEvent.getSceneY();
+            mouseEvent.consume();
+        });
+
+        this.setOnMouseDragged(mouseEvent -> {
+            offsetX = mouseEvent.getSceneX() - startPosX;
+            offsetY = mouseEvent.getSceneY() - startPosY;
+
+            this.setCenterX(offsetX + this.getCenterX());
+            billboard.setPosX(getCenterX());
+            this.setCenterY(offsetY + this.getCenterY());
+            billboard.setPosY(getCenterY());
+
+            startPosX = mouseEvent.getSceneX();
+            startPosY = mouseEvent.getSceneY();
+            dragging = true;
+
+            mouseEvent.consume();
+        });
     }
 
     /**
