@@ -13,7 +13,7 @@ public class ChooseClientStage extends ClientManagementStage {
         getButtonBar().getButtons().remove(getDeleteBtn());
 
         //Modify button becomes Choose button
-        getModifyBtn().setText(strings.getString("choose.."));
+        getModifyBtn().setText(strings.getString("choose"));
         getModifyBtn().setOnAction(event -> {
             client = getClientsTable().getSelectionModel().getSelectedItem();
             close();

@@ -30,6 +30,7 @@ public class Strings_fr extends Strings {
         if (key.equals("cancel")) return "Annuler";
         if (key.equals("close")) return "Fermer";
         if (key.equals("choose..")) return "Choisir...";
+        if (key.equals("choose")) return "Choisir";
         if (key.equals("modify..")) return "Modifier...";
         if (key.equals("back")) return "Retour";
 

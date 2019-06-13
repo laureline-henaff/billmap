@@ -31,6 +31,7 @@ public class Strings extends ResourceBundle {
         if (key.equals("cancel")) return "Cancel";
         if (key.equals("close")) return "Close";
         if (key.equals("choose..")) return "Choose...";
+        if (key.equals("choose")) return "Choose";
         if (key.equals("modify..")) return "Modify...";
         if (key.equals("back")) return "Back";
 
