@@ -13,7 +13,6 @@ import javafx.stage.Modality;
 import javafx.stage.Screen;
 import main.Billboard;
 import main.Client;
-import main.Displayable;
 import main.Map;
 
 import java.io.File;
@@ -28,7 +27,7 @@ import java.util.Optional;
  * @author Yanis Buis
  * @see Map
  */
-public class MapNode extends Pane implements Displayable {
+public class MapNode extends Pane {
     private double startPosX, startPosY, offsetX, offsetY = 0;
     private Image image;
     private ImageView imageView;
@@ -52,10 +51,10 @@ public class MapNode extends Pane implements Displayable {
             //Show an error message
             Alert alert = new Alert(Alert.AlertType.ERROR, "L'image de la carte n'existe plus !"); //TODO: translate
             alert.initModality(Modality.APPLICATION_MODAL);
-            alert.setTitle(strings.getString("error"));
-            alert.setHeaderText(strings.getString("imgNotFound"));
-            ButtonType delete = new ButtonType(strings.getString("deleteMap"));
-            ButtonType ignore = new ButtonType(strings.getString("ignore"));
+            alert.setTitle("Erreur");
+            alert.setHeaderText("Image introuvable");
+            ButtonType delete = new ButtonType("Supprimer la carte");
+            ButtonType ignore = new ButtonType("Ignorer");
             alert.getButtonTypes().setAll(delete, ignore);
 
             Optional<ButtonType> result = alert.showAndWait();
@@ -82,7 +81,7 @@ public class MapNode extends Pane implements Displayable {
         handleClicks();
         placeBillboards();
     }
-
+    
     private void handleClicks() {
         setOnMouseClicked(event -> {
             if (bbToAdd != null) {
@@ -92,16 +91,18 @@ public class MapNode extends Pane implements Displayable {
                 if (layoutX < 150)
                     layoutX = -layoutX;
                 else
-                    layoutX = -contextMenu.getWidth();
-
+                	layoutX = 0;
                 if (layoutY < 11)
                     layoutY = -layoutY;
-                addBillboard(bbToAdd, contextMenu.getX() + layoutX, contextMenu.getY() + layoutY);
+                addBillboard(bbToAdd, event.getSceneX() + layoutX, event.getSceneY() + layoutY);
+                placeBillboards();
                 bbToAdd = null;
                 setCursor(Cursor.DEFAULT);
+                System.out.println(" Aissekeu sah marshe ");
             }
         });
     }
+
 
     /**
      * Method to handle the dragging of the map and specify the borders
@@ -166,8 +167,8 @@ public class MapNode extends Pane implements Displayable {
     }
 
     public void removeBillboard(BillboardCircle c) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, strings.getString("deleteBb?"), ButtonType.YES, ButtonType.NO);
-        alert.setTitle(strings.getString("deleteBbTitle"));
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Voulez-vous vraiment supprimer ce panneau ?", ButtonType.YES, ButtonType.NO);
+        alert.setTitle("Suppresion de panneau");
         alert.setHeaderText("");
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.YES) {
@@ -183,7 +184,7 @@ public class MapNode extends Pane implements Displayable {
      */
     private void initContextMenu() {
         contextMenu = new ContextMenu();
-        MenuItem addBillboard = new MenuItem(strings.getString("addBb.."));
+        MenuItem addBillboard = new MenuItem("Ajouter Panneau");
         addBillboard.setOnAction(event -> {
             //Handle Billboard positioning when the map has been moved
             double layoutX = getLayoutX();
@@ -218,7 +219,7 @@ public class MapNode extends Pane implements Displayable {
             oos.writeObject(map);
             oos.close();
         } catch (IOException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR, strings.getString("saveErr")); //TODO: translate
+            Alert alert = new Alert(Alert.AlertType.ERROR, "Erreur lors de la sauvegarde."); //TODO: translate
             alert.show();
             e.printStackTrace();
         }
@@ -251,11 +252,12 @@ public class MapNode extends Pane implements Displayable {
     public double height() {
         return (image == null) ? 0.0 : image.getHeight();
     }
-
+    
     public void setBbToAdd(Billboard bbToAdd) {
         this.bbToAdd = bbToAdd;
         setCursor(Cursor.MOVE); //TODO: set it to a billboard
     }
+
 
     /**
      * Get the Map bound to this MapNode
