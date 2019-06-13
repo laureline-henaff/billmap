@@ -4,6 +4,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.Label;
+import javafx.scene.control.Spinner;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
@@ -27,38 +28,44 @@ public class AddBillboardStage extends Stage implements Displayable{
 	    private Label lblTarif = new Label("Tarif");
 	    private Label lblTDL = new Label("Nombre de jours à réserver (par tranche)");
 	    private TextField txtAdresse = new TextField();
-	    private TextField txtTarif = new TextField();
-	    private TextField txtTDL = new TextField();
+	    private Spinner<Double> txtTarif = new Spinner<>(1.0, 10000.0, 1.0, 1.0);
+	    private Spinner<Integer> txtTDL = new Spinner<>(1, 30, 1, 1);
 	    private ButtonBar bnBar = new ButtonBar();
 	    private Button bnValider = new Button("Valider");
 	    private Button bnAnnuler = new Button("Annuler");
 	    private Billboard billboard;
+	    private BillboardListStage billboardLS;
 
 	    /**
 	     * Constructor for an AddClientStage
 	     */
-	    public AddBillboardStage() {
-	        //TODO: translate all
+	    public AddBillboardStage(BillboardListStage bls) {
 	        setTitle("Ajouter un panneau");
+	        billboardLS = bls;
 	        root = new AnchorPane();
-	        //setFields();
-	        //setButtons();
+	        setFields();
+	        setButtons();
 	        setScene(new Scene(root));
-	        setMinWidth(550);
-	        setMinHeight(350);
+	        setWidth(350);
+	        setHeight(300);
 	        setResizable(false);
 	        initModality(Modality.APPLICATION_MODAL);
 	        getIcons().add(icon);
+	        
+	        txtAdresse.setOnKeyReleased( event -> {
+	        	griserValider();
+	        });
+	        
 	    }
 
 	    /**
 	     * Initialize the buttons of this Stage
 	     */
-	    
 	    private void setButtons() {
-	        bnValider.setDisable(true);
+	    	griserValider();
 	        bnValider.setOnAction(event -> {
-	            billboard = new Billboard(Double.parseDouble(txtTarif.getText()), txtAdresse.getText(), Integer.parseInt(txtTDL.getText()));
+	            billboard = new Billboard(txtTarif.getValue(), txtAdresse.getText(), txtTDL.getValue());
+		    	billboardLS.close();
 	            close();
 	        });
 	        bnAnnuler = new Button("Annuler");
@@ -73,14 +80,8 @@ public class AddBillboardStage extends Stage implements Displayable{
 	    /**
 	     * Initialize the Text Fields of this Stage
 	     */
-	    
 	    private void setFields() {
-	    	/*
-	        mailError = new Label();
-	        telError = new Label();
-	        telError.setStyle("-fx-text-fill: red");
-	        mailError.setStyle("-fx-text-fill: red");
-			*/
+	    	
 	        AnchorPane.setTopAnchor(lblAdresse, 10.0);
 	        AnchorPane.setTopAnchor(txtAdresse, 30.0);
 	        AnchorPane.setTopAnchor(lblTarif, 80.0);
@@ -94,23 +95,55 @@ public class AddBillboardStage extends Stage implements Displayable{
 	        AnchorPane.setLeftAnchor(txtTarif, 20.0);
 	        AnchorPane.setLeftAnchor(lblTDL, 20.0);
 	        AnchorPane.setLeftAnchor(txtTDL, 20.0);
-	        /*
-	        AnchorPane.setTopAnchor(mailError, 175.0);
-	        AnchorPane.setTopAnchor(telError, 255.0);
-	        AnchorPane.setLeftAnchor(mailError, 180.0);
-	        AnchorPane.setLeftAnchor(telError, 180.0);
-
-	        nameTxt.setOnKeyReleased(keyReleased);
-	        addressTxt.setOnKeyReleased(keyReleased);
-	        mailTxt.setOnKeyReleased(keyReleased);
-	        telTxt.setOnKeyReleased(keyReleased);
-			*/
-	        //root.getChildren().addAll(nameLbl, nameTxt, addressLbl, addressTxt, mailLbl, mailTxt, telLbl, telTxt, mailError, telError);
+	        
+	        root.getChildren().addAll(lblAdresse, lblTarif, lblTDL, txtAdresse, txtTarif, txtTDL);
 	    }
 	    
 	    public Billboard addBillboard(){
 	    	this.showAndWait();
+	    	if(billboard != null){
+	    		Main.setBbToAdd(billboard);
+	    	}
 	    	return billboard;
+	    }
+	    
+	    public void griserValider(){
+	    	if(txtAdresse.getText().isEmpty()){
+	    		bnValider.setDisable(true);
+	    	} else {
+	    		bnValider.setDisable(false);
+	    	}
+	    	
+	    }
+	    
+	    // All setters for the ModifyBillboardStage.
+	    public void setTarif(double tar){
+	    	txtTarif.getValueFactory().setValue(tar);
+	    }
+	    
+	    public void setAdresse(String adr){
+	    	txtAdresse.setText(adr);;
+	    }
+	    
+	    public void setTDL(int tdl){
+	    	txtTDL.getValueFactory().setValue(tdl);
+	    }
+	    
+	    // All getters for the ModifyBillboardStage.
+	    public Button getButtonValider(){
+	    	return bnValider;
+	    }
+	    
+	    public Double getTxtTarif(){
+	    	return txtTarif.getValue();
+	    }
+	    
+	    public String getTxtAdresse(){
+	    	return txtAdresse.getText();
+	    }
+	    
+	    public int getTxtTDL(){
+	    	return txtTDL.getValue();
 	    }
 	
 }
