@@ -9,7 +9,9 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import main.Client;
+import main.Date;
 import main.Displayable;
+import main.Location;
 import main.Main;
 
 public class AddBillboardStage extends Stage implements Displayable{
@@ -20,30 +22,35 @@ public class AddBillboardStage extends Stage implements Displayable{
 	 * @author Gaubert Louis
 	 */
 	
-		
+	/*
+	private int disponible; //1: available | 0: almost available | -1: not available
+    private double tarif;
+    private String adresse;
+    private int referencePanneau;
+    private Location loca; // Link between Location and BillBoard.
+    private Date dateDebutLoca; // Used to show the start date of a billboard.
+    private Date dateFinLoca; // Used to show the end date of a billboard.
+    private boolean renouvellable; // Used to show if the 
+    private Client client; // Link between Client and Billboard.
+    private String nomClient; // Used to show the client's name of a billboard.
+    private int trancheDureeLocation; // this instance variable is the minimum value of day you can rent a billboard. You can choose the number (a positive one) you want.
+    private double posX; // posX and posY are used to place a billboard on a map.
+	*/
+	
 	    private AnchorPane root;
-	    private Label nameLbl;
-	    private TextField nameTxt;
-	    private Label addressLbl;
-	    private TextField addressTxt;
-	    private Label mailLbl;
-	    private TextField mailTxt;
-	    private Label telLbl;
-	    private TextField telTxt;
-	    private Label telError;
-	    private Label mailError;
-	    private Button okBtn;
-	    private Button cancelBtn;
+	    private Label lblAdresse = new Label("Adresse *");
+	    private Label lblTarif = new Label("Tarif");
+	    private Label lblTDL = new Label("Nombre de jours à réserver (par tranche)");
 
 	    /**
 	     * Constructor for an AddClientStage
 	     */
 	    public AddBillboardStage() {
 	        //TODO: translate all
-	        setTitle("Ajouter un client");
+	        setTitle("Ajouter un panneau");
 	        root = new AnchorPane();
-	        setFields();
-	        setButtons();
+	        //setFields();
+	        //setButtons();
 	        setScene(new Scene(root));
 	        setMinWidth(550);
 	        setMinHeight(350);
@@ -55,6 +62,7 @@ public class AddBillboardStage extends Stage implements Displayable{
 	    /**
 	     * Initialize the buttons of this Stage
 	     */
+	    /*
 	    private void setButtons() {
 	        ButtonBar bar = new ButtonBar();
 	        okBtn = new Button("Ok");
@@ -70,11 +78,12 @@ public class AddBillboardStage extends Stage implements Displayable{
 	        root.getChildren().add(bar);
 	        AnchorPane.setBottomAnchor(bar, 10.0);
 	        AnchorPane.setRightAnchor(bar, 10.0);
-	    }
+	    }*/
 
 	    /**
 	     * Initialize the Text Fields of this Stage
 	     */
+	    /*
 	    private void setFields() {
 	        nameLbl = new Label("Nom *");
 	        nameTxt = new TextField();
@@ -119,6 +128,6 @@ public class AddBillboardStage extends Stage implements Displayable{
 	        telTxt.setOnKeyReleased(keyReleased);
 
 	        root.getChildren().addAll(nameLbl, nameTxt, addressLbl, addressTxt, mailLbl, mailTxt, telLbl, telTxt, mailError, telError);
-	    }
-*/	
+	    }*/
+	
 }
