@@ -41,11 +41,9 @@ public class BillboardListStage extends Stage implements Displayable {
         scene = new Scene(root);
         this.setScene(scene);
         this.getIcons().add(icon);
-        this.setResizable(true);
+        this.setResizable(false);
         this.setHeight(600);
         this.setWidth(1000);
-        this.setMinHeight(200);
-        this.setMinWidth(525);
         System.out.println("Coucou");
         bbList = bbl;
         creerContenu();
@@ -54,11 +52,11 @@ public class BillboardListStage extends Stage implements Displayable {
         this.bnAdd.setOnAction( e -> {
         	new AddBillboardStage().show();
         });
-        
+        /*
         this.bnRemove.setOnAction( e -> {
         	removeBillboard();
         });
-        
+        */
         this.bnModify.setOnAction( e -> {
         	new ModifyBillboardStage().show();
         });
@@ -85,7 +83,7 @@ public class BillboardListStage extends Stage implements Displayable {
 		tarifCol.setCellValueFactory(new PropertyValueFactory<>("tarif"));
 		
 		TableColumn<Billboard, String> clientCol = new TableColumn<>("Locataire");
-		refCol.setCellValueFactory(new PropertyValueFactory<>("nomClient"));
+		clientCol.setCellValueFactory(new PropertyValueFactory<>("nomClient"));
 		
 		TableColumn<Billboard, String> dateDCol = new TableColumn<>("Date de début");
         dateDCol.setCellValueFactory(new PropertyValueFactory<>("dateDebutLoca"));
@@ -93,8 +91,15 @@ public class BillboardListStage extends Stage implements Displayable {
         TableColumn<Billboard, String> dateFCol = new TableColumn<>("Date de fin");
         dateFCol.setCellValueFactory(new PropertyValueFactory<>("dateFinLoca"));
         
+        refCol.setPrefWidth(100);
+        adrCol.setPrefWidth(250);
+        dispoCol.setPrefWidth(100);
+        tarifCol.setPrefWidth(100);
+        clientCol.setPrefWidth(150);
+        dateDCol.setPrefWidth(150);
+        dateFCol.setPrefWidth(150);
+        
         billboardList.getColumns().addAll(refCol, adrCol, dispoCol, tarifCol, clientCol, dateDCol, dateFCol);
-        System.out.println("test");
 		
 		bnBar.getButtons().addAll(bnAdd, bnRemove, bnModify, bnGoBack);
 		bnBar.setButtonMinWidth(150);
@@ -110,10 +115,6 @@ public class BillboardListStage extends Stage implements Displayable {
 	
 	public void goBack(){
 		this.close();
-	}
-
-	private void removeBillboard() {
-
 	}
 
 	
