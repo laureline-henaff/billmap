@@ -1,12 +1,16 @@
 package windows;
 
 import java.util.ArrayList;
+import java.util.Optional;
 
 import javafx.collections.FXCollections;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -44,19 +48,19 @@ public class BillboardListStage extends Stage implements Displayable {
         this.setResizable(false);
         this.setHeight(600);
         this.setWidth(1000);
-        System.out.println("Coucou");
         bbList = bbl;
+        griserBoutons();
         creerContenu();
         
         //The list of every actions possible.
         this.bnAdd.setOnAction( e -> {
         	new AddBillboardStage().show();
         });
-        /*
+        
         this.bnRemove.setOnAction( e -> {
-        	removeBillboard();
+        	removeBillboard(billboardList.getSelectionModel().getSelectedIndex());
         });
-        */
+        
         this.bnModify.setOnAction( e -> {
         	new ModifyBillboardStage().show();
         });
@@ -116,7 +120,6 @@ public class BillboardListStage extends Stage implements Displayable {
 	public void goBack(){
 		this.close();
 	}
-
 	
 	// All getters.
 	public AnchorPane getRoot() {
@@ -147,6 +150,23 @@ public class BillboardListStage extends Stage implements Displayable {
 		return bnGoBack;
 	}
 	
-	//
-		
+	public void removeBillboard(int i){
+		Alert a = new Alert(AlertType.CONFIRMATION,"Supprimer cet étudiant ?", ButtonType.NO, ButtonType.YES);
+		Optional<ButtonType> result = a.showAndWait();
+		 if (result.isPresent() && result.get() == ButtonType.YES) {
+			billboardList.getItems().remove(billboardList.getSelectionModel().getSelectedIndex());
+		 }
+		 griserBoutons();
+	}
+	
+	public void griserBoutons(){
+		if((billboardList.getItems().size() == 0) || (billboardList.getSelectionModel().getSelectedIndex() == -1)){
+			bnRemove.setDisable(true);
+			bnModify.setDisable(true);
+		} else {
+			bnRemove.setDisable(false);
+			bnModify.setDisable(false);
+		}
+	}
+	
 }
