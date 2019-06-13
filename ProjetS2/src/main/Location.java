@@ -17,7 +17,7 @@ public class Location implements Serializable {
     private String descriptionContenu;
     private Date dateDebut;
     private Date dateFin;
-    private Double montantFacture;
+    private double montantFacture;
     private boolean renouvellable;
     private int nbTrancheReserve; // il s'agit du nombre de trancheDureeLocation reserve
     private Client client;
@@ -25,7 +25,7 @@ public class Location implements Serializable {
     private boolean accepteRenouveller = false;
     private String imagePath;
 
-    public Location(Client client, Billboard panneau, int nbTrancheReserve, Double tarif, String descriptionContenu) {
+    public Location(Client client, Billboard panneau, int nbTrancheReserve, double tarif, String descriptionContenu) {
         this.client = client;
         this.panneau = panneau;
         this.nbTrancheReserve = nbTrancheReserve;
@@ -40,9 +40,14 @@ public class Location implements Serializable {
 
     }
 
-    public Location(Client client, Billboard panneau, int nbTrancheReserve, Double tarif, File image) {
+    public Location(Client client, Billboard panneau, int nbTrancheReserve, double tarif, File image) {
         this(client, panneau, nbTrancheReserve, tarif, "");
         imagePath = image.getAbsolutePath();
+    }
+    
+    public Location(Client client, Billboard panneau, int nbTrancheReserve, double tarif, String descriptionContenu, File image){
+    	this(client, panneau, nbTrancheReserve, tarif, descriptionContenu);
+    	imagePath = image.getAbsolutePath();
     }
 
 
