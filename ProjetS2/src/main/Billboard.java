@@ -55,22 +55,6 @@ public class Billboard implements Serializable {
         this.dateFinLoca = null;
     }
 
-
-    public void loue(int nbTrancheReserve, String contenu, Client cli) {
-        if (this.client != null) {
-            System.out.println("Le panneau est déjà loué !"); // TODO: error message.
-        } else if (cli == null) {
-            System.out.println("Le client qui veut louer le panneau n'est pas valide !"); // TODO: error message.
-        } else {
-            Location loc = new Location(this.client, this, nbTrancheReserve, this.tarif, contenu);
-            this.loca = loc;
-            this.dateDebutLoca = loc.getDateDebut();
-            this.dateFinLoca = loc.getDateFin();
-            setClient(cli);
-            this.disponible = -1;
-        }
-    }
-
     public String toString() {
         String aAffiche = "";
         if (this.disponible == 1) {
