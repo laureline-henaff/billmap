@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Optional;
 
 import javafx.collections.FXCollections;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -19,6 +20,9 @@ import javafx.stage.Stage;
 import main.Billboard;
 import main.Client;
 import main.Displayable;
+import main.Main;
+import nodes.BillboardCircle;
+import nodes.MapNode;
 
 /**
  * This is the window where we can see all the 
@@ -54,7 +58,7 @@ public class BillboardListStage extends Stage implements Displayable {
         
         //The list of every actions possible.
         this.bnAdd.setOnAction( e -> {
-        	new AddBillboardStage().show();
+        	new AddBillboardStage(this).addBillboard();
         });
         
         this.bnRemove.setOnAction( e -> {
@@ -62,12 +66,17 @@ public class BillboardListStage extends Stage implements Displayable {
         });
         
         this.bnModify.setOnAction( e -> {
-        	new ModifyBillboardStage().show();
+        	new ModifyBillboardStage(this, billboardList.getSelectionModel().getSelectedItem(), billboardList.getSelectionModel().getSelectedIndex()).show();
         });
         
         this.bnGoBack.setOnAction( e -> {
         	goBack();
         });
+        
+        this.billboardList.getSelectionModel().selectedItemProperty().addListener( e -> {
+        	griserBoutons();
+        });
+        
 	}
 	
 	private Parent creerContenu(){
@@ -151,9 +160,17 @@ public class BillboardListStage extends Stage implements Displayable {
 	}
 	
 	public void removeBillboard(int i){
-		Alert a = new Alert(AlertType.CONFIRMATION,"Supprimer cet étudiant ?", ButtonType.NO, ButtonType.YES);
+		Alert a = new Alert(AlertType.CONFIRMATION,"Supprimer ce panneau ?", ButtonType.NO, ButtonType.YES);
 		Optional<ButtonType> result = a.showAndWait();
 		 if (result.isPresent() && result.get() == ButtonType.YES) {
+			MapNode mapN = Main.getMainStage().getMapNode();
+				for(Node n : mapN.getChildren()){
+					if(n instanceof BillboardCircle){
+						if(((BillboardCircle)n).getBillboard() == billboardList.getSelectionModel().getSelectedItem()){
+							mapN.removeBillboard((BillboardCircle)n);
+						}
+					}
+				}
 			billboardList.getItems().remove(billboardList.getSelectionModel().getSelectedIndex());
 		 }
 		 griserBoutons();
