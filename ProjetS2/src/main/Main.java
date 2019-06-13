@@ -23,13 +23,14 @@ public class Main extends Application {
         mainStage.getMapNode().getMap().getClients().add(client);
     }
 
+    public static MainStage getMainStage() {
+        return mainStage;
+    }
+    
     public static void setBbToAdd(Billboard bbToAdd) {
         mainStage.getMapNode().setBbToAdd(bbToAdd);
     }
 
-    public static MainStage getMainStage() {
-        return mainStage;
-    }
 
     public static void main(String[] args) {
         launch();
