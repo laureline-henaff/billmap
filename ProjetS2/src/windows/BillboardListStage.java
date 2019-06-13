@@ -112,6 +112,10 @@ public class BillboardListStage extends Stage implements Displayable {
 		this.close();
 	}
 
+	private void removeBillboard() {
+
+	}
+
 	
 	// All getters.
 	public AnchorPane getRoot() {

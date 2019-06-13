@@ -161,6 +161,10 @@ public class ClientManagementStage extends Stage implements Displayable {
         updateList();
     }
 
+    public ButtonBar getButtonBar() {
+        return buttonBar;
+    }
+
     /**
      * Gets the delete Button
      *

@@ -20,7 +20,7 @@ public class BillboardCircle extends Circle {
     private Billboard billboard;
     private final Color PAS_OK = Color.RED;
     private final Color BIENTOT_OK = Color.YELLOW;
-    private final Color OK = Color.GREEN;
+    private final Color OK = Color.LIMEGREEN;
     private BillboardMenu menu;
     private ContextMenu contextMenu;
     private double startPosX, startPosY, offsetX, offsetY = 0.0;
