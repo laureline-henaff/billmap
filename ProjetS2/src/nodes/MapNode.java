@@ -1,6 +1,7 @@
 package nodes;
 
 import javafx.geometry.Rectangle2D;
+import javafx.scene.Cursor;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ContextMenu;
@@ -34,6 +35,7 @@ public class MapNode extends Pane implements Displayable {
     private double screenWidth, screenHeight;
     private Map map;
     private ContextMenu contextMenu;
+    private Billboard bbToAdd;
 
     /**
      * Construct a map with a background image. To use when creating a new map, not when loading one
@@ -77,7 +79,28 @@ public class MapNode extends Pane implements Displayable {
         this.setHeight(height());
         initContextMenu();
         handleDrag();
+        handleClicks();
         placeBillboards();
+    }
+
+    private void handleClicks() {
+        setOnMouseClicked(event -> {
+            if (bbToAdd != null) {
+                //Handle Billboard positioning when the map has been moved
+                double layoutX = getLayoutX();
+                double layoutY = getLayoutY();
+                if (layoutX < 150)
+                    layoutX = -layoutX;
+                else
+                    layoutX = -contextMenu.getWidth();
+
+                if (layoutY < 11)
+                    layoutY = -layoutY;
+                addBillboard(bbToAdd, contextMenu.getX() + layoutX, contextMenu.getY() + layoutY);
+                bbToAdd = null;
+                setCursor(Cursor.DEFAULT);
+            }
+        });
     }
 
     /**
@@ -227,6 +250,11 @@ public class MapNode extends Pane implements Displayable {
      */
     public double height() {
         return (image == null) ? 0.0 : image.getHeight();
+    }
+
+    public void setBbToAdd(Billboard bbToAdd) {
+        this.bbToAdd = bbToAdd;
+        setCursor(Cursor.MOVE); //TODO: set it to a billboard
     }
 
     /**

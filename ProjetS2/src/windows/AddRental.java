@@ -157,5 +157,3 @@ public class AddRental extends Stage implements Displayable {
 
 
 }
-
-
