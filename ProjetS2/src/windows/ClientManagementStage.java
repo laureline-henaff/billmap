@@ -56,20 +56,19 @@ public class ClientManagementStage extends Stage implements Displayable {
      */
     private void initTable() {
         clientsTable = new TableView<>();
-        //TODO: translate all
         TableColumn<Client, String> idCol = new TableColumn<>("ID");
         idCol.setCellValueFactory(new PropertyValueFactory<>("id"));
 
-        TableColumn<Client, String> nameCol = new TableColumn<>("Nom");
+        TableColumn<Client, String> nameCol = new TableColumn<>(strings.getString("name"));
         nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
 
-        TableColumn<Client, String> addrCol = new TableColumn<>("Adresse");
+        TableColumn<Client, String> addrCol = new TableColumn<>(strings.getString("address"));
         addrCol.setCellValueFactory(new PropertyValueFactory<>("adresse"));
 
-        TableColumn<Client, String> mailCol = new TableColumn<>("Mail");
+        TableColumn<Client, String> mailCol = new TableColumn<>(strings.getString("mail"));
         mailCol.setCellValueFactory(new PropertyValueFactory<>("mail"));
 
-        TableColumn<Client, String> telCol = new TableColumn<>("Téléphone");
+        TableColumn<Client, String> telCol = new TableColumn<>(strings.getString("phone"));
         telCol.setCellValueFactory(new PropertyValueFactory<>("telephone"));
 
         clientsTable.getColumns().addAll(idCol, nameCol, addrCol, mailCol, telCol);
@@ -104,17 +103,17 @@ public class ClientManagementStage extends Stage implements Displayable {
      * Initialize the Buttons of the Stage
      */
     private void setButtons() {
-        addBtn = new Button("Nouveau Client...");
+        addBtn = new Button(strings.getString("newCust.."));
         addBtn.setOnAction(event -> {
             //Let the user create a new Client and wait for the creation to update the list
             new AddClientStage().showAndWait();
             updateList();
         });
 
-        deleteBtn = new Button("Supprimer");
+        deleteBtn = new Button(strings.getString("delete"));
         deleteBtn.setDisable(true);
         deleteBtn.setOnAction(event -> {
-            Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Voulez-vous vraiment supprimer ce client ?", ButtonType.YES, ButtonType.NO);
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION, strings.getString("delCustomer?"), ButtonType.YES, ButtonType.NO);
             Optional<ButtonType> result = alert.showAndWait();
             if (result.isPresent()) {
                 if (result.get() == ButtonType.YES) {
@@ -124,13 +123,13 @@ public class ClientManagementStage extends Stage implements Displayable {
             }
         });
 
-        modifyBtn = new Button("Modifier...");
+        modifyBtn = new Button(strings.getString("modify.."));
         modifyBtn.setDisable(true);
         modifyBtn.setOnAction(event -> {
             openModify();
         });
 
-        backBtn = new Button("Retour");
+        backBtn = new Button(strings.getString("back"));
         backBtn.setOnAction(event -> close());
 
         buttonBar = new ButtonBar();

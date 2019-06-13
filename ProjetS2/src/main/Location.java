@@ -1,14 +1,14 @@
 package main;
 
 
+import java.io.File;
+import java.io.Serializable;
+
 /**
  * Class used to set the rent of the billboards
  *
  * @author Helary Valentin
  */
-
-import java.io.Serializable;
-
 public class Location implements Serializable {
 
 
@@ -23,6 +23,7 @@ public class Location implements Serializable {
     private Client client;
     private Billboard panneau;
     private boolean accepteRenouveller = false;
+    private String imagePath;
 
     public Location(Client client, Billboard panneau, int nbTrancheReserve, Double tarif, String descriptionContenu) {
         this.client = client;
@@ -37,6 +38,11 @@ public class Location implements Serializable {
             renouvellerLocation();
         }
 
+    }
+
+    public Location(Client client, Billboard panneau, int nbTrancheReserve, Double tarif, File image) {
+        this(client, panneau, nbTrancheReserve, tarif, "");
+        imagePath = image.getAbsolutePath();
     }
 
 
@@ -84,6 +90,13 @@ public class Location implements Serializable {
         this.descriptionContenu = descriptionContenu;
     }
 
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
+    }
 
     public Date getDateDebut() {
         return dateDebut;
@@ -124,23 +137,23 @@ public class Location implements Serializable {
         this.nbTrancheReserve = nbTrancheReserve;
     }
 
-	public Client getClient() {
-		return client;
-	}
+    public Client getClient() {
+        return client;
+    }
 
 
-	public void setClient(Client client) {
-		this.client = client;
-	}
+    public void setClient(Client client) {
+        this.client = client;
+    }
 
 
-	public boolean isAccepteRenouveller() {
-		return accepteRenouveller;
-	}
+    public boolean isAccepteRenouveller() {
+        return accepteRenouveller;
+    }
 
 
-	public void setAccepteRenouveller(boolean accepteRenouveller) {
-		this.accepteRenouveller = accepteRenouveller;
-	}
+    public void setAccepteRenouveller(boolean accepteRenouveller) {
+        this.accepteRenouveller = accepteRenouveller;
+    }
 
 }

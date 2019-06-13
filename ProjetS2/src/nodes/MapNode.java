@@ -12,6 +12,7 @@ import javafx.stage.Modality;
 import javafx.stage.Screen;
 import main.Billboard;
 import main.Client;
+import main.Displayable;
 import main.Map;
 
 import java.io.File;
@@ -26,7 +27,7 @@ import java.util.Optional;
  * @author Yanis Buis
  * @see Map
  */
-public class MapNode extends Pane {
+public class MapNode extends Pane implements Displayable {
     private double startPosX, startPosY, offsetX, offsetY = 0;
     private Image image;
     private ImageView imageView;
@@ -49,10 +50,10 @@ public class MapNode extends Pane {
             //Show an error message
             Alert alert = new Alert(Alert.AlertType.ERROR, "L'image de la carte n'existe plus !"); //TODO: translate
             alert.initModality(Modality.APPLICATION_MODAL);
-            alert.setTitle("Erreur");
-            alert.setHeaderText("Image introuvable");
-            ButtonType delete = new ButtonType("Supprimer la carte");
-            ButtonType ignore = new ButtonType("Ignorer");
+            alert.setTitle(strings.getString("error"));
+            alert.setHeaderText(strings.getString("imgNotFound"));
+            ButtonType delete = new ButtonType(strings.getString("deleteMap"));
+            ButtonType ignore = new ButtonType(strings.getString("ignore"));
             alert.getButtonTypes().setAll(delete, ignore);
 
             Optional<ButtonType> result = alert.showAndWait();
@@ -142,8 +143,8 @@ public class MapNode extends Pane {
     }
 
     public void removeBillboard(BillboardCircle c) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Voulez-vous vraiment supprimer ce panneau ?", ButtonType.YES, ButtonType.NO);
-        alert.setTitle("Suppresion de panneau");
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, strings.getString("deleteBb?"), ButtonType.YES, ButtonType.NO);
+        alert.setTitle(strings.getString("deleteBbTitle"));
         alert.setHeaderText("");
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.YES) {
@@ -159,7 +160,7 @@ public class MapNode extends Pane {
      */
     private void initContextMenu() {
         contextMenu = new ContextMenu();
-        MenuItem addBillboard = new MenuItem("Ajouter Panneau");
+        MenuItem addBillboard = new MenuItem(strings.getString("addBb.."));
         addBillboard.setOnAction(event -> {
             //Handle Billboard positioning when the map has been moved
             double layoutX = getLayoutX();
@@ -194,7 +195,7 @@ public class MapNode extends Pane {
             oos.writeObject(map);
             oos.close();
         } catch (IOException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR, "Erreur lors de la sauvegarde."); //TODO: translate
+            Alert alert = new Alert(Alert.AlertType.ERROR, strings.getString("saveErr")); //TODO: translate
             alert.show();
             e.printStackTrace();
         }

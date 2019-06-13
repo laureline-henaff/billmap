@@ -9,6 +9,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import main.Billboard;
+import main.Displayable;
 
 /**
  * Class to display a billboard on a map
@@ -16,7 +17,7 @@ import main.Billboard;
  * @author Yanis Buis
  * @see Billboard
  */
-public class BillboardCircle extends Circle {
+public class BillboardCircle extends Circle implements Displayable {
     private Billboard billboard;
     private final Color PAS_OK = Color.RED;
     private final Color BIENTOT_OK = Color.YELLOW;
@@ -96,6 +97,7 @@ public class BillboardCircle extends Circle {
      */
     private void setTooltip() {
         String descr = "";
+        //TODO: translate
 
         String descrFree = "Tarif : " + billboard.getTarif() + "\n"
                 + "Localisation : " + billboard.getAdresse() + "\n"
@@ -126,7 +128,7 @@ public class BillboardCircle extends Circle {
      */
     private void initContextMenu() {
         contextMenu = new ContextMenu();
-        MenuItem delete = new MenuItem("Supprimer le panneau");
+        MenuItem delete = new MenuItem(strings.getString("deleteBb"));
         delete.setOnAction(event -> {
             MapNode parent = (MapNode) this.getParent();
             parent.removeBillboard(this);

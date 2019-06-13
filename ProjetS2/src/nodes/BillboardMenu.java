@@ -9,6 +9,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import main.Billboard;
+import main.Displayable;
 import windows.AddRental;
 import windows.MainStage;
 
@@ -18,7 +19,7 @@ import windows.MainStage;
  * @author Yanis Buis
  * @see Billboard
  */
-public class BillboardMenu extends VBox {
+public class BillboardMenu extends VBox implements Displayable {
     private Billboard billboard;
 
     private Label priceLbl;
@@ -57,9 +58,9 @@ public class BillboardMenu extends VBox {
      * Initialize the labels to the information of the Billboard
      */
     private void setInfo() {
-        priceLbl = new Label("Tarif : " + billboard.getTarif());
-        addrLbl = new Label("Localisation : " + billboard.getAdresse());
-        refLbl = new Label("Référence : " + billboard.getReferencePanneau());
+        priceLbl = new Label(strings.getString("price") + " : " + billboard.getTarif());
+        addrLbl = new Label(strings.getString("location") + " : " + billboard.getAdresse());
+        refLbl = new Label(strings.getString("reference") + " : " + billboard.getReferencePanneau());
 
         this.getChildren().addAll(priceLbl, addrLbl, refLbl);
     }
@@ -68,15 +69,15 @@ public class BillboardMenu extends VBox {
      * Initialize the Buttons of the menu, in function of the state of the Billboard
      */
     private void setButtons() {
-        reserveBtn = new Button("Réserver");
+        reserveBtn = new Button(strings.getString("reserve"));
         reserveBtn.setOnAction(e -> {
             MainStage owner = (MainStage) getScene().getWindow();
             new AddRental(owner.getMapNode().getMap().getClients(), owner).show();
 
         });
-        renewBtn = new Button("Renouveller la location");
-        cancelRentalBtn = new Button("Annuler la location");
-        modifyRentalBtn = new Button("Modifier la location");
+        renewBtn = new Button(strings.getString("renewRent"));
+        cancelRentalBtn = new Button(strings.getString("cancelRent"));
+        modifyRentalBtn = new Button(strings.getString("modifRent"));
 
         switch (billboard.getDisponible()) {
             case 1:
