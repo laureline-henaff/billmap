@@ -9,8 +9,11 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import main.Billboard;
 import main.Client;
 import main.Displayable;
+import main.Location;
+import nodes.BillboardMenu;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -41,16 +44,19 @@ public class AddRental extends Stage implements Displayable {
     private Label errCli = new Label();
     private Label errDescr = new Label();
     private Label previewClient = new Label();
+    private File image;
 
     private ArrayList<Client> clients;
     private Client client;
     private MainStage owner;
+    private Billboard panneau ;
 
 
-    public AddRental(ArrayList<Client> clients, MainStage owner) {
+    public AddRental(ArrayList<Client> clients, MainStage owner, Billboard billboard) {
         this.clients = clients;
         this.owner = owner;
-
+        this.panneau = billboard;
+        
         setTitle("Ajouter Location");
         initModality(Modality.APPLICATION_MODAL);
         setResizable(false);
@@ -85,12 +91,31 @@ public class AddRental extends Stage implements Displayable {
 
         bnDescriptionImage.setOnAction(event -> {
             File img = new ImageExplorer().showOpenDialog(this);
+            image = img;
             imagePreview.setImage(new Image("file:" + img.getAbsolutePath()));
             handleErrors();
         });
 
         tfDescription.setOnKeyReleased(event -> {
             handleErrors();
+        });
+        
+        bnValide.setOnAction( event -> {
+        	
+        	 if((tfDescription.getText().isEmpty()) && (image != null)){
+        		panneau.loue(client, tfNbTrancheReserve.getValue(), image);
+            	close();
+        	}
+        	
+        	else if (!(tfDescription.getText().isEmpty()) && (image == null)){
+        		panneau.loue(client, tfNbTrancheReserve.getValue(), tfDescription.getText());
+            	close();
+        	}
+        	
+        	else{
+        		panneau.loue(client, tfNbTrancheReserve.getValue(), tfDescription.getText(), image);
+            	close();
+        	}
         });
 
         errCli.setStyle("-fx-text-fill: red");
@@ -148,12 +173,20 @@ public class AddRental extends Stage implements Displayable {
         } else if (tfDescription.getText().length() < 50 || tfDescription.getText().length() > 1000) {
             bnValide.setDisable(true);
             errDescr.setText("La descrption doit comprendre entre 50 et 1000 caractères. Actuellement : " + tfDescription.getText().length());
-        } else errDescr.setText("");
+        } else {
+        	errDescr.setText("");
+        	bnValide.setDisable(false);
+        }
         if (client == null) {
             bnValide.setDisable(true);
             errCli.setText("Vous devez choisir un client !");
-        } else errCli.setText("");
+        } else {
+        	errCli.setText("");
+        	bnValide.setDisable(false);
+        }
     }
 
 
 }
+
+
