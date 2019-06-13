@@ -38,6 +38,9 @@ public class AddRental extends Stage implements Displayable {
     private Button bnChoisirClient = new Button("Choisir ...");
     private Label imageDescription = new Label("Ajouter un visuel de votre publicité *");
     private ImageView imagePreview;
+    private Label errCli = new Label();
+    private Label errDescr = new Label();
+    private Label previewClient = new Label();
 
     private ArrayList<Client> clients;
     private Client client;
@@ -63,11 +66,12 @@ public class AddRental extends Stage implements Displayable {
     private Parent creerContenu() {
 
         bnBar.getButtons().addAll(bnAnnuler, bnValide);
-        root.getChildren().addAll(labelClient, bnChoisirClient, labelNbTranche, tfNbTrancheReserve, labelDescription, tfDescription, imageDescription, bnDescriptionImage, bnBar);
+        root.getChildren().addAll(labelClient, bnChoisirClient, previewClient, labelNbTranche, tfNbTrancheReserve, labelDescription, tfDescription, imageDescription, bnDescriptionImage, bnBar, errCli, errDescr);
 
         bnChoisirClient.setOnAction(event -> {
             client = new ChooseClientStage(clients, owner).chooseClient();
-            System.out.println(client);
+            handleErrors();
+            previewClient.setText(client.toString());
         });
 
         bnAnnuler.setOnAction(event -> close());
@@ -82,14 +86,27 @@ public class AddRental extends Stage implements Displayable {
         bnDescriptionImage.setOnAction(event -> {
             File img = new ImageExplorer().showOpenDialog(this);
             imagePreview.setImage(new Image("file:" + img.getAbsolutePath()));
+            handleErrors();
         });
 
+        tfDescription.setOnKeyReleased(event -> {
+            handleErrors();
+        });
+
+        errCli.setStyle("-fx-text-fill: red");
+        errDescr.setStyle("-fx-text-fill: red");
 
         AnchorPane.setLeftAnchor(labelClient, 20.0);
         AnchorPane.setTopAnchor(labelClient, 10.0);
 
         AnchorPane.setLeftAnchor(bnChoisirClient, 150.0);
         AnchorPane.setTopAnchor(bnChoisirClient, 10.0);
+
+        AnchorPane.setTopAnchor(previewClient, 10.0);
+        AnchorPane.setLeftAnchor(previewClient, 280.0);
+
+        AnchorPane.setLeftAnchor(errCli, 250.0);
+        AnchorPane.setTopAnchor(errCli, 10.0);
 
         AnchorPane.setLeftAnchor(labelNbTranche, 20.0);
         AnchorPane.setTopAnchor(labelNbTranche, 80.0);
@@ -105,6 +122,9 @@ public class AddRental extends Stage implements Displayable {
         AnchorPane.setRightAnchor(tfDescription, 20.0);
         AnchorPane.setBottomAnchor(tfDescription, 170.0);
 
+        AnchorPane.setTopAnchor(errDescr, 340.0);
+        AnchorPane.setLeftAnchor(errDescr, 50.0);
+
         AnchorPane.setLeftAnchor(imageDescription, 20.0);
         AnchorPane.setBottomAnchor(imageDescription, 110.0);
 
@@ -114,19 +134,25 @@ public class AddRental extends Stage implements Displayable {
         AnchorPane.setRightAnchor(bnBar, 20.0);
         AnchorPane.setBottomAnchor(bnBar, 10.0);
 
-        AnchorPane.setBottomAnchor(imagePreview, 0.0);
-        AnchorPane.setLeftAnchor(imagePreview, 20.0);
+        AnchorPane.setBottomAnchor(imagePreview, 50.0);
+        AnchorPane.setRightAnchor(imagePreview, 80.0);
+
 
         return root;
     }
 
-    private boolean hasErrors() {
-        boolean res = false;
-        if (tfDescription.getText().isEmpty() || imagePreview.getImage() == null) {
-            res = true;
-        }
-
-        return res;
+    private void handleErrors() {
+        if (tfDescription.getText().isEmpty() && imagePreview.getImage() == null) {
+            bnValide.setDisable(true);
+            errDescr.setText("Vous devez proposer une description textuelle ou visuelle !");//TODO: translate
+        } else if (tfDescription.getText().length() < 50 || tfDescription.getText().length() > 1000) {
+            bnValide.setDisable(true);
+            errDescr.setText("La descrption doit comprendre entre 50 et 1000 caractères. Actuellement : " + tfDescription.getText().length());
+        } else errDescr.setText("");
+        if (client == null) {
+            bnValide.setDisable(true);
+            errCli.setText("Vous devez choisir un client !");
+        } else errCli.setText("");
     }
 
 

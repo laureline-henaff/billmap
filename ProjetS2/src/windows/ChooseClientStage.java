@@ -18,6 +18,14 @@ public class ChooseClientStage extends ClientManagementStage {
             client = getClientsTable().getSelectionModel().getSelectedItem();
             close();
         });
+
+        getClientsTable().setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                client = getClientsTable().getSelectionModel().getSelectedItem();
+                close();
+            }
+        });
+
     }
 
     public Client chooseClient() {
