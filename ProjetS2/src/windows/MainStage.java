@@ -159,23 +159,29 @@ public class MainStage extends Stage implements Displayable {
      */
     private void setActionsMenu() {
         actionsMenu = new VBox();
+        actionsMenu.setSpacing(20);
+        actionsMenu.setPadding(new Insets(20));
         Button listCli = new Button("Voir liste clients");
+        listCli.setPrefWidth(200);
         listCli.setOnAction(event -> {
             ClientManagementStage clientManagementStage = new ClientManagementStage(mapNode.getMap().getClients(), this);
             clientManagementStage.show();
         });
         Button listPan = new Button("Voir liste panneaux");
-
+        listPan.setPrefWidth(200);
         listPan.setOnAction(e -> {
             new BillboardListStage(mapNode.getMap().getBillboards()).show();
         });
 
         Button searchPan = new Button("Rechercher panneau");
+        searchPan.setPrefWidth(200);
         Button enrCli = new Button("Enregistrer clients");
+        enrCli.setPrefWidth(200);
         enrCli.setOnAction(event -> {
             new AddClientStage().show();
         });
         Button chaMap = new Button("Changer map");
+        chaMap.setPrefWidth(200);
         chaMap.setOnAction(event -> {
             MapChanger mapChanger = new MapChanger(this);
             mapChanger.show();
