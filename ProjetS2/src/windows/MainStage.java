@@ -189,7 +189,7 @@ public class MainStage extends Stage implements Displayable {
         actionsMenu.getChildren().addAll(listCli, listPan, searchPan, enrCli, chaMap);
         actionsMenu.setStyle("-fx-background-color: white");
         actionsMenu.setAlignment(Pos.TOP_CENTER);
-        actionsMenu.setPrefWidth(150);
+        actionsMenu.setPrefWidth(200);
 
         root.getChildren().add(actionsMenu);
         AnchorPane.setTopAnchor(actionsMenu, 25.0);
