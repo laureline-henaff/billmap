@@ -118,6 +118,7 @@ public class MapChanger extends Stage implements Displayable {
 
         root.getChildren().add(buttonBar);
         AnchorPane.setBottomAnchor(buttonBar, 10.0);
-        AnchorPane.setRightAnchor(buttonBar, 10.0);
+        AnchorPane.setRightAnchor(buttonBar, 35.0);
+        AnchorPane.setLeftAnchor(buttonBar, 14.0);
     }
 }
