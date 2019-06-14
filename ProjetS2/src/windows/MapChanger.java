@@ -78,9 +78,11 @@ public class MapChanger extends Stage implements Displayable {
      */
     private void setButtons() {
         ButtonBar buttonBar = new ButtonBar();
-
+        buttonBar.setPrefWidth(500);
+        
         //Create the button for add a map from an image and set its effect
         Button addMap = new Button(strings.getString("addMap..."));
+        addMap.setPrefWidth(166);
         addMap.setOnAction(event -> {
             explorer = new ImageExplorer();
             File chosen = explorer.showOpenDialog(this);
