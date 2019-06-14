@@ -63,6 +63,8 @@ public class MapChanger extends Stage implements Displayable {
         File mapsDir = new File("maps");
         File[] maps = mapsDir.listFiles();
         mapsList = new ListView<>();
+        mapsList.setLayoutX(125);
+        mapsList.setLayoutY(10);
         assert maps != null;
         for (File map : maps) {
             mapsList.getItems().add(map.getName());
