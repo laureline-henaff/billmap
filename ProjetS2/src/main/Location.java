@@ -18,7 +18,7 @@ public class Location implements Serializable {
     private Date dateDebut;
     private Date dateFin;
     private double montantFacture;
-    private boolean renouvellable;
+    private boolean renouvelable;
     private int nbTrancheReserve; // il s'agit du nombre de trancheDureeLocation reserve
     private Client client;
     private Billboard panneau;
