@@ -76,7 +76,6 @@ public class Location implements Serializable {
             renouvelable = true;
             panneau.setDisponible(0);
         }
-
         return renouvelable;
     }
 
@@ -91,7 +90,6 @@ public class Location implements Serializable {
     public String getDescriptionContenu() {
         return descriptionContenu;
     }
-
 
     public void setDescriptionContenu(String descriptionContenu) {
         this.descriptionContenu = descriptionContenu;
@@ -109,26 +107,21 @@ public class Location implements Serializable {
         return dateDebut;
     }
 
-
     public void setDateDebut(Date dateDebut) {
         this.dateDebut = dateDebut;
     }
-
 
     public Date getDateFin() {
         return dateFin;
     }
 
-
     public void setDateFin(Date dateFin) {
         this.dateFin = dateFin;
     }
 
-
     public Double getMontantFacture() {
         return montantFacture;
     }
-
 
     public void setMontantFacture(Double montantFacture) {
         this.montantFacture = montantFacture;
@@ -139,7 +132,6 @@ public class Location implements Serializable {
         return nbTrancheReserve;
     }
 
-
     public void setNbTrancheReserve(int nbTrancheReserve) {
         this.nbTrancheReserve = nbTrancheReserve;
     }
@@ -148,16 +140,13 @@ public class Location implements Serializable {
         return client;
     }
 
-
     public void setClient(Client client) {
         this.client = client;
     }
 
-
     public boolean isAccepteRenouveler() {
         return accepteRenouveler;
     }
-
 
     public void setAccepteRenouveler(boolean accepteRenouveler) {
         this.accepteRenouveler = accepteRenouveler;
