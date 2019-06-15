@@ -22,7 +22,7 @@ public class Location implements Serializable {
     private int nbTrancheReserve; // il s'agit du nombre de trancheDureeLocation reserve
     private Client client;
     private Billboard panneau;
-    private boolean accepteRenouveller = false;
+    private boolean accepteRenouveler = false;
     private String imagePath;
 
     public Location(Client client, Billboard panneau, int nbTrancheReserve, double tarif, String descriptionContenu) {
@@ -34,8 +34,8 @@ public class Location implements Serializable {
         this.montantFacture = calculerMontantFacture(this.nbTrancheReserve, tarif);
         this.dateFin = dateDebut.addDays(panneau.getTrancheDureeLocation() * nbTrancheReserve);
 
-        if (accepteRenouveller) {
-            renouvellerLocation();
+        if (accepteRenouveler) {
+            renouvelerLocation();
         }
 
     }
@@ -75,11 +75,11 @@ public class Location implements Serializable {
             panneau.setDisponible(0);
         }
 
-        return renouvellable;
+        return renouvelable;
     }
 
-    public void renouvellerLocation() {
-        if (panneauRenouvellable() && accepteRenouveller) {
+    public void renouvelerLocation() {
+        if (panneauRenouvelable() && accepteRenouveler) {
             if (new Date() == dateFin) {
                 dateDebut = dateFin;
             }
@@ -152,13 +152,21 @@ public class Location implements Serializable {
     }
 
 
-    public boolean isAccepteRenouveller() {
-        return accepteRenouveller;
+    public boolean isAccepteRenouveler() {
+        return accepteRenouveler;
     }
 
 
-    public void setAccepteRenouveller(boolean accepteRenouveller) {
-        this.accepteRenouveller = accepteRenouveller;
+    public void setAccepteRenouveler(boolean accepteRenouveler) {
+        this.accepteRenouveler = accepteRenouveler;
     }
+
+	public boolean isRenouvelable() {
+		return renouvelable;
+	}
+
+	public void setRenouvelable(boolean renouvelable) {
+		this.renouvelable = renouvelable;
+	}
 
 }
