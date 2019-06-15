@@ -96,22 +96,22 @@ public class AddClientStage extends Stage implements Displayable {
         mailError.setStyle("-fx-text-fill: red");
 
         AnchorPane.setTopAnchor(nameLbl, 10.0);
-        AnchorPane.setTopAnchor(nameTxt, 30.0);
+        AnchorPane.setTopAnchor(nameTxt, 10.0);
         AnchorPane.setTopAnchor(addressLbl, 80.0);
-        AnchorPane.setTopAnchor(addressTxt, 100.0);
+        AnchorPane.setTopAnchor(addressTxt, 80.0);
         AnchorPane.setTopAnchor(mailLbl, 150.0);
-        AnchorPane.setTopAnchor(mailTxt, 170.0);
+        AnchorPane.setTopAnchor(mailTxt, 150.0);
         AnchorPane.setTopAnchor(telLbl, 230.0);
-        AnchorPane.setTopAnchor(telTxt, 250.0);
+        AnchorPane.setTopAnchor(telTxt, 230.0);
 
         AnchorPane.setLeftAnchor(nameLbl, 20.0);
-        AnchorPane.setLeftAnchor(nameTxt, 20.0);
+        AnchorPane.setLeftAnchor(nameTxt, 120.0);
         AnchorPane.setLeftAnchor(addressLbl, 20.0);
-        AnchorPane.setLeftAnchor(addressTxt, 20.0);
+        AnchorPane.setLeftAnchor(addressTxt, 120.0);
         AnchorPane.setLeftAnchor(mailLbl, 20.0);
-        AnchorPane.setLeftAnchor(mailTxt, 20.0);
+        AnchorPane.setLeftAnchor(mailTxt, 120.0);
         AnchorPane.setLeftAnchor(telLbl, 20.0);
-        AnchorPane.setLeftAnchor(telTxt, 20.0);
+        AnchorPane.setLeftAnchor(telTxt, 120.0);
 
         AnchorPane.setTopAnchor(mailError, 175.0);
         AnchorPane.setTopAnchor(telError, 255.0);
