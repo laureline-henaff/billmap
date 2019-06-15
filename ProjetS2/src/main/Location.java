@@ -51,7 +51,6 @@ public class Location implements Serializable {
     	imagePath = image.getAbsolutePath();
     }
 
-
     public Double calculerMontantFacture(int nbTrancheReserve, double tarif) {
         double facture = 0.0;
 
