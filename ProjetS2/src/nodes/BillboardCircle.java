@@ -40,7 +40,7 @@ public class BillboardCircle extends Circle implements Displayable {
 
         //Check the state of the billboard
         if (billboard.getLoca() != null)
-            billboard.getLoca().panneauRenouvellable();
+            billboard.getLoca().panneauRenouvelable();
 
         //Set color in function of the availability of the billboard
         switch (billboard.getDisponible()) {
