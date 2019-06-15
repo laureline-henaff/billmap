@@ -39,7 +39,6 @@ public class Location implements Serializable {
         if (accepteRenouveler) {
             renouvelerLocation();
         }
-
     }
 
     public Location(Client client, Billboard panneau, int nbTrancheReserve, double tarif, File image) {
