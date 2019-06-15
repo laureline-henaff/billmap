@@ -1,6 +1,5 @@
 package main;
 
-
 import java.io.File;
 import java.io.Serializable;
 
@@ -10,9 +9,12 @@ import java.io.Serializable;
  * @author Helary Valentin
  */
 public class Location implements Serializable {
+    /**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 
-
-    private final int JOUR_RESTANT = 5;
+	private final int JOUR_RESTANT = 5;
 
     private String descriptionContenu;
     private Date dateDebut;
