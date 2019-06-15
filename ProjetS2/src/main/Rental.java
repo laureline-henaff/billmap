@@ -18,11 +18,11 @@ public class Rental implements Serializable {
     private Date dateDebut;
     private Date dateFin;
     private double montantFacture;
-    private boolean renouvellable;
+    private boolean renouvelable;
     private int nbTrancheReserve; // il s'agit du nombre de trancheDureeLocation reserve
     private Customer customer;
     private Billboard panneau;
-    private boolean accepteRenouveller = false;
+    private boolean accepteRenouveler = false;
     private String imagePath;
 
     public Rental(Customer customer, Billboard panneau, int nbTrancheReserve, double tarif, String descriptionContenu) {
@@ -36,8 +36,8 @@ public class Rental implements Serializable {
 
         customer.increaseNBillboards();
 
-        if (accepteRenouveller) {
-            renouvellerLocation();
+        if (accepteRenouveler) {
+            renouvelerLocation();
         }
     }
 
@@ -60,30 +60,31 @@ public class Rental implements Serializable {
     }
 
     public String toString() {
-        return this.getCustomer().getName() + " début location : " + this.getDateDebut() + "nombre de tranche de temps réservé "
-                + this.getNbTrancheReserve() + " montant de la location : " + this.calculerMontantFacture(nbTrancheReserve, this.panneau.getTarif()) + " description du contenu du panneau : " + this.getDescriptionContenu() +
-                " fin de la location";
+        return this.getCustomer().getName() + "début location : " + this.getDateDebut() + "nombre de tranche de temps réservé "
+                + this.getNbTrancheReserve() + "montant de la location : " + this.calculerMontantFacture(nbTrancheReserve, this.panneau.getTarif()) + 
+                "description du contenu du panneau : " + this.getDescriptionContenu() +
+                "fin de la location";
     }
 
     public void afficherFacture() {
         System.out.println(this.toString());
     }
 
-    public boolean panneauRenouvellable() {
-        boolean renouvellable = false;
+    public boolean panneauRenouvelable() {
+        boolean renouvelable = false;
         if (Date.substract(dateDebut, dateFin).getDays() <= JOUR_RESTANT) {
-            renouvellable = true;
+            renouvelable = true;
             panneau.setDisponible(0);
         }
 
-        return renouvellable;
+        return renouvelable;
     }
 
-    public void renouvellerLocation() {
-        if (panneauRenouvellable() && accepteRenouveller) {
+    public void renouvelerLocation() {
+        if (panneauRenouvelable() && accepteRenouveler) {
             if (new Date().equals(dateFin)) {
                 dateDebut = dateFin;
-                renouvellable = false;
+                renouvelable = false;
             }
         }
     }
@@ -154,13 +155,13 @@ public class Rental implements Serializable {
     }
 
 
-    public boolean isAccepteRenouveller() {
-        return accepteRenouveller;
+    public boolean isAccepteRenouveler() {
+        return accepteRenouveler;
     }
 
 
-    public void setAccepteRenouveller(boolean accepteRenouveller) {
-        this.accepteRenouveller = accepteRenouveller;
+    public void setAccepteRenouveler(boolean accepteRenouveler) {
+        this.accepteRenouveler = accepteRenouveler;
     }
 
     public Billboard getBillboard() {
