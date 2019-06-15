@@ -8,22 +8,24 @@ import java.util.ArrayList;
  *
  * @author Robin Jauzelon
  */
-public class Client implements Serializable {
+public class Customer implements Serializable {
     private static int numID = 0;
     private int id;
     private String name;
     private String adresse;
     private String mail;
     private String telephone;
-    private ArrayList<Billboard> billboards;
+    private ArrayList<Rental> rentals;
+    private int nBillboards;
 
-    public Client(String nom, String adr, String mail, String tel) {
+    public Customer(String nom, String adr, String mail, String tel) {
         numID++;
         this.adresse = adr;
         this.mail = mail;
         this.name = nom;
         this.telephone = tel;
         this.id = numID;
+        nBillboards = 0;
     }
 
     //--------------------------------Getters and Setters
@@ -63,14 +65,6 @@ public class Client implements Serializable {
         return telephone;
     }
 
-    public ArrayList<Billboard> getBillboards() {
-        return billboards;
-    }
-
-    public void setBillboards(ArrayList<Billboard> billboards) {
-        this.billboards = billboards;
-    }
-
     public void setTelephone(String telephone) {
         this.telephone = telephone;
     }
@@ -79,13 +73,22 @@ public class Client implements Serializable {
     public double getBill() {
         int i = 0;
         double bill = 0;
-        while (i <= billboards.size()) {
-            bill = bill + billboards.get(i).getLoca().calculerMontantFacture(5, 5); //TODO: modify these sample values (5 and 5)
+        while (i <= rentals.size()) {
+            bill = bill + rentals.get(i).calculerMontantFacture(rentals.get(i).getNbTrancheReserve(), rentals.get(i).getBillboard().getTarif());
+            i++;
         }
         return bill;
     }
-    
-    public String toString(){
-    	return this.name;
+
+    public void increaseNBillboards() {
+        nBillboards++;
+    }
+
+    public int getnBillboards() {
+        return nBillboards;
+    }
+
+    public String toString() {
+        return this.name;
     }
 }

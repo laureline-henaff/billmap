@@ -1,6 +1,6 @@
 package windows;
 
-import main.Client;
+import main.Customer;
 import main.Main;
 
 /**
@@ -11,23 +11,23 @@ import main.Main;
 public class ModifyClientStage extends AddClientStage {
 
     /**
-     * Constructor for a Stage to modify a Client
+     * Constructor for a Stage to modify a Customer
      *
-     * @param client the Client to modify
-     * @param index  the index of the Client in the List where it is stored
+     * @param customer the Customer to modify
+     * @param index  the index of the Customer in the List where it is stored
      */
-    public ModifyClientStage(Client client, int index) {
-        setTitle("Modifier un client");
+    public ModifyClientStage(Customer customer, int index) {
+        setTitle("Modifier un customer");
 
-        setName(client.getName());
-        setAddress(client.getAdresse());
-        setMail(client.getMail());
-        setPhone(client.getTelephone());
+        setName(customer.getName());
+        setAddress(customer.getAdresse());
+        setMail(customer.getMail());
+        setPhone(customer.getTelephone());
 
         getOkBtn().setOnAction(event -> {
-            Client newClient = new Client(getName(), getAddress(), getMail(), getPhone());
-            Main.getMainStage().getMapNode().getMap().getClients().remove(client);
-            Main.getMainStage().getMapNode().getMap().getClients().add(index, newClient);
+            Customer newCustomer = new Customer(getName(), getAddress(), getMail(), getPhone());
+            Main.getMainStage().getMapNode().getMap().getCustomers().remove(customer);
+            Main.getMainStage().getMapNode().getMap().getCustomers().add(index, newCustomer);
             close();
         });
     }

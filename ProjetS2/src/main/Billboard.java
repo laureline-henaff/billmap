@@ -17,11 +17,10 @@ public class Billboard implements Serializable {
     private double tarif;
     private String adresse;
     private int referencePanneau;
-    private Location loca; // Link between Location and BillBoard.
+    private Rental loca; // Link between Rental and BillBoard.
     private Date dateDebutLoca; // Used to show the start date of a billboard.
     private Date dateFinLoca; // Used to show the end date of a billboard.
-    private boolean renouvellable; // Used to show if the 
-    private Client client; // Link between Client and Billboard.
+    private boolean renouvellable; // Used to show if the
     private String nomClient; // Used to show the client's name of a billboard.
     private int trancheDureeLocation; // this instance variable is the minimum value of day you can rent a billboard. You can choose the number (a positive one) you want.
     private double posX; // posX and posY are used to place a billboard on a map.
@@ -36,7 +35,6 @@ public class Billboard implements Serializable {
         this.posX = posx;
         this.posY = posy;
         this.disponible = 1;
-        this.client = null;
         this.nomClient = null;
         this.loca = null;
         this.dateDebutLoca = null;
@@ -51,77 +49,47 @@ public class Billboard implements Serializable {
         referencePanneauAuto = referencePanneauAuto + 1;
         this.referencePanneau = referencePanneauAuto;
         this.disponible = 1;
-        this.client = null;
         this.loca = null;
     }
 
 
-    public void loue(Client cli,int nbTrancheReserve,  String contenu, File img) {
-    	
-    	if (this.client != null) {
-            System.out.println("Le panneau est déjà loué !"); // TODO: error message.
-        } else if (cli == null) {
-            System.out.println("Le client qui veut louer le panneau n'est pas valide !"); // TODO: error message.
-        } else {
-			
-			Location loc;		
-			loc = new Location(cli, this, nbTrancheReserve, this.tarif, contenu, img);
-			System.out.println(" img + description locaiton effectuée");
-			this.disponible = -1;
-	        this.dateDebutLoca = loc.getDateDebut();
-	        this.dateFinLoca = loc.getDateFin();
-        }   	
-    }
-    
-    
-    public void loue(Client cli, int nbTrancheReserve, String contenu){
-    	if (this.client != null) {
-            System.out.println("Le panneau est déjà loué !"); // TODO: error message.
-        } else if (cli == null) {
-            System.out.println("Le client qui veut louer le panneau n'est pas valide !"); // TODO: error message.
-        } else {
-        	Location loc ;
-			loc = new Location(cli, this, nbTrancheReserve, this.tarif, contenu);
-			System.out.println(" description locaiton effectuée");
-			this.disponible = -1;
-			this.dateDebutLoca = loc.getDateDebut();
-			this.dateFinLoca = loc.getDateFin();
-			
-        }
+    public void loue(Customer cli, int nbTrancheReserve, String contenu, File img) {
+        loca = new Rental(cli, this, nbTrancheReserve, this.tarif, contenu, img);
+        this.disponible = -1;
+        this.dateDebutLoca = loca.getDateDebut();
+        this.dateFinLoca = loca.getDateFin();
+        nomClient = cli.getName();
+
+        Main.getMainStage().getMapNode().placeBillboards();
     }
 
-    public void loue(Client cli, int nbTrancheReserve, File img){
-    	if (this.client != null) {
-            System.out.println("Le panneau est déjà loué !"); // TODO: error message.
-        } else if (cli == null) {
-            System.out.println("Le client qui veut louer le panneau n'est pas valide !"); // TODO: error message.
-        } else {
-        	Location loc ;
-        	loc = new Location(cli, this, nbTrancheReserve, this.tarif, img);
-    		System.out.println(" img locaiton effectuée");
-    		this.disponible = -1;
-            this.dateDebutLoca = loc.getDateDebut();
-            this.dateFinLoca = loc.getDateFin();
-            
-        }
 
-    }
-    
-    public String toString() {
-        String aAffiche = "";
-        if (this.disponible == 1) {
-            aAffiche = "Billboard: " + this.getReferencePanneau() + " Disponible " + this.getTarif() + " " + this.getTrancheDureeLocation();
-        } else if (this.disponible == 0) {
-            aAffiche = "Billboard: " + this.getReferencePanneau() + " Renouvelable " + this.getTarif() + " " + this.getTrancheDureeLocation() + " " + this.getClient().getName() + " " + this.loca.getDateDebut() + " " + this.trancheDureeLocation + " " + this.loca.getDateFin();
-        } else {
-            aAffiche = "Billboard: " + this.getReferencePanneau() + " Indisponible " + this.getTarif() + " " + this.getTrancheDureeLocation() + " " + this.getClient().getName() + " " + this.loca.getDateDebut() + " " + this.trancheDureeLocation + " " + this.loca.getDateFin();
-        }
-        return aAffiche;
+    public void loue(Customer cli, int nbTrancheReserve, String contenu) {
+        loca = new Rental(cli, this, nbTrancheReserve, this.tarif, contenu);
+        this.disponible = -1;
+        this.dateDebutLoca = loca.getDateDebut();
+        this.dateFinLoca = loca.getDateFin();
+        nomClient = cli.getName();
+
+        Main.getMainStage().getMapNode().placeBillboards();
     }
 
-    public void setClient(Client cli) {
-        this.client = cli;
-        this.nomClient = cli.getName();
+    public void loue(Customer cli, int nbTrancheReserve, File img) {
+        loca = new Rental(cli, this, nbTrancheReserve, this.tarif, img);
+        this.disponible = -1;
+        this.dateDebutLoca = loca.getDateDebut();
+        this.dateFinLoca = loca.getDateFin();
+        nomClient = cli.getName();
+
+        Main.getMainStage().getMapNode().placeBillboards();
+
+    }
+
+    public Billboard clone() {
+        Billboard b = new Billboard(getTarif(), getAdresse(), getTrancheDureeLocation(), getPosX(), getPosY());
+        referencePanneauAuto--;
+        referencePanneau = referencePanneauAuto;
+        return b;
     }
 
     public static int getReferencePanneauAuto() {
@@ -135,13 +103,13 @@ public class Billboard implements Serializable {
     public int getDisponible() {
         return disponible;
     }
-    
-    
-    public void setDisponible(int disponible) {
-		this.disponible = disponible;
-	}
 
-   
+
+    public void setDisponible(int disponible) {
+        this.disponible = disponible;
+    }
+
+
     public double getTarif() {
         return tarif;
     }
@@ -190,11 +158,23 @@ public class Billboard implements Serializable {
         this.trancheDureeLocation = trancheDureeLocation;
     }
 
-    public Client getClient() {
-        return client;
+    public Rental getLoca() {
+        return loca;
     }
 
-    public Location getLoca() {
-        return loca;
+    public Date getDateDebutLoca() {
+        return dateDebutLoca;
+    }
+
+    public Date getDateFinLoca() {
+        return dateFinLoca;
+    }
+
+    public String getNomClient() {
+        return nomClient;
+    }
+
+    public void setNomClient(String nomClient) {
+        this.nomClient = nomClient;
     }
 }

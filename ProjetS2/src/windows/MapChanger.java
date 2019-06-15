@@ -1,9 +1,7 @@
 package windows;
 
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.ListView;
+import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -24,8 +22,10 @@ public class MapChanger extends Stage implements Displayable {
     private Scene scene;
     private ListView<String> mapsList;
     private MainStage ownerWindow;
+    private ContextMenu contextMenu;
     private MapNode firstMap;
     private MapNode newMap;
+    private Button change;
 
     //Windows
     private ImageExplorer explorer;
@@ -54,6 +54,7 @@ public class MapChanger extends Stage implements Displayable {
 
         setList();
         setButtons();
+        initContextMenu();
     }
 
     /**
@@ -63,13 +64,19 @@ public class MapChanger extends Stage implements Displayable {
         File mapsDir = new File("maps");
         File[] maps = mapsDir.listFiles();
         mapsList = new ListView<>();
+
         assert maps != null;
         for (File map : maps) {
             mapsList.getItems().add(map.getName());
         }
         root.getChildren().add(mapsList);
+
         mapsList.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             chosen = new File("maps/" + newValue);
+            if (mapsList.getSelectionModel().getSelectedIndex() != -1)
+                change.setDisable(false);
+            else
+                change.setDisable(true);
         });
     }
 
@@ -88,11 +95,15 @@ public class MapChanger extends Stage implements Displayable {
                 Map map = new Map(chosen.getAbsolutePath());
                 MapNode mapNode = new MapNode(map);
                 ownerWindow.setMapNode(mapNode);
+                change.setDisable(false);
+                close();
             }
         });
 
         //Create the button for applying changes and set its effect
-        Button change = new Button("Ok");
+        change = new Button("Ok");
+        change.setDisable(true);
+
         change.setOnAction(event -> {
             if (chosen != null) {
                 Map map = Map.fromFile(chosen);
@@ -103,6 +114,7 @@ public class MapChanger extends Stage implements Displayable {
             }
             close();
         });
+
         Button cancel = new Button(strings.getString("cancel"));
         cancel.setOnAction(event -> {
             ownerWindow.setMapNode(firstMap);
@@ -115,5 +127,33 @@ public class MapChanger extends Stage implements Displayable {
         root.getChildren().add(buttonBar);
         AnchorPane.setBottomAnchor(buttonBar, 10.0);
         AnchorPane.setRightAnchor(buttonBar, 10.0);
+    }
+
+    private void initContextMenu() {
+        contextMenu = new ContextMenu();
+        MenuItem delMap = new MenuItem("Supprimer");
+        delMap.setOnAction(event -> {
+            if (mapsList.getSelectionModel().getSelectedIndex() != -1) {
+                File map = new File("maps/" + mapsList.getSelectionModel().getSelectedItem());
+                if (map.delete())
+                    update();
+            }
+        });
+
+        contextMenu.getItems().addAll(delMap);
+
+        mapsList.setContextMenu(contextMenu);
+    }
+
+    private void update() {
+        File mapsDir = new File("maps");
+        mapsList.getItems().removeAll(mapsList.getItems());
+        File[] maps = mapsDir.listFiles();
+
+        if (maps != null) {
+            for (File map : maps) {
+                mapsList.getItems().add(map.getName());
+            }
+        }
     }
 }

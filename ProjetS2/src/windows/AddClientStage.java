@@ -10,7 +10,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import main.Client;
+import main.Customer;
 import main.Displayable;
 import main.Main;
 
@@ -65,7 +65,7 @@ public class AddClientStage extends Stage implements Displayable {
         okBtn = new Button("Ok");
         okBtn.setDisable(true);
         okBtn.setOnAction(event -> {
-            Main.addClient(new Client(nameTxt.getText(), addressTxt.getText(), mailTxt.getText(), telTxt.getText()));
+            Main.addClient(new Customer(nameTxt.getText(), addressTxt.getText(), mailTxt.getText(), telTxt.getText()));
             close();
         });
         cancelBtn = new Button("Annuler");

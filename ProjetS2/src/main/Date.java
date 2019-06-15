@@ -1,7 +1,6 @@
 package main;
 
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.Period;
 
@@ -10,8 +9,7 @@ import java.time.Period;
  *
  * @author Yanis Buis
  */
-public class Date {
-    public static final DateFormat dateformat = new SimpleDateFormat("dd/MM/yyyy HH");
+public class Date implements Serializable {
     private LocalDate date;
 
     /**
@@ -42,7 +40,7 @@ public class Date {
      * @return the date with added days
      */
     public Date addDays(int days) {
-        Date d = this;
+        Date d = this.clone();
         d.date = date.plusDays(days);
         return d;
     }
@@ -56,9 +54,9 @@ public class Date {
     public Period remains(Date date) {
         return Period.between(this.date, date.date);
     }
-    
+
     public void setDate(LocalDate date) {
-    	this.date = date;
+        this.date = date;
     }
 
     /**
@@ -72,6 +70,13 @@ public class Date {
         return Period.between(d1.date, d2.date);
     }
 
+    public Date clone() {
+        Date d = new Date();
+        d.date = this.date;
+
+        return d;
+    }
+
     /**
      * Get this Date as a String
      *
@@ -79,6 +84,6 @@ public class Date {
      */
     @Override
     public String toString() {
-        return dateformat.format(date);
+        return date.toString();
     }
 }

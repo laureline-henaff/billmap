@@ -1,6 +1,5 @@
 package windows;
 
-import javafx.animation.AnimationTimer;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.scene.Camera;
@@ -12,6 +11,10 @@ import javafx.scene.shape.Box;
 import javafx.scene.transform.Rotate;
 import javafx.stage.Stage;
 
+/**
+ * Class used to see a Billboard in its 3D environment
+ * This class is not used in the project as it is not finished at all
+ */
 public class StreetView extends Stage {
 
     //Tracks drag starting point for x and y

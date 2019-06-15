@@ -9,7 +9,9 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import main.Billboard;
+import main.Date;
 import main.Displayable;
+import windows.ModifyBillboardStage;
 
 /**
  * Class to display a billboard on a map
@@ -35,6 +37,11 @@ public class BillboardCircle extends Circle implements Displayable {
     public BillboardCircle(Billboard billboard) {
         this.billboard = billboard;
 
+
+        //Check the state of the billboard
+        if (billboard.getLoca() != null)
+            billboard.getLoca().panneauRenouvellable();
+
         //Set color in function of the availability of the billboard
         switch (billboard.getDisponible()) {
             case 1:
@@ -47,6 +54,7 @@ public class BillboardCircle extends Circle implements Displayable {
                 this.setFill(PAS_OK);
                 break;
         }
+
 
         setCenterX(billboard.getPosX());
         setCenterY(billboard.getPosY());
@@ -109,13 +117,13 @@ public class BillboardCircle extends Circle implements Displayable {
                 descr = descrFree;
                 break;
             case 0:
-                descr = descrFree + "\nLocataire : " + billboard.getClient() + "\n"
+                descr = descrFree + "\nLocataire : " + billboard.getLoca().getCustomer() + "\n"
                         + "Description du contenu : " + billboard.getLoca().getDescriptionContenu();
                 break;
             case -1:
-                descr = descrFree + "\nLocataire : " + billboard.getClient() + "\n"
+                descr = descrFree + "\nLocataire : " + billboard.getLoca().getCustomer() + "\n"
                         + "Description du contenu : " + billboard.getLoca().getDescriptionContenu()
-                        + "\n Temps restant : "; //TODO : do this
+                        + "\n Temps restant : " + Date.substract(billboard.getDateDebutLoca(), billboard.getDateFinLoca()) + " jours";
                 break;
         }
         Tooltip t = new Tooltip(descr);
@@ -133,7 +141,14 @@ public class BillboardCircle extends Circle implements Displayable {
             MapNode parent = (MapNode) this.getParent();
             parent.removeBillboard(this);
         });
-        contextMenu.getItems().addAll(delete);
+
+        MenuItem modify = new MenuItem("Modifier"); //TODO: translate
+        modify.setOnAction(event -> {
+            new ModifyBillboardStage(billboard).showAndWait();
+            menu.update();
+        });
+
+        contextMenu.getItems().addAll(modify, delete);
         setOnContextMenuRequested(event -> contextMenu.show(this, event.getSceneX(), event.getSceneY()));
     }
 

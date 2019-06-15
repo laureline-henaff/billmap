@@ -17,7 +17,7 @@ public class Map implements Serializable {
     private ArrayList<Billboard> billboards;
     private File file;
     private String imagePath;
-    private ArrayList<Client> clients;
+    private ArrayList<Customer> customers;
 
     /**
      * Constructor to use when creating a new Map.
@@ -27,7 +27,7 @@ public class Map implements Serializable {
     public Map(String imagePath) {
         this.imagePath = imagePath;
         billboards = new ArrayList<>();
-        clients = new ArrayList<>();
+        customers = new ArrayList<>();
     }
 
     /**
@@ -76,12 +76,12 @@ public class Map implements Serializable {
     }
 
     /**
-     * Gets the List of clients on this Map
+     * Gets the List of customers on this Map
      *
      * @return a list of Clients
      */
-    public ArrayList<Client> getClients() {
-        return clients;
+    public ArrayList<Customer> getCustomers() {
+        return customers;
     }
 
     /**

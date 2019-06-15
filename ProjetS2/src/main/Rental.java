@@ -9,7 +9,7 @@ import java.io.Serializable;
  *
  * @author Helary Valentin
  */
-public class Location implements Serializable {
+public class Rental implements Serializable {
 
 
     private final int JOUR_RESTANT = 5;
@@ -20,13 +20,13 @@ public class Location implements Serializable {
     private double montantFacture;
     private boolean renouvellable;
     private int nbTrancheReserve; // il s'agit du nombre de trancheDureeLocation reserve
-    private Client client;
+    private Customer customer;
     private Billboard panneau;
     private boolean accepteRenouveller = false;
     private String imagePath;
 
-    public Location(Client client, Billboard panneau, int nbTrancheReserve, double tarif, String descriptionContenu) {
-        this.client = client;
+    public Rental(Customer customer, Billboard panneau, int nbTrancheReserve, double tarif, String descriptionContenu) {
+        this.customer = customer;
         this.panneau = panneau;
         this.nbTrancheReserve = nbTrancheReserve;
         this.descriptionContenu = descriptionContenu;
@@ -34,32 +34,33 @@ public class Location implements Serializable {
         this.montantFacture = calculerMontantFacture(this.nbTrancheReserve, tarif);
         this.dateFin = dateDebut.addDays(panneau.getTrancheDureeLocation() * nbTrancheReserve);
 
+        customer.increaseNBillboards();
+
         if (accepteRenouveller) {
             renouvellerLocation();
         }
-
     }
 
-    public Location(Client client, Billboard panneau, int nbTrancheReserve, double tarif, File image) {
-        this(client, panneau, nbTrancheReserve, tarif, "");
+    public Rental(Customer customer, Billboard panneau, int nbTrancheReserve, double tarif, File image) {
+        this(customer, panneau, nbTrancheReserve, tarif, "");
         imagePath = image.getAbsolutePath();
     }
-    
-    public Location(Client client, Billboard panneau, int nbTrancheReserve, double tarif, String descriptionContenu, File image){
-    	this(client, panneau, nbTrancheReserve, tarif, descriptionContenu);
-    	imagePath = image.getAbsolutePath();
+
+    public Rental(Customer customer, Billboard panneau, int nbTrancheReserve, double tarif, String descriptionContenu, File image) {
+        this(customer, panneau, nbTrancheReserve, tarif, descriptionContenu);
+        imagePath = image.getAbsolutePath();
     }
 
 
     public Double calculerMontantFacture(int nbTrancheReserve, double tarif) {
-        double facture = 0.0;
+        double facture;
 
         facture = nbTrancheReserve * tarif;
         return facture;
     }
 
     public String toString() {
-        return this.getClient().getName() + " début location : " + this.getDateDebut() + "nombre de tranche de temps réservé "
+        return this.getCustomer().getName() + " début location : " + this.getDateDebut() + "nombre de tranche de temps réservé "
                 + this.getNbTrancheReserve() + " montant de la location : " + this.calculerMontantFacture(nbTrancheReserve, this.panneau.getTarif()) + " description du contenu du panneau : " + this.getDescriptionContenu() +
                 " fin de la location";
     }
@@ -70,7 +71,7 @@ public class Location implements Serializable {
 
     public boolean panneauRenouvellable() {
         boolean renouvellable = false;
-        if (dateDebut.remains(dateFin).getDays() <= JOUR_RESTANT) {
+        if (Date.substract(dateDebut, dateFin).getDays() <= JOUR_RESTANT) {
             renouvellable = true;
             panneau.setDisponible(0);
         }
@@ -80,8 +81,9 @@ public class Location implements Serializable {
 
     public void renouvellerLocation() {
         if (panneauRenouvellable() && accepteRenouveller) {
-            if (new Date() == dateFin) {
+            if (new Date().equals(dateFin)) {
                 dateDebut = dateFin;
+                renouvellable = false;
             }
         }
     }
@@ -142,13 +144,13 @@ public class Location implements Serializable {
         this.nbTrancheReserve = nbTrancheReserve;
     }
 
-    public Client getClient() {
-        return client;
+    public Customer getCustomer() {
+        return customer;
     }
 
 
-    public void setClient(Client client) {
-        this.client = client;
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
     }
 
 
@@ -161,4 +163,7 @@ public class Location implements Serializable {
         this.accepteRenouveller = accepteRenouveller;
     }
 
+    public Billboard getBillboard() {
+        return panneau;
+    }
 }

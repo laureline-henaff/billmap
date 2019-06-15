@@ -7,21 +7,21 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import main.Client;
+import main.Customer;
 import main.Displayable;
 
 import java.util.ArrayList;
 import java.util.Optional;
 
 /**
- * This window is the gate to all clients manipulations : add, modify, delete
+ * This window is the gate to all customers manipulations : add, modify, delete
  *
  * @author Yanis Buis
  */
-public class ClientManagementStage extends Stage implements Displayable {
+public class CustomerManagementStage extends Stage implements Displayable {
     private AnchorPane root;
-    private TableView<Client> clientsTable;
-    private ArrayList<Client> clients;
+    private TableView<Customer> clientsTable;
+    private ArrayList<Customer> customers;
     private ButtonBar buttonBar;
     private Button addBtn;
     private Button deleteBtn;
@@ -30,15 +30,15 @@ public class ClientManagementStage extends Stage implements Displayable {
     private MainStage ownerWindow;
 
     /**
-     * Constructor for a Client Management Stage
+     * Constructor for a Customer Management Stage
      *
-     * @param clients the list of Clients to display
+     * @param customers the list of Clients to display
      * @param owner   the window that called this
      */
-    public ClientManagementStage(ArrayList<Client> clients, MainStage owner) {
-        this.clients = clients;
+    public CustomerManagementStage(ArrayList<Customer> customers, MainStage owner) {
+        this.customers = customers;
         ownerWindow = owner;
-        setTitle("Gérer les clients");
+        setTitle("Gérer les customers");
         initModality(Modality.APPLICATION_MODAL);
         setMinWidth(800);
         setMinHeight(500);
@@ -56,24 +56,27 @@ public class ClientManagementStage extends Stage implements Displayable {
      */
     private void initTable() {
         clientsTable = new TableView<>();
-        TableColumn<Client, String> idCol = new TableColumn<>("ID");
+        TableColumn<Customer, String> idCol = new TableColumn<>("ID");
         idCol.setCellValueFactory(new PropertyValueFactory<>("id"));
 
-        TableColumn<Client, String> nameCol = new TableColumn<>(strings.getString("name"));
+        TableColumn<Customer, String> nameCol = new TableColumn<>(strings.getString("name"));
         nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
 
-        TableColumn<Client, String> addrCol = new TableColumn<>(strings.getString("address"));
+        TableColumn<Customer, String> addrCol = new TableColumn<>(strings.getString("address"));
         addrCol.setCellValueFactory(new PropertyValueFactory<>("adresse"));
 
-        TableColumn<Client, String> mailCol = new TableColumn<>(strings.getString("mail"));
+        TableColumn<Customer, String> mailCol = new TableColumn<>(strings.getString("mail"));
         mailCol.setCellValueFactory(new PropertyValueFactory<>("mail"));
 
-        TableColumn<Client, String> telCol = new TableColumn<>(strings.getString("phone"));
+        TableColumn<Customer, String> telCol = new TableColumn<>(strings.getString("phone"));
         telCol.setCellValueFactory(new PropertyValueFactory<>("telephone"));
 
-        clientsTable.getColumns().addAll(idCol, nameCol, addrCol, mailCol, telCol);
+        TableColumn<Customer, Integer> nBillboardsCol = new TableColumn<>("Panneaux");//TODO: translate
+        nBillboardsCol.setCellValueFactory(new PropertyValueFactory<>("nBillboards"));
 
-        clientsTable.setItems(FXCollections.observableArrayList(clients));
+        clientsTable.getColumns().addAll(idCol, nameCol, addrCol, mailCol, telCol, nBillboardsCol);
+
+        clientsTable.setItems(FXCollections.observableArrayList(customers));
 
         clientsTable.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (clientsTable.getSelectionModel().getSelectedIndex() != -1) {
@@ -105,7 +108,7 @@ public class ClientManagementStage extends Stage implements Displayable {
     private void setButtons() {
         addBtn = new Button(strings.getString("newCust.."));
         addBtn.setOnAction(event -> {
-            //Let the user create a new Client and wait for the creation to update the list
+            //Let the user create a new Customer and wait for the creation to update the list
             new AddClientStage().showAndWait();
             updateList();
         });
@@ -117,7 +120,7 @@ public class ClientManagementStage extends Stage implements Displayable {
             Optional<ButtonType> result = alert.showAndWait();
             if (result.isPresent()) {
                 if (result.get() == ButtonType.YES) {
-                    ownerWindow.getMapNode().getMap().getClients().remove(clientsTable.getSelectionModel().getSelectedItem());
+                    ownerWindow.getMapNode().getMap().getCustomers().remove(clientsTable.getSelectionModel().getSelectedItem());
                     updateList();
                 }
             }
@@ -146,12 +149,12 @@ public class ClientManagementStage extends Stage implements Displayable {
      * Update the list of Clients and its display in the TableView
      */
     private void updateList() {
-        clients = ownerWindow.getMapNode().getMap().getClients();
-        clientsTable.setItems(FXCollections.observableArrayList(clients));
+        customers = ownerWindow.getMapNode().getMap().getCustomers();
+        clientsTable.setItems(FXCollections.observableArrayList(customers));
     }
 
     /**
-     * Open the ModifyClientStage with the selected Client
+     * Open the ModifyClientStage with the selected Customer
      *
      * @see ModifyClientStage
      */
@@ -167,7 +170,7 @@ public class ClientManagementStage extends Stage implements Displayable {
     /**
      * Gets the delete Button
      *
-     * @return the Button to delete a Client
+     * @return the Button to delete a Customer
      */
     protected Button getDeleteBtn() {
         return deleteBtn;
@@ -176,7 +179,7 @@ public class ClientManagementStage extends Stage implements Displayable {
     /**
      * Gets the Modify Button
      *
-     * @return the Button to modify a Client
+     * @return the Button to modify a Customer
      */
     protected Button getModifyBtn() {
         return modifyBtn;
@@ -185,7 +188,7 @@ public class ClientManagementStage extends Stage implements Displayable {
     /**
      * Gets the Add Button
      *
-     * @return the Button to add a Client
+     * @return the Button to add a Customer
      */
     protected Button getAddBtn() {
         return addBtn;
@@ -196,7 +199,7 @@ public class ClientManagementStage extends Stage implements Displayable {
      *
      * @return the TableView of this Stage
      */
-    public TableView<Client> getClientsTable() {
+    public TableView<Customer> getClientsTable() {
         return clientsTable;
     }
 }

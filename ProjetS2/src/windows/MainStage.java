@@ -130,6 +130,8 @@ public class MainStage extends Stage implements Displayable {
         }
     }
 
+    //TODO: add fr and en btns
+
     /**
      * Set the MapNode for this MainStage.
      *
@@ -161,8 +163,8 @@ public class MainStage extends Stage implements Displayable {
         actionsMenu = new VBox();
         Button listCli = new Button("Voir liste clients");
         listCli.setOnAction(event -> {
-            ClientManagementStage clientManagementStage = new ClientManagementStage(mapNode.getMap().getClients(), this);
-            clientManagementStage.show();
+            CustomerManagementStage customerManagementStage = new CustomerManagementStage(mapNode.getMap().getCustomers(), this);
+            customerManagementStage.show();
         });
         Button listPan = new Button("Voir liste panneaux");
 

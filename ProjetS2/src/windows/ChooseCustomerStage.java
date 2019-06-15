@@ -1,36 +1,36 @@
 package windows;
 
-import main.Client;
+import main.Customer;
 
 import java.util.ArrayList;
 
-public class ChooseClientStage extends ClientManagementStage {
-    private Client client;
+public class ChooseCustomerStage extends CustomerManagementStage {
+    private Customer customer;
 
-    public ChooseClientStage(ArrayList<Client> clients, MainStage ownerWindow) {
-        super(clients, ownerWindow);
+    public ChooseCustomerStage(ArrayList<Customer> customers, MainStage ownerWindow) {
+        super(customers, ownerWindow);
 
         getButtonBar().getButtons().remove(getDeleteBtn());
 
         //Modify button becomes Choose button
         getModifyBtn().setText(strings.getString("choose"));
         getModifyBtn().setOnAction(event -> {
-            client = getClientsTable().getSelectionModel().getSelectedItem();
+            customer = getClientsTable().getSelectionModel().getSelectedItem();
             close();
         });
 
         getClientsTable().setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
-                client = getClientsTable().getSelectionModel().getSelectedItem();
+                customer = getClientsTable().getSelectionModel().getSelectedItem();
                 close();
             }
         });
 
     }
 
-    public Client chooseClient() {
+    public Customer chooseClient() {
         this.showAndWait();
 
-        return client;
+        return customer;
     }
 }

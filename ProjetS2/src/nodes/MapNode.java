@@ -2,6 +2,8 @@ package nodes;
 
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Cursor;
+import javafx.scene.ImageCursor;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ContextMenu;
@@ -12,8 +14,9 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Modality;
 import javafx.stage.Screen;
 import main.Billboard;
-import main.Client;
+import main.Customer;
 import main.Map;
+import windows.AddBillboardStage;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -81,7 +84,7 @@ public class MapNode extends Pane {
         handleClicks();
         placeBillboards();
     }
-    
+
     private void handleClicks() {
         setOnMouseClicked(event -> {
             if (bbToAdd != null) {
@@ -91,14 +94,13 @@ public class MapNode extends Pane {
                 if (layoutX < 150)
                     layoutX = -layoutX;
                 else
-                	layoutX = 0;
+                    layoutX = -layoutX;
                 if (layoutY < 11)
                     layoutY = -layoutY;
                 addBillboard(bbToAdd, event.getSceneX() + layoutX, event.getSceneY() + layoutY);
                 placeBillboards();
                 bbToAdd = null;
                 setCursor(Cursor.DEFAULT);
-                System.out.println(" Aissekeu sah marshe ");
             }
         });
     }
@@ -144,7 +146,12 @@ public class MapNode extends Pane {
     /**
      * Place all the billboards on the MapNode
      */
-    private void placeBillboards() {
+    public void placeBillboards() {
+        for (int i = getChildren().size() - 1; i > 0; i--) {
+            if (getChildren().get(i) instanceof BillboardCircle)
+                getChildren().remove(i);
+        }
+
         for (Billboard b : map.getBillboards()) {
             BillboardCircle circle = new BillboardCircle(b);
             this.getChildren().add(circle);
@@ -162,13 +169,12 @@ public class MapNode extends Pane {
         b.setPosX(posX);
         b.setPosY(posY);
         map.getBillboards().add(b);
-        BillboardCircle c = new BillboardCircle(b);
-        getChildren().add(c);
+        placeBillboards();
     }
 
     public void removeBillboard(BillboardCircle c) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Voulez-vous vraiment supprimer ce panneau ?", ButtonType.YES, ButtonType.NO);
-        alert.setTitle("Suppresion de panneau");
+        alert.setTitle("Suppresion de panneau"); //TODO: translate
         alert.setHeaderText("");
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.YES) {
@@ -179,11 +185,32 @@ public class MapNode extends Pane {
         }
     }
 
+    public void replaceBillboard(Billboard oldB, Billboard newB, int index) {
+        BillboardCircle bon = null;
+        for (Node n : getChildren()) {
+            if (n instanceof BillboardCircle) {
+                if (((BillboardCircle) n).getBillboard() == oldB) {
+                    bon = (BillboardCircle) n;
+                    break;
+                }
+            }
+        }
+
+        assert bon != null;
+        map.getBillboards().set(index, newB);
+        placeBillboards();
+    }
+
+    public void applyCustomer(Customer c) {
+        map.getCustomers().set(map.getCustomers().indexOf(c), c);
+    }
+
     /**
      * Initialization of the context menu for the MapNode.
      */
     private void initContextMenu() {
         contextMenu = new ContextMenu();
+        //TODO: add actions
         MenuItem addBillboard = new MenuItem("Ajouter Panneau");
         addBillboard.setOnAction(event -> {
             //Handle Billboard positioning when the map has been moved
@@ -198,11 +225,13 @@ public class MapNode extends Pane {
                 layoutY = -layoutY;
 
             //Place the new billboard
-            Billboard b = new Billboard(55, "lannion", 78, contextMenu.getX() + layoutX, contextMenu.getY() + layoutY);
-            Client c = new Client("JeanViLeTest", "queJeVaiFaire", "desuite@mtn.fr", "0213457878");
-            addBillboard(b, contextMenu.getX() + layoutX, contextMenu.getY() + layoutY);
+            Billboard b = new AddBillboardStage().addBillboard();
+            if (b != null)
+                addBillboard(b, contextMenu.getX() + layoutX, contextMenu.getY() + layoutY);
         });
+
         contextMenu.getItems().addAll(addBillboard);
+
         this.setOnContextMenuRequested(event -> {
             if (!(event.getTarget() instanceof BillboardCircle))
                 contextMenu.show(this, event.getScreenX(), event.getScreenY());
@@ -252,10 +281,10 @@ public class MapNode extends Pane {
     public double height() {
         return (image == null) ? 0.0 : image.getHeight();
     }
-    
+
     public void setBbToAdd(Billboard bbToAdd) {
         this.bbToAdd = bbToAdd;
-        setCursor(Cursor.MOVE); //TODO: set it to a billboard
+        setCursor(new ImageCursor(new Image("file:res/raw/billboardCursor.png")));
     }
 
 

@@ -58,7 +58,7 @@ public class Strings extends ResourceBundle {
         if (key.equals("deleteBbTitle")) return "Delete Billboard";
         if (key.equals("addBb..")) return "Add billboard...";
         if (key.equals("price")) return "Price";
-        if (key.equals("location")) return "Location";
+        if (key.equals("location")) return "Rental";
         if (key.equals("reference")) return "Reference";
         if (key.equals("reserve")) return "Reserve";
         if (key.equals("renewRent")) return "Renew Rental";

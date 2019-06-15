@@ -19,8 +19,8 @@ public class Main extends Application {
         mainStage.show();
     }
 
-    public static void addClient(Client client) {
-        mainStage.getMapNode().getMap().getClients().add(client);
+    public static void addClient(Customer customer) {
+        mainStage.getMapNode().getMap().getCustomers().add(customer);
     }
 
     public static MainStage getMainStage() {

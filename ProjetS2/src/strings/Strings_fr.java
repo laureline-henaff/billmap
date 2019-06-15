@@ -69,7 +69,7 @@ public class Strings_fr extends Strings {
         if (key.equals("address")) return "Adresse";
         if (key.equals("mail")) return "Mail";
         if (key.equals("phone")) return "Téléphone";
-        if (key.equals("newCust..")) return "Nouveau Client...";
+        if (key.equals("newCust..")) return "Nouveau Customer...";
         if (key.equals("delCustomer?")) return "Voulez-vous vraiment supprimer ce client ?";
         return null;
     }

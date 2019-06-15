@@ -10,10 +10,8 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import main.Billboard;
-import main.Client;
+import main.Customer;
 import main.Displayable;
-import main.Location;
-import nodes.BillboardMenu;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -25,7 +23,7 @@ import java.util.ArrayList;
  */
 
 
-public class AddRental extends Stage implements Displayable {
+public class AddRentalStage extends Stage implements Displayable {
 
     private AnchorPane root = new AnchorPane();
 
@@ -35,7 +33,7 @@ public class AddRental extends Stage implements Displayable {
     private Button bnDescriptionImage = new Button("Choisir...");
     private Spinner<Integer> tfNbTrancheReserve = new Spinner<>(1, 100, 1, 1);
     private TextArea tfDescription = new TextArea();
-    private Label labelClient = new Label("Ajouter un client : *");
+    private Label labelClient = new Label("Ajouter un customer : *");
     private Label labelNbTranche = new Label("Nombre de tranches quotidiennes : *");
     private Label labelDescription = new Label("Ajouter la description du contenu du panneau : *");
     private Button bnChoisirClient = new Button("Choisir ...");
@@ -46,18 +44,18 @@ public class AddRental extends Stage implements Displayable {
     private Label previewClient = new Label();
     private File image;
 
-    private ArrayList<Client> clients;
-    private Client client;
+    private ArrayList<Customer> customers;
+    private Customer customer;
     private MainStage owner;
-    private Billboard panneau ;
+    private Billboard panneau;
 
 
-    public AddRental(ArrayList<Client> clients, MainStage owner, Billboard billboard) {
-        this.clients = clients;
+    public AddRentalStage(ArrayList<Customer> customers, MainStage owner, Billboard billboard) {
+        this.customers = customers;
         this.owner = owner;
         this.panneau = billboard;
-        
-        setTitle("Ajouter Location");
+
+        setTitle("Ajouter Rental");
         initModality(Modality.APPLICATION_MODAL);
         setResizable(false);
         getIcons().add(icon);
@@ -75,9 +73,12 @@ public class AddRental extends Stage implements Displayable {
         root.getChildren().addAll(labelClient, bnChoisirClient, previewClient, labelNbTranche, tfNbTrancheReserve, labelDescription, tfDescription, imageDescription, bnDescriptionImage, bnBar, errCli, errDescr);
 
         bnChoisirClient.setOnAction(event -> {
-            client = new ChooseClientStage(clients, owner).chooseClient();
+            customer = new ChooseCustomerStage(customers, owner).chooseClient();
             handleErrors();
-            previewClient.setText(client.toString());
+            if (customer != null)
+                previewClient.setText(customer.getName());
+            else
+                previewClient.setText("");
         });
 
         bnAnnuler.setOnAction(event -> close());
@@ -99,23 +100,26 @@ public class AddRental extends Stage implements Displayable {
         tfDescription.setOnKeyReleased(event -> {
             handleErrors();
         });
-        
-        bnValide.setOnAction( event -> {
-        	
-        	 if((tfDescription.getText().isEmpty()) && (image != null)){
-        		panneau.loue(client, tfNbTrancheReserve.getValue(), image);
-            	close();
-        	}
-        	
-        	else if (!(tfDescription.getText().isEmpty()) && (image == null)){
-        		panneau.loue(client, tfNbTrancheReserve.getValue(), tfDescription.getText());
-            	close();
-        	}
-        	
-        	else{
-        		panneau.loue(client, tfNbTrancheReserve.getValue(), tfDescription.getText(), image);
-            	close();
-        	}
+
+        bnValide.setOnAction(event -> {
+
+            Billboard newB = panneau.clone();
+            if ((tfDescription.getText().isEmpty()) && (image != null)) {
+                newB.loue(customer, tfNbTrancheReserve.getValue(), image);
+                owner.getMapNode().replaceBillboard(panneau, newB, owner.getMapNode().getMap().getBillboards().indexOf(panneau));
+                owner.getMapNode().applyCustomer(customer);
+                close();
+            } else if (!(tfDescription.getText().isEmpty()) && (image == null)) {
+                newB.loue(customer, tfNbTrancheReserve.getValue(), tfDescription.getText());
+                owner.getMapNode().replaceBillboard(panneau, newB, owner.getMapNode().getMap().getBillboards().indexOf(panneau));
+                owner.getMapNode().applyCustomer(customer);
+                close();
+            } else {
+                newB.loue(customer, tfNbTrancheReserve.getValue(), tfDescription.getText(), image);
+                owner.getMapNode().replaceBillboard(panneau, newB, owner.getMapNode().getMap().getBillboards().indexOf(panneau));
+                owner.getMapNode().applyCustomer(customer);
+                close();
+            }
         });
 
         errCli.setStyle("-fx-text-fill: red");
@@ -174,15 +178,15 @@ public class AddRental extends Stage implements Displayable {
             bnValide.setDisable(true);
             errDescr.setText("La descrption doit comprendre entre 50 et 1000 caractères. Actuellement : " + tfDescription.getText().length());
         } else {
-        	errDescr.setText("");
-        	bnValide.setDisable(false);
+            errDescr.setText("");
+            bnValide.setDisable(false);
         }
-        if (client == null) {
+        if (customer == null) {
             bnValide.setDisable(true);
-            errCli.setText("Vous devez choisir un client !");
+            errCli.setText("Vous devez choisir un customer !");
         } else {
-        	errCli.setText("");
-        	bnValide.setDisable(false);
+            errCli.setText("");
+            bnValide.setDisable(false);
         }
     }
 
