@@ -68,10 +68,10 @@ public class Location implements Serializable {
         System.out.println(this.toString());
     }
 
-    public boolean panneauRenouvellable() {
-        boolean renouvellable = false;
+    public boolean panneauRenouvelable() {
+        boolean renouvelable = false;
         if (dateDebut.remains(dateFin).getDays() <= JOUR_RESTANT) {
-            renouvellable = true;
+            renouvelable = true;
             panneau.setDisponible(0);
         }
 
