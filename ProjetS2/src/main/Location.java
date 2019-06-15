@@ -59,9 +59,9 @@ public class Location implements Serializable {
     }
 
     public String toString() {
-        return this.getClient().getName() + " début location : " + this.getDateDebut() + "nombre de tranche de temps réservé "
-                + this.getNbTrancheReserve() + " montant de la location : " + this.calculerMontantFacture(nbTrancheReserve, this.panneau.getTarif()) + " description du contenu du panneau : " + this.getDescriptionContenu() +
-                " fin de la location";
+        return this.getClient().getName() + "début location : " + this.getDateDebut() + "nombre de tranche de temps réservé"
+                + this.getNbTrancheReserve() + "montant de la location : " + this.calculerMontantFacture(nbTrancheReserve, this.panneau.getTarif()) + 
+                "description du contenu du panneau : " + this.getDescriptionContenu() + "fin de la location";
     }
 
     public void afficherFacture() {
