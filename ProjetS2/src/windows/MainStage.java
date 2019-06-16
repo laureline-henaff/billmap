@@ -1,5 +1,6 @@
 package windows;
 
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
@@ -163,26 +164,26 @@ public class MainStage extends Stage implements Displayable {
         actionsMenu = new VBox();
         actionsMenu.setSpacing(20);
         actionsMenu.setPadding(new Insets(20));
-        Button listCli = new Button("Voir liste clients");
+        Button listCli = new Button(strings.getString("custList"));
         listCli.setPrefWidth(200);
         listCli.setOnAction(event -> {
             CustomerManagementStage customerManagementStage = new CustomerManagementStage(mapNode.getMap().getCustomers(), this);
             customerManagementStage.show();
         });
-        Button listPan = new Button("Voir liste panneaux");
+        Button listPan = new Button(strings.getString("bbList"));
         listPan.setPrefWidth(200);
         listPan.setOnAction(e -> {
             new BillboardListStage(mapNode.getMap().getBillboards()).show();
         });
 
-        Button searchPan = new Button("Rechercher panneau");
+        Button searchPan = new Button("Rechercher panneau"); //TODO: see what to do with this
         searchPan.setPrefWidth(200);
-        Button enrCli = new Button("Enregistrer clients");
+        Button enrCli = new Button(strings.getString("addCust"));
         enrCli.setPrefWidth(200);
         enrCli.setOnAction(event -> {
             new AddClientStage().show();
         });
-        Button chaMap = new Button("Changer map");
+        Button chaMap = new Button(strings.getString("changeMap"));
         chaMap.setPrefWidth(200);
         chaMap.setOnAction(event -> {
             MapChanger mapChanger = new MapChanger(this);

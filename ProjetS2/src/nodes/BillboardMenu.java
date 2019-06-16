@@ -45,7 +45,6 @@ public class BillboardMenu extends VBox implements Displayable {
     private Label billLbl;
 
     //Content when the Billboard is rented
-    private Button modifyRentalBtn;
     private ImageView bbImage;
 
     /**
@@ -74,7 +73,6 @@ public class BillboardMenu extends VBox implements Displayable {
      * Initialize the labels to the information of the Billboard
      */
     private void setInfo() {
-        //TODO translate
         priceLbl = new Label(strings.getString("price") + " : " + billboard.getTarif());
         addrLbl = new Label(strings.getString("location") + " : " + billboard.getAdresse());
         refLbl = new Label(strings.getString("reference") + " : " + billboard.getReferencePanneau());
@@ -84,10 +82,10 @@ public class BillboardMenu extends VBox implements Displayable {
         this.getChildren().addAll(bbImage, priceLbl, addrLbl, refLbl);
 
         if (billboard.getLoca() != null) {
-            custNameLbl = new Label("Client : " + billboard.getNomClient());
-            datesLbl = new Label("Dates : " + billboard.getDateDebutLoca() + " / " + billboard.getDateFinLoca());
-            remainingTimeLbl = new Label("Temps restant : " + Date.substract(billboard.getDateDebutLoca(), billboard.getDateFinLoca()).getDays() + " jours");
-            billLbl = new Label("Facture : " + billboard.getLoca().getMontantFacture() + " euros");
+            custNameLbl = new Label(strings.getString("tenant") + " : " + billboard.getNomClient());
+            datesLbl = new Label(strings.getString("dates") + " : " + billboard.getDateDebutLoca() + " / " + billboard.getDateFinLoca());
+            remainingTimeLbl = new Label(strings.getString("timeLeft") + " : " + Date.substract(billboard.getDateDebutLoca(), billboard.getDateFinLoca()).getDays() + " " + strings.getString("days"));
+            billLbl = new Label(strings.getString("bill") + " : " + billboard.getLoca().getMontantFacture() + " euros");
 
             if (billboard.getLoca().getImagePath() != null && !billboard.getLoca().getImagePath().isEmpty()) {
                 bbImage.setFitWidth(150);
@@ -115,14 +113,10 @@ public class BillboardMenu extends VBox implements Displayable {
         });
         renewBtn = new Button(strings.getString("renewRent"));
         renewBtn.setOnAction(event -> {
-            Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Voulez-vous vraiment renouveller la location ?", ButtonType.YES, ButtonType.NO);//TODO: translate
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION, strings.getString("renewRent?"), ButtonType.YES, ButtonType.NO);
             Optional<ButtonType> result = alert.showAndWait();
             if (result.isPresent())
                 billboard.getLoca().renouvellerLocation();
-        });
-        modifyRentalBtn = new Button(strings.getString("modifRent"));
-        modifyRentalBtn.setOnAction(event -> {
-            //TODO: open modify rental window
         });
 
         switch (billboard.getDisponible()) {
@@ -130,10 +124,7 @@ public class BillboardMenu extends VBox implements Displayable {
                 getChildren().add(reserveBtn);
                 break;
             case 0:
-                getChildren().addAll(renewBtn, modifyRentalBtn);
-                break;
-            case -1:
-                getChildren().addAll(modifyRentalBtn);
+                getChildren().add(renewBtn);
                 break;
         }
     }

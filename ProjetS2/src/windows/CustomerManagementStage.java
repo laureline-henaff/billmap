@@ -38,7 +38,7 @@ public class CustomerManagementStage extends Stage implements Displayable {
     public CustomerManagementStage(ArrayList<Customer> customers, MainStage owner) {
         this.customers = customers;
         ownerWindow = owner;
-        setTitle("Gérer les customers");
+        setTitle(strings.getString("manageCust"));
         initModality(Modality.APPLICATION_MODAL);
         setMinWidth(800);
         setMinHeight(500);
@@ -71,7 +71,7 @@ public class CustomerManagementStage extends Stage implements Displayable {
         TableColumn<Customer, String> telCol = new TableColumn<>(strings.getString("phone"));
         telCol.setCellValueFactory(new PropertyValueFactory<>("telephone"));
 
-        TableColumn<Customer, Integer> nBillboardsCol = new TableColumn<>("Panneaux");//TODO: translate
+        TableColumn<Customer, Integer> nBillboardsCol = new TableColumn<>(strings.getString("billboards"));
         nBillboardsCol.setCellValueFactory(new PropertyValueFactory<>("nBillboards"));
 
         clientsTable.getColumns().addAll(idCol, nameCol, addrCol, mailCol, telCol, nBillboardsCol);
@@ -128,9 +128,7 @@ public class CustomerManagementStage extends Stage implements Displayable {
 
         modifyBtn = new Button(strings.getString("modify.."));
         modifyBtn.setDisable(true);
-        modifyBtn.setOnAction(event -> {
-            openModify();
-        });
+        modifyBtn.setOnAction(event -> openModify());
 
         backBtn = new Button(strings.getString("back"));
         backBtn.setOnAction(event -> close());
@@ -154,12 +152,12 @@ public class CustomerManagementStage extends Stage implements Displayable {
     }
 
     /**
-     * Open the ModifyClientStage with the selected Customer
+     * Open the ModifyCustomerStage with the selected Customer
      *
-     * @see ModifyClientStage
+     * @see ModifyCustomerStage
      */
     private void openModify() {
-        new ModifyClientStage(clientsTable.getSelectionModel().getSelectedItem(), clientsTable.getSelectionModel().getSelectedIndex()).showAndWait();
+        new ModifyCustomerStage(clientsTable.getSelectionModel().getSelectedItem(), clientsTable.getSelectionModel().getSelectedIndex()).showAndWait();
         updateList();
     }
 

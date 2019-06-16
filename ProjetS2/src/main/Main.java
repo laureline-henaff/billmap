@@ -6,6 +6,9 @@ import windows.MainStage;
 
 import java.io.File;
 
+/**
+ * Pilot class of the application.
+ */
 public class Main extends Application {
     private static MainStage mainStage;
 
@@ -26,7 +29,7 @@ public class Main extends Application {
     public static MainStage getMainStage() {
         return mainStage;
     }
-    
+
     public static void setBbToAdd(Billboard bbToAdd) {
         mainStage.getMapNode().setBbToAdd(bbToAdd);
     }

@@ -28,16 +28,16 @@ public class AddRentalStage extends Stage implements Displayable {
     private AnchorPane root = new AnchorPane();
 
     private ButtonBar bnBar = new ButtonBar();
-    private Button bnAnnuler = new Button("Annuler");
-    private Button bnValide = new Button("Valider");
-    private Button bnDescriptionImage = new Button("Choisir...");
+    private Button bnAnnuler = new Button(strings.getString("cancel"));
+    private Button bnValide = new Button(strings.getString("validate"));
+    private Button bnDescriptionImage = new Button(strings.getString("choose.."));
     private Spinner<Integer> tfNbTrancheReserve = new Spinner<>(1, 100, 1, 1);
     private TextArea tfDescription = new TextArea();
-    private Label labelClient = new Label("Ajouter un customer : *");
-    private Label labelNbTranche = new Label("Nombre de tranches quotidiennes : *");
-    private Label labelDescription = new Label("Ajouter la description du contenu du panneau : *");
-    private Button bnChoisirClient = new Button("Choisir ...");
-    private Label imageDescription = new Label("Ajouter un visuel de votre publicité *");
+    private Label labelClient = new Label(strings.getString("addCust") + " : *");
+    private Label labelNbTranche = new Label(strings.getString("nbDaySlices") + " : *");
+    private Label labelDescription = new Label(strings.getString("addDescr") + " : *");
+    private Button bnChoisirClient = new Button(strings.getString("choose.."));
+    private Label imageDescription = new Label(strings.getString("addVisual") + " *");
     private ImageView imagePreview;
     private Label errCli = new Label();
     private Label errDescr = new Label();
@@ -55,7 +55,7 @@ public class AddRentalStage extends Stage implements Displayable {
         this.owner = owner;
         this.panneau = billboard;
 
-        setTitle("Ajouter Rental");
+        setTitle(strings.getString("addRental"));
         initModality(Modality.APPLICATION_MODAL);
         setResizable(false);
         getIcons().add(icon);
@@ -93,13 +93,12 @@ public class AddRentalStage extends Stage implements Displayable {
         bnDescriptionImage.setOnAction(event -> {
             File img = new ImageExplorer().showOpenDialog(this);
             image = img;
-            imagePreview.setImage(new Image("file:" + img.getAbsolutePath()));
+            if (img != null)
+                imagePreview.setImage(new Image("file:" + img.getAbsolutePath()));
             handleErrors();
         });
 
-        tfDescription.setOnKeyReleased(event -> {
-            handleErrors();
-        });
+        tfDescription.setOnKeyReleased(event -> handleErrors());
 
         bnValide.setOnAction(event -> {
 
@@ -173,17 +172,17 @@ public class AddRentalStage extends Stage implements Displayable {
     private void handleErrors() {
         if (tfDescription.getText().isEmpty() && imagePreview.getImage() == null) {
             bnValide.setDisable(true);
-            errDescr.setText("Vous devez proposer une description textuelle ou visuelle !");//TODO: translate
+            errDescr.setText(strings.getString("missDescrErr"));
         } else if (tfDescription.getText().length() < 50 || tfDescription.getText().length() > 1000) {
             bnValide.setDisable(true);
-            errDescr.setText("La descrption doit comprendre entre 50 et 1000 caractères. Actuellement : " + tfDescription.getText().length());
+            errDescr.setText(strings.getString("descrErr") + tfDescription.getText().length());
         } else {
             errDescr.setText("");
             bnValide.setDisable(false);
         }
         if (customer == null) {
             bnValide.setDisable(true);
-            errCli.setText("Vous devez choisir un customer !");
+            errCli.setText(strings.getString("chooseCustErr"));
         } else {
             errCli.setText("");
             bnValide.setDisable(false);

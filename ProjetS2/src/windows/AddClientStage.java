@@ -44,8 +44,7 @@ public class AddClientStage extends Stage implements Displayable {
      * Constructor for an AddClientStage
      */
     public AddClientStage() {
-        //TODO: translate all
-        setTitle("Ajouter un client");
+        setTitle(strings.getString("addCust"));
         root = new AnchorPane();
         setFields();
         setButtons();
@@ -68,7 +67,7 @@ public class AddClientStage extends Stage implements Displayable {
             Main.addClient(new Customer(nameTxt.getText(), addressTxt.getText(), mailTxt.getText(), telTxt.getText()));
             close();
         });
-        cancelBtn = new Button("Annuler");
+        cancelBtn = new Button(strings.getString("cancel"));
         cancelBtn.setOnAction(event -> close());
 
         bar.getButtons().addAll(okBtn, cancelBtn);
@@ -81,13 +80,13 @@ public class AddClientStage extends Stage implements Displayable {
      * Initialize the Text Fields of this Stage
      */
     private void setFields() {
-        nameLbl = new Label("Nom *");
+        nameLbl = new Label(strings.getString("name") + " *");
         nameTxt = new TextField();
-        addressLbl = new Label("Adresse *");
+        addressLbl = new Label(strings.getString("address") + " *");
         addressTxt = new TextField();
-        mailLbl = new Label("Mail *");
+        mailLbl = new Label(strings.getString("mail") + " *");
         mailTxt = new TextField();
-        telLbl = new Label("Téléphone *");
+        telLbl = new Label(strings.getString("phone") + " *");
         telTxt = new TextField();
 
         mailError = new Label();
@@ -148,13 +147,13 @@ public class AddClientStage extends Stage implements Displayable {
             errors = true;
 
         if (!telTxt.getText().matches("[0-9]{10}") && !telTxt.getText().isEmpty()) {
-            telError.setText("Le numéro de téléphone devrait ressembler à : 0137863322");
+            telError.setText(strings.getString("telErr"));
             errors = true;
         } else
             telError.setText("");
 
         if (!mailTxt.getText().matches(("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,6}$")) && !mailTxt.getText().isEmpty()) {
-            mailError.setText("L'adresse mail devrait ressembler à : john.doe@mail.com");
+            mailError.setText(strings.getString("mailErr"));
             errors = true;
         } else
             mailError.setText("");

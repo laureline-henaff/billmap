@@ -131,7 +131,7 @@ public class MapChanger extends Stage implements Displayable {
 
     private void initContextMenu() {
         contextMenu = new ContextMenu();
-        MenuItem delMap = new MenuItem("Supprimer");
+        MenuItem delMap = new MenuItem(strings.getString("delete"));
         delMap.setOnAction(event -> {
             if (mapsList.getSelectionModel().getSelectedIndex() != -1) {
                 File map = new File("maps/" + mapsList.getSelectionModel().getSelectedItem());

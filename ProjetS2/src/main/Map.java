@@ -13,7 +13,7 @@ import java.util.ArrayList;
  * @see Billboard
  * @see nodes.MapNode
  */
-public class Map implements Serializable {
+public class Map implements Serializable, Displayable {
     private ArrayList<Billboard> billboards;
     private File file;
     private String imagePath;
@@ -61,16 +61,10 @@ public class Map implements Serializable {
             Map map = (Map) ois.readObject();
             ois.close();
             return map;
-        } catch (IOException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR, "Erreur lors du chargement de la carte"); //TODO: translate
+        } catch (IOException | ClassNotFoundException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR, strings.getString("loadErr"));
             alert.initModality(Modality.APPLICATION_MODAL);
             alert.show();
-            return null;
-        } catch (ClassNotFoundException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR, "Erreur lors du chargement de la carte. Votre fichier pourrait être corrompu."); //TODO: translate
-            alert.initModality(Modality.APPLICATION_MODAL);
-            alert.show();
-            e.printStackTrace();
             return null;
         }
     }

@@ -4,8 +4,10 @@ import javafx.collections.FXCollections;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
-import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
@@ -17,7 +19,6 @@ import nodes.BillboardCircle;
 import nodes.MapNode;
 
 import java.util.ArrayList;
-import java.util.Optional;
 
 /**
  * This is the window where we can see all the
@@ -34,13 +35,13 @@ public class BillboardListStage extends Stage implements Displayable {
     private ButtonBar bnBar = new ButtonBar();
     private TableView<Billboard> billboardList = new TableView<>();
     private ArrayList<Billboard> bbList;
-    private Button bnAdd = new Button("Ajouter Panneau");
-    private Button bnRemove = new Button("Supprimer Panneau");
-    private Button bnModify = new Button("Modifier Panneau");
-    private Button bnGoBack = new Button("Retour");
+    private Button bnAdd = new Button(strings.getString("addBb.."));
+    private Button bnRemove = new Button(strings.getString("deleteBb"));
+    private Button bnModify = new Button(strings.getString("modifyBb"));
+    private Button bnGoBack = new Button(strings.getString("back"));
 
     public BillboardListStage(ArrayList<Billboard> bbl) {
-        this.setTitle("Liste des panneaux");
+        this.setTitle(strings.getString("billboardList"));
         scene = new Scene(root);
         this.setScene(scene);
         this.getIcons().add(icon);
@@ -64,29 +65,29 @@ public class BillboardListStage extends Stage implements Displayable {
 
     }
 
-    private Parent creerContenu() {
+    private void creerContenu() {
 
         billboardList.setItems(FXCollections.observableArrayList(bbList));
 
-        TableColumn<Billboard, String> refCol = new TableColumn<>("Référence");
+        TableColumn<Billboard, String> refCol = new TableColumn<>(strings.getString("reference"));
         refCol.setCellValueFactory(new PropertyValueFactory<>("referencePanneau"));
 
-        TableColumn<Billboard, String> adrCol = new TableColumn<>("Adresse");
+        TableColumn<Billboard, String> adrCol = new TableColumn<>(strings.getString("address"));
         adrCol.setCellValueFactory(new PropertyValueFactory<>("adresse"));
 
-        TableColumn<Billboard, String> dispoCol = new TableColumn<>("Disponibilité");
-        dispoCol.setCellValueFactory(new PropertyValueFactory<>("disponible"));
+        TableColumn<Billboard, String> dispoCol = new TableColumn<>(strings.getString("availability"));
+        dispoCol.setCellValueFactory(new PropertyValueFactory<>("disponibleSt"));//TODO: change disponible display
 
-        TableColumn<Billboard, String> tarifCol = new TableColumn<>("Tarif (€)");
+        TableColumn<Billboard, String> tarifCol = new TableColumn<>(strings.getString("price") + " (€)");
         tarifCol.setCellValueFactory(new PropertyValueFactory<>("tarif"));
 
-        TableColumn<Billboard, String> clientCol = new TableColumn<>("Locataire");
+        TableColumn<Billboard, String> clientCol = new TableColumn<>(strings.getString("tenant"));
         clientCol.setCellValueFactory(new PropertyValueFactory<>("nomClient"));
 
-        TableColumn<Billboard, Date> dateDCol = new TableColumn<>("Date de début");
+        TableColumn<Billboard, Date> dateDCol = new TableColumn<>(strings.getString("startDate"));
         dateDCol.setCellValueFactory(new PropertyValueFactory<>("dateDebutLoca"));
 
-        TableColumn<Billboard, Date> dateFCol = new TableColumn<>("Date de fin");
+        TableColumn<Billboard, Date> dateFCol = new TableColumn<>(strings.getString("endDate"));
         dateFCol.setCellValueFactory(new PropertyValueFactory<>("dateFinLoca"));
 
         refCol.setPrefWidth(100);
@@ -108,10 +109,9 @@ public class BillboardListStage extends Stage implements Displayable {
         AnchorPane.setBottomAnchor(billboardList, 50.0);
         AnchorPane.setRightAnchor(bnBar, 5.0);
         AnchorPane.setBottomAnchor(bnBar, 10.0);
-        return root;
     }
 
-    public void goBack() {
+    private void goBack() {
         this.close();
     }
 
@@ -144,26 +144,21 @@ public class BillboardListStage extends Stage implements Displayable {
         return bnGoBack;
     }
 
-    public void removeBillboard() {
-        //TODO: translate
-        Alert a = new Alert(AlertType.CONFIRMATION, "Supprimer ce panneau ?", ButtonType.NO, ButtonType.YES);
-        Optional<ButtonType> result = a.showAndWait();
-        //TODO: modify this
-        if (result.isPresent() && result.get() == ButtonType.YES) {
-            MapNode mapN = Main.getMainStage().getMapNode();
-            for (Node n : mapN.getChildren()) {
-                if (n instanceof BillboardCircle) {
-                    if (((BillboardCircle) n).getBillboard() == billboardList.getSelectionModel().getSelectedItem()) {
-                        mapN.removeBillboard((BillboardCircle) n);
-                    }
+    private void removeBillboard() {
+        MapNode mapN = Main.getMainStage().getMapNode();
+        for (Node n : mapN.getChildren()) {
+            if (n instanceof BillboardCircle) {
+                if (((BillboardCircle) n).getBillboard() == billboardList.getSelectionModel().getSelectedItem()) {
+                    mapN.removeBillboard((BillboardCircle) n);
+                    break;
                 }
             }
-            billboardList.getItems().remove(billboardList.getSelectionModel().getSelectedIndex());
         }
+        billboardList.getItems().remove(billboardList.getSelectionModel().getSelectedIndex());
         griserBoutons();
     }
 
-    public void griserBoutons() {
+    private void griserBoutons() {
         if ((billboardList.getItems().size() == 0) || (billboardList.getSelectionModel().getSelectedIndex() == -1)) {
             bnRemove.setDisable(true);
             bnModify.setDisable(true);

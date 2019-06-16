@@ -8,7 +8,7 @@ import main.Main;
  *
  * @author Yanis Buis
  */
-public class ModifyClientStage extends AddClientStage {
+public class ModifyCustomerStage extends AddClientStage {
 
     /**
      * Constructor for a Stage to modify a Customer
@@ -16,7 +16,7 @@ public class ModifyClientStage extends AddClientStage {
      * @param customer the Customer to modify
      * @param index  the index of the Customer in the List where it is stored
      */
-    public ModifyClientStage(Customer customer, int index) {
+    public ModifyCustomerStage(Customer customer, int index) {
         setTitle("Modifier un customer");
 
         setName(customer.getName());

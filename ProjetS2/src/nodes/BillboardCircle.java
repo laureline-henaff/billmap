@@ -105,25 +105,24 @@ public class BillboardCircle extends Circle implements Displayable {
      */
     private void setTooltip() {
         String descr = "";
-        //TODO: translate
 
-        String descrFree = "Tarif : " + billboard.getTarif() + "\n"
-                + "Localisation : " + billboard.getAdresse() + "\n"
-                + "Référence : " + billboard.getReferencePanneau() + "\n"
-                + "Durée de location : " + billboard.getTrancheDureeLocation();
+        String descrFree = strings.getString("price") + " : " + billboard.getTarif() + "\n"
+                + strings.getString("location") + " : " + billboard.getAdresse() + "\n"
+                + strings.getString("reference") + " : " + billboard.getReferencePanneau() + "\n"
+                + strings.getString("duration") + " : " + billboard.getTrancheDureeLocation();
 
         switch (billboard.getDisponible()) {
             case 1:
                 descr = descrFree;
                 break;
             case 0:
-                descr = descrFree + "\nLocataire : " + billboard.getLoca().getCustomer() + "\n"
-                        + "Description du contenu : " + billboard.getLoca().getDescriptionContenu();
+                descr = descrFree + "\n" + strings.getString("tenant") + " : " + billboard.getNomClient() + "\n"
+                        + strings.getString("contentDescr") + " : " + billboard.getLoca().getDescriptionContenu();
                 break;
             case -1:
-                descr = descrFree + "\nLocataire : " + billboard.getLoca().getCustomer() + "\n"
-                        + "Description du contenu : " + billboard.getLoca().getDescriptionContenu()
-                        + "\n Temps restant : " + Date.substract(billboard.getDateDebutLoca(), billboard.getDateFinLoca()) + " jours";
+                descr = descrFree + "\n" + strings.getString("tenant") + " : " + billboard.getLoca().getCustomer() + "\n"
+                        + strings.getString("contentDescr") + " : " + billboard.getLoca().getDescriptionContenu()
+                        + "\n" + strings.getString("timeLeft") + " : " + Date.substract(billboard.getDateDebutLoca(), billboard.getDateFinLoca()) + " jours";
                 break;
         }
         Tooltip t = new Tooltip(descr);
@@ -142,7 +141,7 @@ public class BillboardCircle extends Circle implements Displayable {
             parent.removeBillboard(this);
         });
 
-        MenuItem modify = new MenuItem("Modifier"); //TODO: translate
+        MenuItem modify = new MenuItem(strings.getString("modify"));
         modify.setOnAction(event -> {
             new ModifyBillboardStage(billboard).showAndWait();
             menu.update();

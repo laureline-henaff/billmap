@@ -2,6 +2,7 @@ package windows;
 
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
+import main.Displayable;
 
 import java.io.File;
 
@@ -13,7 +14,7 @@ import java.io.File;
  * @see MapChanger
  * @see main.Billboard
  */
-public class ImageExplorer {
+public class ImageExplorer implements Displayable {
     private FileChooser fileChooser;
     private final FileChooser.ExtensionFilter imageFilter = new FileChooser.ExtensionFilter("Image", "*.jpg", "*.jpeg", "*.png", "*.gif", "*.webm");
 
@@ -22,7 +23,7 @@ public class ImageExplorer {
      */
     public ImageExplorer() {
         fileChooser = new FileChooser();
-        fileChooser.setTitle("Choisir une image");
+        fileChooser.setTitle(strings.getString("chooseImg"));
         fileChooser.getExtensionFilters().add(imageFilter);
     }
 
