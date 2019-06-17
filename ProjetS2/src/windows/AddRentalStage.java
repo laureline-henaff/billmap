@@ -21,8 +21,6 @@ import java.util.ArrayList;
  *
  * @author Helary Valentin
  */
-
-
 public class AddRentalStage extends Stage implements Displayable {
 
     private AnchorPane root = new AnchorPane();
@@ -50,6 +48,13 @@ public class AddRentalStage extends Stage implements Displayable {
     private Billboard panneau;
 
 
+    /**
+     * Constructor for an AddRentalStage
+     *
+     * @param customers the list of customers of the Map
+     * @param owner     the Window that called this
+     * @param billboard the Billboard which will be rented
+     */
     public AddRentalStage(ArrayList<Customer> customers, MainStage owner, Billboard billboard) {
         this.customers = customers;
         this.owner = owner;
@@ -67,6 +72,11 @@ public class AddRentalStage extends Stage implements Displayable {
 
     }
 
+    /**
+     * Create all the content of the Window
+     *
+     * @return the root Node of the Scene
+     */
     private Parent creerContenu() {
 
         bnBar.getButtons().addAll(bnAnnuler, bnValide);
@@ -169,6 +179,9 @@ public class AddRentalStage extends Stage implements Displayable {
         return root;
     }
 
+    /**
+     * Handle all the possible errors and display messages.
+     */
     private void handleErrors() {
         if (tfDescription.getText().isEmpty() && imagePreview.getImage() == null) {
             bnValide.setDisable(true);

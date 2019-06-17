@@ -19,7 +19,7 @@ import main.Main;
  *
  * @author Yanis Buis
  */
-public class AddClientStage extends Stage implements Displayable {
+public class AddCustomerStage extends Stage implements Displayable {
     private AnchorPane root;
 
     private Label nameLbl;
@@ -41,9 +41,9 @@ public class AddClientStage extends Stage implements Displayable {
     private Button cancelBtn;
 
     /**
-     * Constructor for an AddClientStage
+     * Constructor for an AddCustomerStage
      */
-    public AddClientStage() {
+    public AddCustomerStage() {
         setTitle(strings.getString("addCust"));
         root = new AnchorPane();
         setFields();
@@ -64,7 +64,7 @@ public class AddClientStage extends Stage implements Displayable {
         okBtn = new Button("Ok");
         okBtn.setDisable(true);
         okBtn.setOnAction(event -> {
-            Main.addClient(new Customer(nameTxt.getText(), addressTxt.getText(), mailTxt.getText(), telTxt.getText()));
+            Main.addCustomer(new Customer(nameTxt.getText(), addressTxt.getText(), mailTxt.getText(), telTxt.getText()));
             close();
         });
         cancelBtn = new Button(strings.getString("cancel"));

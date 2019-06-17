@@ -211,7 +211,6 @@ public class MapNode extends Pane implements Displayable {
      */
     private void initContextMenu() {
         contextMenu = new ContextMenu();
-        //TODO: add actions
         MenuItem addBillboard = new MenuItem(strings.getString("addBb"));
         addBillboard.setOnAction(event -> {
             //Handle Billboard positioning when the map has been moved

@@ -61,7 +61,6 @@ public class Strings_fr extends Strings {
         if (key.equals("newMap")) return "Nouvelle carte";
         if (key.equals("addMap...")) return "Ajouter carte...";
         if (key.equals("whatNameMap")) return "Quel nom voulez-vous donner à cette carte ?";
-        if (key.equals("changeMap")) return "Changer de carte";
 
         //Billboard
         if (key.equals("deleteBb?")) return "Voulez-vous vraiment supprimer ce panneau ?";
@@ -85,7 +84,7 @@ public class Strings_fr extends Strings {
         if (key.equals("renewRent")) return "Renouveller la location";
         if (key.equals("cancelRent")) return "Annuler la location";
         if (key.equals("modifRent")) return "Modifier la location";
-        if (key.equals("renewRent?")) return "Voulez-vous vraiment renouveller la location ?";
+        if (key.equals("renewRent?")) return "Voulez-vous vraiment renouveler la location ?";
         if (key.equals("reserveDaySlices")) return "Nombre de jours à réserver (par tranche)";
         if (key.equals("nbDaySlices")) return "Nombre de tranches quotidiennes";
         if (key.equals("addDescr")) return "Ajouter la description du contenu du panneau";

@@ -2,7 +2,6 @@ package windows;
 
 import javafx.collections.FXCollections;
 import javafx.scene.Node;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
@@ -76,7 +75,7 @@ public class BillboardListStage extends Stage implements Displayable {
         adrCol.setCellValueFactory(new PropertyValueFactory<>("adresse"));
 
         TableColumn<Billboard, String> dispoCol = new TableColumn<>(strings.getString("availability"));
-        dispoCol.setCellValueFactory(new PropertyValueFactory<>("disponibleSt"));//TODO: change disponible display
+        dispoCol.setCellValueFactory(new PropertyValueFactory<>("disponibleSt"));
 
         TableColumn<Billboard, String> tarifCol = new TableColumn<>(strings.getString("price") + " (€)");
         tarifCol.setCellValueFactory(new PropertyValueFactory<>("tarif"));

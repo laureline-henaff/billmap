@@ -73,7 +73,7 @@ public class BillboardMenu extends VBox implements Displayable {
      * Initialize the labels to the information of the Billboard
      */
     private void setInfo() {
-        priceLbl = new Label(strings.getString("price") + " : " + billboard.getTarif());
+        priceLbl = new Label(strings.getString("price") + " : " + billboard.getTarif() + " €");
         addrLbl = new Label(strings.getString("location") + " : " + billboard.getAdresse());
         refLbl = new Label(strings.getString("reference") + " : " + billboard.getReferencePanneau());
 
@@ -98,8 +98,6 @@ public class BillboardMenu extends VBox implements Displayable {
             this.getChildren().addAll(custNameLbl, datesLbl, remainingTimeLbl, descrLbl, billLbl);
         }
     }
-
-    //TODO: place the elements so it is beautiful
 
     /**
      * Initialize the Buttons of the menu, in function of the state of the Billboard
@@ -164,12 +162,18 @@ public class BillboardMenu extends VBox implements Displayable {
         });
     }
 
+    /**
+     * Update the information displayed on this
+     */
     public void update() {
         getChildren().removeAll(getChildren());
         setInfo();
         setButtons();
     }
 
+    /**
+     * @return true if this is displayed
+     */
     public boolean isDisplayed() {
         return displayed;
     }

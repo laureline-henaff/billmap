@@ -18,6 +18,14 @@ public class Customer implements Serializable {
     private ArrayList<Rental> rentals;
     private int nBillboards;
 
+    /**
+     * Constructor for a customer
+     *
+     * @param nom  the name of the customer
+     * @param adr  the address of the customer
+     * @param mail the mail address of the customer
+     * @param tel  the phone number of the customer
+     */
     public Customer(String nom, String adr, String mail, String tel) {
         numID++;
         this.adresse = adr;

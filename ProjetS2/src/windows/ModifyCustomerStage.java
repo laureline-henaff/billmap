@@ -8,7 +8,7 @@ import main.Main;
  *
  * @author Yanis Buis
  */
-public class ModifyCustomerStage extends AddClientStage {
+public class ModifyCustomerStage extends AddCustomerStage {
 
     /**
      * Constructor for a Stage to modify a Customer

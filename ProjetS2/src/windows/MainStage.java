@@ -23,7 +23,7 @@ import java.io.File;
 import java.util.Optional;
 
 /**
- * Main window of the application. It contains the map that displays billboards, and the main controls of the app.
+ * main.Main window of the application. It contains the map that displays billboards, and the main controls of the app.
  *
  * @author Yanis Buis
  */
@@ -36,8 +36,10 @@ public class MainStage extends Stage implements Displayable {
     private final KeyCodeCombination SAVE = new KeyCodeCombination(KeyCode.S, KeyCombination.CONTROL_DOWN);
     private final KeyCodeCombination SAVE_AS = new KeyCodeCombination(KeyCode.S, KeyCombination.SHIFT_DOWN, KeyCombination.CONTROL_DOWN);
 
+    private Button listCli, listPan, searchPan, enrCli, chaMap;
+
     /**
-     * Constructor to instantiate a Main Stage
+     * Constructor to instantiate a main.Main Stage
      */
     public MainStage() {
         root = new AnchorPane();
@@ -50,8 +52,8 @@ public class MainStage extends Stage implements Displayable {
         this.setMinWidth(1000);
 
         setMenuBar();
-        initMap();
         setActionsMenu();
+        initMap();
         setShortcuts();
 
         //Detect clicks
@@ -125,13 +127,27 @@ public class MainStage extends Stage implements Displayable {
                 mapNode.setLayoutX(150);
                 mapNode.setLayoutY(11);
                 setTitle(strings.getString("title") + " - " + mapNode.getMap().getFile().getName());
+                mapNode.toBack();
+                disableMapButtons(false);
             } else {
-                //TODO: disable some buttons
+                disableMapButtons(true);
             }
+        } else {
+            disableMapButtons(true);
         }
     }
 
-    //TODO: add fr and en btns
+    /**
+     * Disable the buttons that need the Map to be functional
+     *
+     * @param b if we want to disable or not
+     */
+    private void disableMapButtons(boolean b) {
+        enrCli.setDisable(b);
+        listCli.setDisable(b);
+        listPan.setDisable(b);
+        searchPan.setDisable(b);
+    }
 
     /**
      * Set the MapNode for this MainStage.
@@ -147,12 +163,15 @@ public class MainStage extends Stage implements Displayable {
             mapNode.setLayoutY(11);
             mapNode.toBack();
 
+            disableMapButtons(false);
+
+
             if (mapNode.getMap().getFile() != null && mapNode.getMap().getFile().exists())
                 setTitle(strings.getString("title") + " - " + mapNode.getMap().getFile().getName());
             else
                 setTitle(strings.getString("title") + " - " + strings.getString("newMap"));
         } else {
-            //TODO: disable some buttons
+            disableMapButtons(true);
         }
 
     }
@@ -164,26 +183,27 @@ public class MainStage extends Stage implements Displayable {
         actionsMenu = new VBox();
         actionsMenu.setSpacing(20);
         actionsMenu.setPadding(new Insets(20));
-        Button listCli = new Button(strings.getString("custList"));
+        listCli = new Button(strings.getString("custList"));
         listCli.setPrefWidth(200);
         listCli.setOnAction(event -> {
             CustomerManagementStage customerManagementStage = new CustomerManagementStage(mapNode.getMap().getCustomers(), this);
             customerManagementStage.show();
         });
-        Button listPan = new Button(strings.getString("bbList"));
+        listPan = new Button(strings.getString("bbList"));
         listPan.setPrefWidth(200);
         listPan.setOnAction(e -> {
             new BillboardListStage(mapNode.getMap().getBillboards()).show();
         });
 
-        Button searchPan = new Button("Rechercher panneau"); //TODO: see what to do with this
+        searchPan = new Button("Rechercher panneau");
+        searchPan.setDisable(true);
         searchPan.setPrefWidth(200);
-        Button enrCli = new Button(strings.getString("addCust"));
+        enrCli = new Button(strings.getString("addCust"));
         enrCli.setPrefWidth(200);
         enrCli.setOnAction(event -> {
-            new AddClientStage().show();
+            new AddCustomerStage().show();
         });
-        Button chaMap = new Button(strings.getString("changeMap"));
+        chaMap = new Button(strings.getString("changeMap"));
         chaMap.setPrefWidth(200);
         chaMap.setOnAction(event -> {
             MapChanger mapChanger = new MapChanger(this);

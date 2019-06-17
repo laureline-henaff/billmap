@@ -25,6 +25,15 @@ public class Rental implements Serializable {
     private boolean accepteRenouveler = false;
     private String imagePath;
 
+    /**
+     * Constructor for a Rental with a textual description of the content
+     *
+     * @param customer           the Customer that pays the rent
+     * @param panneau            the Billboard that is rented
+     * @param nbTrancheReserve   the number of slices reserved
+     * @param tarif              the price of the Billboard
+     * @param descriptionContenu the textual description of the content
+     */
     public Rental(Customer customer, Billboard panneau, int nbTrancheReserve, double tarif, String descriptionContenu) {
         this.customer = customer;
         this.panneau = panneau;
@@ -37,21 +46,47 @@ public class Rental implements Serializable {
         customer.increaseNBillboards();
 
         if (accepteRenouveler) {
-            renouvelerLocation();
+            renouvellerLocation();
         }
     }
 
+    /**
+     * Constructor for a Rental with a visual description of the content
+     *
+     * @param customer         the Customer that pays the rent
+     * @param panneau          the Billboard that is rented
+     * @param nbTrancheReserve the number of slices reserved
+     * @param tarif            the price of the Billboard
+     * @param image            the visual description of the content
+     */
     public Rental(Customer customer, Billboard panneau, int nbTrancheReserve, double tarif, File image) {
         this(customer, panneau, nbTrancheReserve, tarif, "");
         imagePath = image.getAbsolutePath();
     }
 
+    /**
+     * Constructor for a Rental with a textual and visual description of the content
+     *
+     * @param customer           the Customer that pays the rent
+     * @param panneau            the Billboard that is rented
+     * @param nbTrancheReserve   the number of slices reserved
+     * @param tarif              the price of the Billboard
+     * @param descriptionContenu the textual description of the content
+     * @param image              the visual description of the content
+     */
     public Rental(Customer customer, Billboard panneau, int nbTrancheReserve, double tarif, String descriptionContenu, File image) {
         this(customer, panneau, nbTrancheReserve, tarif, descriptionContenu);
         imagePath = image.getAbsolutePath();
     }
 
 
+    /**
+     * Calculate the amount of money that the Customer will pay
+     *
+     * @param nbTrancheReserve the number of slices reserved
+     * @param tarif            the price of the Billboard
+     * @return the amount that will be paid
+     */
     public Double calculerMontantFacture(int nbTrancheReserve, double tarif) {
         double facture;
 
@@ -59,17 +94,15 @@ public class Rental implements Serializable {
         return facture;
     }
 
-    public String toString() {
-        return this.getCustomer().getName() + "début location : " + this.getDateDebut() + "nombre de tranche de temps réservé "
-                + this.getNbTrancheReserve() + "montant de la location : " + this.calculerMontantFacture(nbTrancheReserve, this.panneau.getTarif()) + 
-                "description du contenu du panneau : " + this.getDescriptionContenu() +
-                "fin de la location";
-    }
-
     public void afficherFacture() {
         System.out.println(this.toString());
     }
 
+    /**
+     * Checks if the Customer can renew the rent or not. It is possible if we are less than 5 days from the end of the rental
+     *
+     * @return true if the Customer can renew, false either way
+     */
     public boolean panneauRenouvelable() {
         boolean renouvelable = false;
         if (Date.substract(dateDebut, dateFin).getDays() <= JOUR_RESTANT) {
@@ -80,7 +113,10 @@ public class Rental implements Serializable {
         return renouvelable;
     }
 
-    public void renouvelerLocation() {
+    /**
+     * Renew this Rental
+     */
+    public void renouvellerLocation() {
         if (panneauRenouvelable() && accepteRenouveler) {
             if (new Date().equals(dateFin)) {
                 dateDebut = dateFin;

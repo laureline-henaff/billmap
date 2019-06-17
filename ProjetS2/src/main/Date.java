@@ -70,6 +70,11 @@ public class Date implements Serializable {
         return Period.between(d1.date, d2.date);
     }
 
+    /**
+     * Clone this Date with the same attributes
+     *
+     * @return the cloned Date
+     */
     public Date clone() {
         Date d = new Date();
         d.date = this.date;

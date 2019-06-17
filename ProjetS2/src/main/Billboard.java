@@ -20,29 +20,19 @@ public class Billboard implements Serializable {
     private Rental loca; // Link between Rental and BillBoard.
     private Date dateDebutLoca; // Used to show the start date of a billboard.
     private Date dateFinLoca; // Used to show the end date of a billboard.
-    private boolean renouvellable; // Used to show if the
     private String nomClient; // Used to show the client's name of a billboard.
     private int trancheDureeLocation; // this instance variable is the minimum value of day you can rent a billboard. You can choose the number (a positive one) you want.
     private double posX; // posX and posY are used to place a billboard on a map.
     private double posY; //
     private String disponibleSt;
 
-    public Billboard(double tarif, String adresse, int tDL, double posx, double posy) {
-        this.tarif = tarif;
-        this.adresse = adresse;
-        this.trancheDureeLocation = tDL;
-        referencePanneauAuto = referencePanneauAuto + 1;
-        this.referencePanneau = referencePanneauAuto;
-        this.posX = posx;
-        this.posY = posy;
-        setDisponible(1);
-        this.nomClient = null;
-        this.loca = null;
-        this.dateDebutLoca = null;
-        this.dateFinLoca = null;
-    }
-
-
+    /**
+     * Constructor for a Billboard
+     *
+     * @param tarif   the price of the Billboard
+     * @param adresse the address of the Billboard
+     * @param tDL     the minimum amount of days you can rent a Billboard for per slices
+     */
     public Billboard(double tarif, String adresse, int tDL) {
         this.tarif = tarif;
         this.adresse = adresse;
@@ -50,10 +40,35 @@ public class Billboard implements Serializable {
         referencePanneauAuto = referencePanneauAuto + 1;
         this.referencePanneau = referencePanneauAuto;
         setDisponible(1);
+        this.nomClient = null;
         this.loca = null;
+        this.dateDebutLoca = null;
+        this.dateFinLoca = null;
     }
 
+    /**
+     * Constructor for a Billboard with its location
+     *
+     * @param tarif   the price of the Billboard
+     * @param adresse the address of the Billboard
+     * @param tDL     the minimum amount of days you can rent a Billboard for per slices
+     * @param posx    the X position of the Billboard on the Map
+     * @param posy    the Y position of the Billboard on the Map
+     */
+    public Billboard(double tarif, String adresse, int tDL, double posx, double posy) {
+        this(tarif, adresse, tDL);
+        this.posX = posx;
+        this.posY = posy;
+    }
 
+    /**
+     * Rent this Billboard with a textual description and an image
+     *
+     * @param cli              the Customer that rents this Billboard
+     * @param nbTrancheReserve the number of slices rented
+     * @param contenu          the textual description of the content
+     * @param img              the visual description of the content
+     */
     public void loue(Customer cli, int nbTrancheReserve, String contenu, File img) {
         loca = new Rental(cli, this, nbTrancheReserve, this.tarif, contenu, img);
         setDisponible(-1);
@@ -64,7 +79,13 @@ public class Billboard implements Serializable {
         Main.getMainStage().getMapNode().placeBillboards();
     }
 
-
+    /**
+     * Rent this Billboard with a textual description
+     *
+     * @param cli              the Customer that rents this Billboard
+     * @param nbTrancheReserve the number of slices rented
+     * @param contenu          the textual description of the content
+     */
     public void loue(Customer cli, int nbTrancheReserve, String contenu) {
         loca = new Rental(cli, this, nbTrancheReserve, this.tarif, contenu);
         setDisponible(-1);
@@ -75,6 +96,14 @@ public class Billboard implements Serializable {
         Main.getMainStage().getMapNode().placeBillboards();
     }
 
+
+    /**
+     * Rent this Billboard with an image
+     *
+     * @param cli              the Customer that rents this Billboard
+     * @param nbTrancheReserve the number of slices rented
+     * @param img              the visual description of the content
+     */
     public void loue(Customer cli, int nbTrancheReserve, File img) {
         loca = new Rental(cli, this, nbTrancheReserve, this.tarif, img);
         setDisponible(-1);
@@ -86,6 +115,11 @@ public class Billboard implements Serializable {
 
     }
 
+    /**
+     * Clone this billboard with the same attributes, without increasing the number of Billboards
+     *
+     * @return the cloned Billboard
+     */
     public Billboard clone() {
         Billboard b = new Billboard(getTarif(), getAdresse(), getTrancheDureeLocation(), getPosX(), getPosY());
         referencePanneauAuto--;

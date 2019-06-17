@@ -9,6 +9,11 @@ import main.Billboard;
 import main.Displayable;
 import main.Main;
 
+/**
+ * Window used to add a Billboard to a Map
+ *
+ * @author Gaubert Louis
+ */
 public class AddBillboardStage extends Stage implements Displayable {
 
     /**
@@ -105,6 +110,11 @@ public class AddBillboardStage extends Stage implements Displayable {
         root.getChildren().addAll(lblAdresse, lblTarif, lblTDL, txtAdresse, txtTarif, txtTDL);
     }
 
+    /**
+     * Set the billboard to add to the Map
+     *
+     * @return The billboard to add to the Map by clicking on it
+     */
     public Billboard addBillboard() {
         this.showAndWait();
         if (billboardLS != null && billboard != null) {
@@ -114,6 +124,9 @@ public class AddBillboardStage extends Stage implements Displayable {
         return billboard;
     }
 
+    /**
+     * Disable Ok button if there are errors, else enable it
+     */
     public void griserValider() {
         if (txtAdresse.getText().isEmpty()) {
             bnValider.setDisable(true);

@@ -109,7 +109,7 @@ public class CustomerManagementStage extends Stage implements Displayable {
         addBtn = new Button(strings.getString("newCust.."));
         addBtn.setOnAction(event -> {
             //Let the user create a new Customer and wait for the creation to update the list
-            new AddClientStage().showAndWait();
+            new AddCustomerStage().showAndWait();
             updateList();
         });
 
