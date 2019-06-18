@@ -6,6 +6,12 @@
         <option name="appClass" value="main.Main" />
         <option name="description" value="Application de gestion de panneaux publicitaires." />
         <option name="htmlPlaceholderId" value="" />
+        <option name="icons">
+          <JavaFxApplicationIcons>
+            <option name="linuxIcon" value="$PROJECT_DIR$/res/raw/icon.png" />
+            <option name="windowsIcon" value="$PROJECT_DIR$/res/raw/icon.ico" />
+          </JavaFxApplicationIcons>
+        </option>
         <option name="nativeBundle" value="all" />
         <option name="title" value="Gestion de panneaux" />
         <option name="vendor" value="Groupe G22" />
