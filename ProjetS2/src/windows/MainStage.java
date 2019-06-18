@@ -96,13 +96,16 @@ public class MainStage extends Stage implements Displayable {
 
         MenuItem save = new MenuItem(strings.getString("save"));
         save.setOnAction(event -> save());
+
+        MenuItem saveAs = new MenuItem(strings.getString("saveAs"));
+        saveAs.setOnAction(event -> saveAs());
+
         MenuItem close = new MenuItem(strings.getString("close"));
         close.setOnAction(event -> close());
 
-        fileMenu.getItems().addAll(save, close);
+        fileMenu.getItems().addAll(save, saveAs, close);
 
-        Menu editMenu = new Menu(strings.getString("edit"));
-        menuBar.getMenus().addAll(fileMenu, editMenu);
+        menuBar.getMenus().add(fileMenu);
 
         root.getChildren().add(menuBar);
         AnchorPane.setRightAnchor(menuBar, 0.0);

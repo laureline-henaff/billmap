@@ -27,6 +27,7 @@ public class Strings_fr extends Strings {
         if (key.equals("edit")) return "Edition";
         if (key.equals("delete")) return "Supprimer";
         if (key.equals("save")) return "Sauvegarder";
+        if (key.equals("saveAs")) return "Enregistrer sous...";
         if (key.equals("cancel")) return "Annuler";
         if (key.equals("close")) return "Fermer";
         if (key.equals("choose..")) return "Choisir...";
