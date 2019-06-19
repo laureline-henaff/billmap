@@ -2,6 +2,7 @@ package main;
 
 import javafx.scene.control.Alert;
 import javafx.stage.Modality;
+import strings.StringsHandler;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -13,7 +14,7 @@ import java.util.ArrayList;
  * @see Billboard
  * @see nodes.MapNode
  */
-public class Map implements Serializable, Displayable {
+public class Map implements Serializable {
     private ArrayList<Billboard> billboards;
     private File file;
     private String imagePath;
@@ -62,7 +63,7 @@ public class Map implements Serializable, Displayable {
             ois.close();
             return map;
         } catch (IOException | ClassNotFoundException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR, strings.getString("loadErr"));
+            Alert alert = new Alert(Alert.AlertType.ERROR, StringsHandler.getLocalStrings().getString("loadErr"));
             alert.initModality(Modality.APPLICATION_MODAL);
             alert.show();
             return null;

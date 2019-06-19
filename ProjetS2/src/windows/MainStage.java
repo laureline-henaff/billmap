@@ -13,7 +13,6 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import main.Displayable;
 import main.Map;
 import nodes.BillboardCircle;
 import nodes.BillboardMenu;
@@ -27,7 +26,7 @@ import java.util.Optional;
  *
  * @author Yanis Buis
  */
-public class MainStage extends Stage implements Displayable {
+public class MainStage extends BaseStage {
     private Scene scene;
     private AnchorPane root;
     private MapNode mapNode;
@@ -46,7 +45,6 @@ public class MainStage extends Stage implements Displayable {
         this.setTitle(strings.getString("title"));
         scene = new Scene(root);
         this.setScene(scene);
-        this.getIcons().add(icon);
         this.setMaximized(true);
         this.setMinHeight(600);
         this.setMinWidth(1000);

@@ -4,8 +4,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
-import javafx.stage.Stage;
-import main.Displayable;
 import main.Map;
 import nodes.MapNode;
 
@@ -16,7 +14,7 @@ import java.io.File;
  *
  * @author Yanis Buis
  */
-public class MapChanger extends Stage implements Displayable {
+public class MapChanger extends BaseStage {
     //Nodes
     private AnchorPane root;
     private Scene scene;
@@ -43,7 +41,6 @@ public class MapChanger extends Stage implements Displayable {
         firstMap = ownerWindow.getMapNode();
         newMap = null;
         setTitle(strings.getString("changeMap"));
-        getIcons().add(icon);
         root = new AnchorPane();
         scene = new Scene(root);
         setScene(scene);

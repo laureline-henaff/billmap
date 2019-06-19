@@ -8,10 +8,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
-import javafx.stage.Stage;
 import main.Billboard;
 import main.Customer;
-import main.Displayable;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -21,7 +19,7 @@ import java.util.ArrayList;
  *
  * @author Helary Valentin
  */
-public class AddRentalStage extends Stage implements Displayable {
+public class AddRentalStage extends BaseStage {
 
     private AnchorPane root = new AnchorPane();
 
@@ -63,7 +61,6 @@ public class AddRentalStage extends Stage implements Displayable {
         setTitle(strings.getString("addRental"));
         initModality(Modality.APPLICATION_MODAL);
         setResizable(false);
-        getIcons().add(icon);
 
         tfDescription.setWrapText(true);
         Scene laScene = new Scene(creerContenu(), 550, 500);

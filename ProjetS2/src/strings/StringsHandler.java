@@ -15,8 +15,8 @@ public class StringsHandler {
      *
      * @return the Strings adapted to the computer that uses the application
      */
-    public static ResourceBundle getLocalStrings() {
-        ResourceBundle strings;
+    public static Strings getLocalStrings() {
+        Strings strings;
         String language = Locale.getDefault().getLanguage();
         if (language.equals(new Locale("fr").getLanguage()))
             strings = new Strings_fr();

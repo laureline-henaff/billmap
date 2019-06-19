@@ -9,9 +9,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
-import javafx.stage.Stage;
 import main.Customer;
-import main.Displayable;
 import main.Main;
 
 /**
@@ -19,7 +17,7 @@ import main.Main;
  *
  * @author Yanis Buis
  */
-public class AddCustomerStage extends Stage implements Displayable {
+public class AddCustomerStage extends BaseStage {
     private AnchorPane root;
 
     private Label nameLbl;
@@ -53,7 +51,6 @@ public class AddCustomerStage extends Stage implements Displayable {
         setMinHeight(350);
         setResizable(false);
         initModality(Modality.APPLICATION_MODAL);
-        getIcons().add(icon);
     }
 
     /**

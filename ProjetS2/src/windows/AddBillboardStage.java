@@ -4,9 +4,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
-import javafx.stage.Stage;
 import main.Billboard;
-import main.Displayable;
 import main.Main;
 
 /**
@@ -14,7 +12,7 @@ import main.Main;
  *
  * @author Gaubert Louis
  */
-public class AddBillboardStage extends Stage implements Displayable {
+public class AddBillboardStage extends BaseStage {
 
     /**
      * This a window which allows the user to create a new billboard.
@@ -48,7 +46,6 @@ public class AddBillboardStage extends Stage implements Displayable {
         setHeight(300);
         setResizable(false);
         initModality(Modality.APPLICATION_MODAL);
-        getIcons().add(icon);
 
         txtAdresse.setOnKeyReleased(event -> griserValider());
 

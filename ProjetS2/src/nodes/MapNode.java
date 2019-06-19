@@ -284,7 +284,9 @@ public class MapNode extends Pane implements Displayable {
 
     public void setBbToAdd(Billboard bbToAdd) {
         this.bbToAdd = bbToAdd;
-        setCursor(new ImageCursor(new Image("file:res/raw/billboardCursor.png")));
+        setCursor(new ImageCursor(
+                new Image("file:" + getClass().getResource("/raw/billboardCursor.png").getFile())
+        ));
     }
 
 

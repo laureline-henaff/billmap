@@ -9,10 +9,8 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
-import javafx.stage.Stage;
 import main.Billboard;
 import main.Date;
-import main.Displayable;
 import main.Main;
 import nodes.BillboardCircle;
 import nodes.MapNode;
@@ -27,7 +25,7 @@ import java.util.ArrayList;
  * @author Louis Gaubert
  */
 
-public class BillboardListStage extends Stage implements Displayable {
+public class BillboardListStage extends BaseStage {
 
     private Scene scene;
     private AnchorPane root = new AnchorPane();
@@ -43,7 +41,6 @@ public class BillboardListStage extends Stage implements Displayable {
         this.setTitle(strings.getString("billboardList"));
         scene = new Scene(root);
         this.setScene(scene);
-        this.getIcons().add(icon);
         this.setResizable(false);
         this.setHeight(600);
         this.setWidth(1000);

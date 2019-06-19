@@ -1,10 +1,9 @@
 package windows;
 
 import main.Billboard;
-import main.Displayable;
 import main.Main;
 
-public class ModifyBillboardStage extends AddBillboardStage implements Displayable {
+public class ModifyBillboardStage extends AddBillboardStage {
 
     public ModifyBillboardStage(BillboardListStage bls, Billboard bb, int index) {
         super(bls);
