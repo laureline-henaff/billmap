@@ -5,15 +5,15 @@ import javafx.stage.Stage;
 import strings.Strings;
 import strings.StringsHandler;
 
-import java.net.URL;
+import java.io.InputStream;
 
 public class BaseStage extends Stage {
-    private final URL iconUrl = getClass().getResource("/raw/icon.png");
+    private final InputStream iconUrl = getClass().getResourceAsStream("/raw/icon.png");
     private Image icon;
     protected Strings strings = StringsHandler.getLocalStrings();
 
     public BaseStage() {
-        icon = new Image("file:" + iconUrl.getFile());
+        icon = new Image(iconUrl);
         getIcons().add(icon);
     }
 }

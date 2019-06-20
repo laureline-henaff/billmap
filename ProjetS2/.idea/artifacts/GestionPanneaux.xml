@@ -12,7 +12,7 @@
             <option name="windowsIcon" value="$PROJECT_DIR$/res/raw/icon.ico" />
           </JavaFxApplicationIcons>
         </option>
-        <option name="nativeBundle" value="exe" />
+        <option name="nativeBundle" value="all" />
         <option name="title" value="Gestion de panneaux" />
         <option name="vendor" value="Groupe G22" />
         <option name="version" value="0.9" />

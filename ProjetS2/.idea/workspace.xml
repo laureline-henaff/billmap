@@ -6,27 +6,11 @@
     </artifacts-to-build>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="cdb932d9-7e58-4d94-93a9-e7b232ef17da" name="Default" comment="Suppression du menu edit et ajout de &quot;enregistrer sous&quot; dans fichier">
-      <change afterPath="$PROJECT_DIR$/src/windows/BaseStage.java" afterDir="false" />
+    <list default="true" id="cdb932d9-7e58-4d94-93a9-e7b232ef17da" name="Default" comment="Changements des Stages, héritage depuis BaseStage">
       <change beforePath="$PROJECT_DIR$/.idea/artifacts/GestionPanneaux.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/artifacts/GestionPanneaux.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/ProjetS2/main/Main.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/ProjetS2/main/Main.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/ProjetS2/nodes/BillboardCircle.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/ProjetS2/nodes/BillboardCircle.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/ProjetS2/nodes/BillboardMenu.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/ProjetS2/nodes/BillboardMenu.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/Displayable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/Displayable.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/Map.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/Map.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/nodes/MapNode.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/nodes/MapNode.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/strings/StringsHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/strings/StringsHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/windows/AddBillboardStage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/windows/AddBillboardStage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/windows/AddCustomerStage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/windows/AddCustomerStage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/windows/AddRentalStage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/windows/AddRentalStage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/windows/BillboardListStage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/windows/BillboardListStage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/windows/CustomerManagementStage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/windows/CustomerManagementStage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/windows/ImageExplorer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/windows/ImageExplorer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/windows/MainStage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/windows/MainStage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/windows/MapChanger.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/windows/MapChanger.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/windows/ModifyBillboardStage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/windows/ModifyBillboardStage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/windows/StreetView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/windows/StreetView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/windows/BaseStage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/windows/BaseStage.java" afterDir="false" />
     </list>
     <ignored path="JavaFxApplication.iws" />
     <ignored path=".idea/workspace.xml" />
@@ -93,7 +77,7 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/src/windows/ModifyCustomerStage.java">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="476">
+            <state relative-caret-position="459">
               <caret line="28" column="82" selection-start-line="28" selection-start-column="82" selection-end-line="28" selection-end-column="82" />
               <folding>
                 <element signature="imports" expanded="true" />
@@ -150,7 +134,7 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/src/nodes/BillboardCircle.java">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="2397">
+            <state relative-caret-position="2210">
               <caret line="143" column="68" selection-start-line="143" selection-start-column="68" selection-end-line="143" selection-end-column="68" />
               <folding>
                 <element signature="imports" expanded="true" />
@@ -162,7 +146,7 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/src/nodes/BillboardMenu.java">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="306">
+            <state relative-caret-position="170">
               <caret line="28" column="58" selection-start-line="28" selection-start-column="58" selection-end-line="28" selection-end-column="58" />
               <folding>
                 <element signature="imports" expanded="true" />
@@ -175,7 +159,7 @@
         <entry file="file://$PROJECT_DIR$/src/windows/BaseStage.java">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="255">
-              <caret line="15" column="54" selection-start-line="15" selection-start-column="54" selection-end-line="15" selection-end-column="54" />
+              <caret line="15" column="34" selection-start-line="15" selection-start-column="34" selection-end-line="15" selection-end-column="34" />
               <folding>
                 <element signature="imports" expanded="true" />
               </folding>
@@ -186,8 +170,8 @@
       <file pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/src/nodes/MapNode.java">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="8">
-              <caret line="250" column="89" lean-forward="true" selection-start-line="250" selection-start-column="89" selection-end-line="250" selection-end-column="89" />
+            <state relative-caret-position="365">
+              <caret line="287" column="85" lean-forward="true" selection-start-line="287" selection-start-column="85" selection-end-line="287" selection-end-column="85" />
               <folding>
                 <element signature="imports" expanded="true" />
               </folding>
@@ -293,9 +277,9 @@
         <option value="$PROJECT_DIR$/src/windows/ModifyBillboardStage.java" />
         <option value="$PROJECT_DIR$/src/main/Displayable.java" />
         <option value="$PROJECT_DIR$/src/nodes/BillboardMenu.java" />
-        <option value="$PROJECT_DIR$/src/windows/BaseStage.java" />
         <option value="$PROJECT_DIR$/src/main/Main.java" />
         <option value="$PROJECT_DIR$/src/windows/StreetView.java" />
+        <option value="$PROJECT_DIR$/src/windows/BaseStage.java" />
         <option value="$PROJECT_DIR$/src/nodes/MapNode.java" />
       </list>
     </option>
@@ -730,7 +714,14 @@
       <option name="project" value="LOCAL" />
       <updated>1560859226222</updated>
     </task>
-    <option name="localTasksCounter" value="33" />
+    <task id="LOCAL-00033" summary="Changements des Stages, héritage depuis BaseStage">
+      <created>1560960365312</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1560960365316</updated>
+    </task>
+    <option name="localTasksCounter" value="34" />
     <servers />
   </component>
   <component name="TimeTrackingManager">
@@ -749,7 +740,7 @@
     <frame x="-8" y="-8" width="1936" height="1056" extended-state="6" />
     <editor active="true" />
     <layout>
-      <window_info active="true" content_ui="combo" id="Project" order="0" sideWeight="0.6703755" visible="true" weight="0.14765458" />
+      <window_info content_ui="combo" id="Project" order="0" sideWeight="0.6703755" visible="true" weight="0.14925373" />
       <window_info id="Structure" order="1" weight="0.25" />
       <window_info id="Favorites" order="2" weight="0.12899786" />
       <window_info id="Designer" order="3" />
@@ -758,7 +749,7 @@
       <window_info id="Capture Tool" order="6" />
       <window_info anchor="bottom" id="Message" order="0" />
       <window_info anchor="bottom" id="Find" order="1" weight="0.32936078" />
-      <window_info anchor="bottom" id="Run" order="2" weight="0.28060672" />
+      <window_info active="true" anchor="bottom" id="Run" order="2" visible="true" weight="0.28060672" />
       <window_info anchor="bottom" id="Debug" order="3" weight="0.3997833" />
       <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
       <window_info anchor="bottom" id="Inspection" order="5" weight="0.4" />
@@ -834,7 +825,6 @@
   <component name="VcsManagerConfiguration">
     <option name="OFFER_MOVE_TO_ANOTHER_CHANGELIST_ON_PARTIAL_COMMIT" value="true" />
     <option name="INCLUDE_TEXT_INTO_SHELF" value="false" />
-    <MESSAGE value="Changement de carte maintenant possible" />
     <MESSAGE value="Debut de la traduction de l'interface" />
     <MESSAGE value="Harmonisation des classes et ajout de la classe Date" />
     <MESSAGE value="update de code" />
@@ -859,7 +849,8 @@
     <MESSAGE value="les boutons relatifs à la carte se désactivent quand il n'y en a pas" />
     <MESSAGE value="Ajout d'icônes pour Linux et Windows" />
     <MESSAGE value="Suppression du menu edit et ajout de &quot;enregistrer sous&quot; dans fichier" />
-    <option name="LAST_COMMIT_MESSAGE" value="Suppression du menu edit et ajout de &quot;enregistrer sous&quot; dans fichier" />
+    <MESSAGE value="Changements des Stages, héritage depuis BaseStage" />
+    <option name="LAST_COMMIT_MESSAGE" value="Changements des Stages, héritage depuis BaseStage" />
   </component>
   <component name="antWorkspaceConfiguration">
     <option name="IS_AUTOSCROLL_TO_SOURCE" value="false" />
@@ -956,13 +947,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-4086">
           <caret line="111" column="13" selection-start-line="111" selection-start-column="13" selection-end-line="111" selection-end-column="13" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="jar://C:/Program Files/Java/jdk1.8.0_191/javafx-src.zip!/javafx/scene/image/Image.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-6075">
-          <caret line="121" column="13" selection-start-line="121" selection-start-column="13" selection-end-line="121" selection-end-column="13" />
         </state>
       </provider>
     </entry>
@@ -1283,6 +1267,46 @@
         </state>
       </provider>
     </entry>
+    <entry file="file://$PROJECT_DIR$/src/windows/StreetView.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="136">
+          <caret line="16" column="41" selection-start-line="16" selection-start-column="41" selection-end-line="16" selection-end-column="41" />
+          <folding>
+            <element signature="imports" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/main/Displayable.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="119">
+          <caret line="7" column="55" selection-start-line="7" selection-start-column="55" selection-end-line="7" selection-end-column="55" />
+          <folding>
+            <element signature="imports" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/windows/ChooseCustomerStage.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="408">
+          <caret line="24" column="24" selection-start-line="24" selection-start-column="24" selection-end-line="24" selection-end-column="24" />
+          <folding>
+            <element signature="imports" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/windows/ModifyCustomerStage.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="459">
+          <caret line="28" column="82" selection-start-line="28" selection-start-column="82" selection-end-line="28" selection-end-column="82" />
+          <folding>
+            <element signature="imports" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
     <entry file="file://$PROJECT_DIR$/src/windows/AddCustomerStage.java">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="714">
@@ -1320,39 +1344,9 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/src/windows/StreetView.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="136">
-          <caret line="16" column="41" selection-start-line="16" selection-start-column="41" selection-end-line="16" selection-end-column="41" />
-          <folding>
-            <element signature="imports" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/windows/ModifyCustomerStage.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="476">
-          <caret line="28" column="82" selection-start-line="28" selection-start-column="82" selection-end-line="28" selection-end-column="82" />
-          <folding>
-            <element signature="imports" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/main/Displayable.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="119">
-          <caret line="7" column="55" selection-start-line="7" selection-start-column="55" selection-end-line="7" selection-end-column="55" />
-          <folding>
-            <element signature="imports" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/src/nodes/BillboardCircle.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="2397">
+        <state relative-caret-position="2210">
           <caret line="143" column="68" selection-start-line="143" selection-start-column="68" selection-end-line="143" selection-end-column="68" />
           <folding>
             <element signature="imports" expanded="true" />
@@ -1362,7 +1356,7 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/src/nodes/BillboardMenu.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="306">
+        <state relative-caret-position="170">
           <caret line="28" column="58" selection-start-line="28" selection-start-column="58" selection-end-line="28" selection-end-column="58" />
           <folding>
             <element signature="imports" expanded="true" />
@@ -1370,20 +1364,17 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/src/windows/BaseStage.java">
+    <entry file="jar://C:/Program Files/Java/jdk1.8.0_191/javafx-src.zip!/javafx/scene/image/Image.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="255">
-          <caret line="15" column="54" selection-start-line="15" selection-start-column="54" selection-end-line="15" selection-end-column="54" />
-          <folding>
-            <element signature="imports" expanded="true" />
-          </folding>
+        <state relative-caret-position="-807">
+          <caret line="618" column="11" selection-start-line="618" selection-start-column="11" selection-end-line="618" selection-end-column="11" />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/src/windows/ChooseCustomerStage.java">
+    <entry file="file://$PROJECT_DIR$/src/windows/BaseStage.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="408">
-          <caret line="24" column="24" selection-start-line="24" selection-start-column="24" selection-end-line="24" selection-end-column="24" />
+        <state relative-caret-position="255">
+          <caret line="15" column="34" selection-start-line="15" selection-start-column="34" selection-end-line="15" selection-end-column="34" />
           <folding>
             <element signature="imports" expanded="true" />
           </folding>
@@ -1392,8 +1383,8 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/src/nodes/MapNode.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="8">
-          <caret line="250" column="89" lean-forward="true" selection-start-line="250" selection-start-column="89" selection-end-line="250" selection-end-column="89" />
+        <state relative-caret-position="365">
+          <caret line="287" column="85" lean-forward="true" selection-start-line="287" selection-start-column="85" selection-end-line="287" selection-end-column="85" />
           <folding>
             <element signature="imports" expanded="true" />
           </folding>
@@ -1411,7 +1402,6 @@
             <option name="proportions">
               <list>
                 <option value="0.2" />
-                <option value="0.5" />
               </list>
             </option>
           </splitter-proportions>

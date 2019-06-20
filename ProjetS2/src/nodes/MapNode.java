@@ -269,7 +269,7 @@ public class MapNode extends Pane implements Displayable {
      *
      * @return the width of the MapNode
      */
-    public double width() {
+    private double width() {
         return (image == null) ? 0.0 : image.getWidth();
     }
 
@@ -278,14 +278,14 @@ public class MapNode extends Pane implements Displayable {
      *
      * @return the height of the MapNode
      */
-    public double height() {
+    private double height() {
         return (image == null) ? 0.0 : image.getHeight();
     }
 
     public void setBbToAdd(Billboard bbToAdd) {
         this.bbToAdd = bbToAdd;
         setCursor(new ImageCursor(
-                new Image("file:" + getClass().getResource("/raw/billboardCursor.png").getFile())
+                new Image(getClass().getResourceAsStream("/raw/billboardCursor.png"))
         ));
     }
 
