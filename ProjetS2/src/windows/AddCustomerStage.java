@@ -189,7 +189,7 @@ public class AddCustomerStage extends BaseStage {
     /**
      * Set the content of the phone field
      *
-     * @param phone
+     * @param phone the phone number to set
      */
     public void setPhone(String phone) {
         telTxt.setText(phone);
