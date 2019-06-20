@@ -103,7 +103,18 @@ Partie Réservation :
 		-Lorsqu'un panneau apparait de couleur jaune, il est possible de renouveler la location.
 		-Cliquer sur ce panneau puis, dans le menu contextuel qui apparaît à droite, cliquer sur "Réserver".
 		-Valider en cliquant sur "oui".
-		-Le renouvellement se fera alors automatiquement lorsque la location se terminera. 
+		-Le renouvellement se fera alors automatiquement lorsque la location se terminera.
+		
+Pour enregistrer votre travail :
+
+    Méthode 1)
+        
+        -Faites "contrôle + s" dans l'application.
+        -Compléter les champs demandés puis valider en cliquant sur "OK".
+    
+    Méthode 2)
+    
+        -Aller dans "Fichier" puis choisir "Sauvergarder" si le travail à déjà été sauvegardé, sinon utiliser "Enregistrer sous" et compléter les champs demandés puis valider en cliquant sur "OK".
 		 
 				
 
