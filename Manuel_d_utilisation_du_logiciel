@@ -3,7 +3,7 @@ Au lancement de l'application :
 Si il n'y a pas de carte déjà enregistrée :
 
 	1-Sélectionner " Changer de carte " (une nouvelle fenêtre s'ouvre).
-	2-Sélectionner " Ajouter Carte ... " Et choisissez une image pour la carte, dans vos dossiers, à mettre. La carte apparaîtra.
+	2-Sélectionner " Ajouter Carte ... " Et choisissez une image pour la carte, dans vos dossiers, à mettre ( Des cartes sont mises à disposition dans le dossier MAP, à la racine du gitlab du projet ). La carte apparaîtra.
 
 Une fois la carte installée sur l'application :
 
