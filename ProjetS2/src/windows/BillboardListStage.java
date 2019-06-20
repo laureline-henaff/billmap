@@ -37,6 +37,13 @@ public class BillboardListStage extends BaseStage {
     private Button bnModify = new Button(strings.getString("modifyBb"));
     private Button bnGoBack = new Button(strings.getString("back"));
 
+    /**
+     * This is the constructor of this window.
+     * It allows the user to see the window.
+     * There is also all the actions possible to interact with it.
+     *
+     * @param bbl is a list of billboard
+     */
     public BillboardListStage(ArrayList<Billboard> bbl) {
         this.setTitle(strings.getString("billboardList"));
         scene = new Scene(root);
@@ -61,6 +68,9 @@ public class BillboardListStage extends BaseStage {
 
     }
 
+    /**
+     * This method is used to create all elements of this window.
+     */
     private void creerContenu() {
 
         billboardList.setItems(FXCollections.observableArrayList(bbList));
@@ -107,6 +117,9 @@ public class BillboardListStage extends BaseStage {
         AnchorPane.setBottomAnchor(bnBar, 10.0);
     }
 
+    /**
+     * This method close this window to go back to the main one.
+     */
     private void goBack() {
         this.close();
     }
@@ -140,6 +153,9 @@ public class BillboardListStage extends BaseStage {
         return bnGoBack;
     }
 
+    /**
+     * This method remove a existing billboard from the application.
+     */
     private void removeBillboard() {
         MapNode mapN = Main.getMainStage().getMapNode();
         for (Node n : mapN.getChildren()) {
@@ -154,6 +170,10 @@ public class BillboardListStage extends BaseStage {
         griserBoutons();
     }
 
+    /**
+     * This method is used to disable some buttons of the window.
+     * Some buttons have to be disable to prevent the user to do useless action.
+     */
     private void griserBoutons() {
         if ((billboardList.getItems().size() == 0) || (billboardList.getSelectionModel().getSelectedIndex() == -1)) {
             bnRemove.setDisable(true);
@@ -164,6 +184,11 @@ public class BillboardListStage extends BaseStage {
         }
     }
 
+    /**
+     * This method update the list of existing billboard.
+     *
+     * @param bbList is list of billboard.
+     */
     public void updateList(ArrayList<Billboard> bbList) {
         this.bbList = bbList;
         billboardList.setItems(FXCollections.observableArrayList(this.bbList));

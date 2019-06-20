@@ -1,7 +1,6 @@
 package strings;
 
 import java.util.Locale;
-import java.util.ResourceBundle;
 
 /**
  * Simple class to handle the language of the application
