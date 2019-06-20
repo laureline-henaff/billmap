@@ -86,6 +86,9 @@ public class MapNode extends Pane implements Displayable {
         placeBillboards();
     }
 
+    /**
+     * Handle the Clicks on this MapNode.
+     */
     private void handleClicks() {
         setOnMouseClicked(event -> {
             if (bbToAdd != null) {
@@ -173,6 +176,11 @@ public class MapNode extends Pane implements Displayable {
         placeBillboards();
     }
 
+    /**
+     * Remove the Billboard bound to a given BillboardCircle
+     *
+     * @param c the BillboardCircle to remove with its associated Billboard
+     */
     public void removeBillboard(BillboardCircle c) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION, strings.getString("deleteBb?"), ButtonType.YES, ButtonType.NO);
         alert.setTitle(strings.getString("deleteBbTitle"));
@@ -186,6 +194,13 @@ public class MapNode extends Pane implements Displayable {
         }
     }
 
+    /**
+     * Replace the old Billboard with the new one
+     *
+     * @param oldB  the Billboard to replace
+     * @param newB  the Billboard that replaces the old one
+     * @param index the index of the old Billboard
+     */
     public void replaceBillboard(Billboard oldB, Billboard newB, int index) {
         BillboardCircle bon = null;
         for (Node n : getChildren()) {
@@ -202,6 +217,11 @@ public class MapNode extends Pane implements Displayable {
         placeBillboards();
     }
 
+    /**
+     * Apply changes on a customer
+     *
+     * @param c the customer to modify
+     */
     public void applyCustomer(Customer c) {
         map.getCustomers().set(map.getCustomers().indexOf(c), c);
     }

@@ -126,10 +126,14 @@ public class MapChanger extends BaseStage {
         AnchorPane.setRightAnchor(buttonBar, 10.0);
     }
 
+    /**
+     * Initialize the context menu of the ListView. Used to delete a Map.
+     */
     private void initContextMenu() {
         contextMenu = new ContextMenu();
         MenuItem delMap = new MenuItem(strings.getString("delete"));
         delMap.setOnAction(event -> {
+            //Delete the selected map if there is one
             if (mapsList.getSelectionModel().getSelectedIndex() != -1) {
                 File map = new File("maps/" + mapsList.getSelectionModel().getSelectedItem());
                 if (map.delete())
@@ -142,6 +146,9 @@ public class MapChanger extends BaseStage {
         mapsList.setContextMenu(contextMenu);
     }
 
+    /**
+     * Update the list, used after deleting a Map for example.
+     */
     private void update() {
         File mapsDir = new File("maps");
         mapsList.getItems().removeAll(mapsList.getItems());
