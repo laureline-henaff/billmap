@@ -4,9 +4,18 @@ import main.Customer;
 
 import java.util.ArrayList;
 
+/**
+ * Stage to choose a customer for a rental
+ */
 public class ChooseCustomerStage extends CustomerManagementStage {
     private Customer customer;
 
+    /**
+     * Constructor for a ChooseCustomerStage
+     *
+     * @param customers   the list of customers of the Map
+     * @param ownerWindow the Stage that called this
+     */
     public ChooseCustomerStage(ArrayList<Customer> customers, MainStage ownerWindow) {
         super(customers, ownerWindow);
 
@@ -28,7 +37,12 @@ public class ChooseCustomerStage extends CustomerManagementStage {
 
     }
 
-    public Customer chooseClient() {
+    /**
+     * Choose a customer in this list and return it
+     *
+     * @return the chosen customer
+     */
+    public Customer chooseCustomer() {
         this.showAndWait();
 
         return customer;

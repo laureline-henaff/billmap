@@ -80,7 +80,7 @@ public class AddRentalStage extends BaseStage {
         root.getChildren().addAll(labelClient, bnChoisirClient, previewClient, labelNbTranche, tfNbTrancheReserve, labelDescription, tfDescription, imageDescription, bnDescriptionImage, bnBar, errCli, errDescr);
 
         bnChoisirClient.setOnAction(event -> {
-            customer = new ChooseCustomerStage(customers, owner).chooseClient();
+            customer = new ChooseCustomerStage(customers, owner).chooseCustomer();
             handleErrors();
             if (customer != null)
                 previewClient.setText(customer.getName());
@@ -107,6 +107,7 @@ public class AddRentalStage extends BaseStage {
 
         tfDescription.setOnKeyReleased(event -> handleErrors());
 
+        //Set the action of the Validation button
         bnValide.setOnAction(event -> {
 
             Billboard newB = panneau.clone();
@@ -128,9 +129,11 @@ public class AddRentalStage extends BaseStage {
             }
         });
 
+        //Set the color of the error messages
         errCli.setStyle("-fx-text-fill: red");
         errDescr.setStyle("-fx-text-fill: red");
 
+        //Position the elements
         AnchorPane.setLeftAnchor(labelClient, 20.0);
         AnchorPane.setTopAnchor(labelClient, 10.0);
 

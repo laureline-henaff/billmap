@@ -2,6 +2,7 @@ package windows;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -12,7 +13,7 @@ import javafx.scene.input.KeyCombination;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
+import javafx.stage.Screen;
 import main.Map;
 import nodes.BillboardCircle;
 import nodes.BillboardMenu;
@@ -35,7 +36,7 @@ public class MainStage extends BaseStage {
     private final KeyCodeCombination SAVE = new KeyCodeCombination(KeyCode.S, KeyCombination.CONTROL_DOWN);
     private final KeyCodeCombination SAVE_AS = new KeyCodeCombination(KeyCode.S, KeyCombination.SHIFT_DOWN, KeyCombination.CONTROL_DOWN);
 
-    private Button listCli, listPan, searchPan, enrCli, chaMap;
+    private Button listCust, listBb, searchBb, enrCust, changeMap;
 
     /**
      * Constructor to instantiate a main.Main Stage
@@ -46,8 +47,15 @@ public class MainStage extends BaseStage {
         scene = new Scene(root);
         this.setScene(scene);
         this.setMaximized(true);
-        this.setMinHeight(600);
-        this.setMinWidth(1000);
+
+        //Get screen height and width
+        Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+        double screenWidth = screenBounds.getWidth();
+        double screenHeight = screenBounds.getHeight();
+
+        this.setMinHeight(screenHeight);
+        this.setMinWidth(screenWidth);
+        this.setResizable(false);
 
         setMenuBar();
         setActionsMenu();
@@ -144,10 +152,10 @@ public class MainStage extends BaseStage {
      * @param b if we want to disable or not
      */
     private void disableMapButtons(boolean b) {
-        enrCli.setDisable(b);
-        listCli.setDisable(b);
-        listPan.setDisable(b);
-        searchPan.setDisable(b);
+        enrCust.setDisable(b);
+        listCust.setDisable(b);
+        listBb.setDisable(b);
+        searchBb.setDisable(b);
     }
 
     /**
@@ -184,33 +192,33 @@ public class MainStage extends BaseStage {
         actionsMenu = new VBox();
         actionsMenu.setSpacing(20);
         actionsMenu.setPadding(new Insets(20));
-        listCli = new Button(strings.getString("custList"));
-        listCli.setPrefWidth(200);
-        listCli.setOnAction(event -> {
+        listCust = new Button(strings.getString("custList"));
+        listCust.setPrefWidth(200);
+        listCust.setOnAction(event -> {
             CustomerManagementStage customerManagementStage = new CustomerManagementStage(mapNode.getMap().getCustomers(), this);
             customerManagementStage.show();
         });
-        listPan = new Button(strings.getString("bbList"));
-        listPan.setPrefWidth(200);
-        listPan.setOnAction(e -> {
+        listBb = new Button(strings.getString("bbList"));
+        listBb.setPrefWidth(200);
+        listBb.setOnAction(e -> {
             new BillboardListStage(mapNode.getMap().getBillboards()).show();
         });
 
-        searchPan = new Button("Rechercher panneau");
-        searchPan.setDisable(true);
-        searchPan.setPrefWidth(200);
-        enrCli = new Button(strings.getString("addCust"));
-        enrCli.setPrefWidth(200);
-        enrCli.setOnAction(event -> {
+        searchBb = new Button("Rechercher panneau");
+        searchBb.setDisable(true);
+        searchBb.setPrefWidth(200);
+        enrCust = new Button(strings.getString("addCust"));
+        enrCust.setPrefWidth(200);
+        enrCust.setOnAction(event -> {
             new AddCustomerStage().show();
         });
-        chaMap = new Button(strings.getString("changeMap"));
-        chaMap.setPrefWidth(200);
-        chaMap.setOnAction(event -> {
+        changeMap = new Button(strings.getString("changeMap"));
+        changeMap.setPrefWidth(200);
+        changeMap.setOnAction(event -> {
             MapChanger mapChanger = new MapChanger(this);
             mapChanger.show();
         });
-        actionsMenu.getChildren().addAll(listCli, listPan, searchPan, enrCli, chaMap);
+        actionsMenu.getChildren().addAll(listCust, listBb, searchBb, enrCust, changeMap);
         actionsMenu.setStyle("-fx-background-color: white");
         actionsMenu.setAlignment(Pos.TOP_CENTER);
         actionsMenu.setPrefWidth(200);

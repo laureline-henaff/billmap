@@ -122,7 +122,7 @@ public class BillboardCircle extends Circle implements Displayable {
             case -1:
                 descr = descrFree + "\n" + strings.getString("tenant") + " : " + billboard.getLoca().getCustomer() + "\n"
                         + strings.getString("contentDescr") + " : " + billboard.getLoca().getDescriptionContenu()
-                        + "\n" + strings.getString("timeLeft") + " : " + Date.substract(billboard.getDateDebutLoca(), billboard.getDateFinLoca()) + " jours";
+                        + "\n" + strings.getString("timeLeft") + " : " + Date.substract(billboard.getDateDebutLoca(), billboard.getDateFinLoca()).getDays() + " " + strings.getString("days");
                 break;
         }
         Tooltip t = new Tooltip(descr);
@@ -144,7 +144,8 @@ public class BillboardCircle extends Circle implements Displayable {
         MenuItem modify = new MenuItem(strings.getString("modify"));
         modify.setOnAction(event -> {
             new ModifyBillboardStage(billboard).showAndWait();
-            menu.update();
+            if (menu != null)
+                menu.update();
         });
 
         contextMenu.getItems().addAll(modify, delete);

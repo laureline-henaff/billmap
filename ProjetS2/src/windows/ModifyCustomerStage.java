@@ -17,7 +17,7 @@ public class ModifyCustomerStage extends AddCustomerStage {
      * @param index  the index of the Customer in the List where it is stored
      */
     public ModifyCustomerStage(Customer customer, int index) {
-        setTitle("Modifier un customer");
+        setTitle(strings.getString("modifCust"));
 
         setName(customer.getName());
         setAddress(customer.getAdresse());

@@ -53,7 +53,7 @@ public class Strings_fr extends Strings {
         if (key.equals("telErr")) return "Le numéro de téléphone devrait ressembler à : 0137689546";
         if (key.equals("mailErr")) return "L'adresse mail devrait ressembler à : john.doe@mail.com";
         if (key.equals("missDescrErr")) return "Vous devez proposer une description textuelle ou visuelle !";
-        if (key.equals("DescrErr")) return "La descrption doit comprendre entre 50 et 1000 caractères. Actuellement : ";
+        if (key.equals("descrErr")) return "La descrption doit comprendre entre 50 et 1000 caractères. Actuellement : ";
         if (key.equals("chooseCustErr")) return "Vous devez choisir un client !";
 
         //Map
@@ -105,6 +105,7 @@ public class Strings_fr extends Strings {
         if (key.equals("delCustomer?")) return "Voulez-vous vraiment supprimer ce client ?";
         if (key.equals("addCust")) return "Ajouter un client";
         if (key.equals("manageCust")) return "Gérer les clients";
+        if (key.equals("modifCust")) return "modifier un client";
         return null;
     }
 

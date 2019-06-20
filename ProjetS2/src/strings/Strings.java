@@ -53,7 +53,7 @@ public class Strings extends ResourceBundle {
         if (key.equals("telErr")) return "Phone number should look like : 0137689546";
         if (key.equals("mailErr")) return "Mail address should look like : john.doe@mail.com";
         if (key.equals("missDescrErr")) return "You must add a visual or textual description !";
-        if (key.equals("DescrErr")) return "Description must contain between 50 and 1000 characters. Now : ";
+        if (key.equals("descrErr")) return "Description must contain between 50 and 1000 characters. Now : ";
         if (key.equals("chooseCustErr")) return "You must choose a customer !";
         if (key.equals("chooseImg")) return "Choose an image";
 
@@ -63,7 +63,6 @@ public class Strings extends ResourceBundle {
         if (key.equals("newMap")) return "New map";
         if (key.equals("addMap...")) return "Add map...";
         if (key.equals("whatNameMap")) return "How would you like to name this map ?";
-        if (key.equals("changeMap")) return "Change map";
 
         //Billboard
         if (key.equals("deleteBb?")) return "Do you really want to delete this billboard ?";
@@ -107,6 +106,7 @@ public class Strings extends ResourceBundle {
         if (key.equals("delCustomer?")) return "Do you really want to delete this customer ?";
         if (key.equals("addCust")) return "Add a customer";
         if (key.equals("manageCust")) return "Manage customers";
+        if (key.equals("modifCust")) return "modify a customer";
 
         return null;
     }

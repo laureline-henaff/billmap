@@ -91,6 +91,7 @@ public class AddCustomerStage extends BaseStage {
         telError.setStyle("-fx-text-fill: red");
         mailError.setStyle("-fx-text-fill: red");
 
+        //Position the elements
         AnchorPane.setTopAnchor(nameLbl, 10.0);
         AnchorPane.setTopAnchor(nameTxt, 10.0);
         AnchorPane.setTopAnchor(addressLbl, 80.0);

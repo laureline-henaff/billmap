@@ -6,7 +6,6 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
-import javafx.stage.Stage;
 import main.Customer;
 
 import java.util.ArrayList;
@@ -32,7 +31,7 @@ public class CustomerManagementStage extends BaseStage {
      * Constructor for a Customer Management Stage
      *
      * @param customers the list of Clients to display
-     * @param owner   the window that called this
+     * @param owner     the window that called this
      */
     public CustomerManagementStage(ArrayList<Customer> customers, MainStage owner) {
         this.customers = customers;
@@ -54,6 +53,8 @@ public class CustomerManagementStage extends BaseStage {
      */
     private void initTable() {
         clientsTable = new TableView<>();
+
+        //Create the columns and add them to the TableView
         TableColumn<Customer, String> idCol = new TableColumn<>("ID");
         idCol.setCellValueFactory(new PropertyValueFactory<>("id"));
 
@@ -76,6 +77,7 @@ public class CustomerManagementStage extends BaseStage {
 
         clientsTable.setItems(FXCollections.observableArrayList(customers));
 
+        //Enable or disable buttons when selecting or deselecting a customer
         clientsTable.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (clientsTable.getSelectionModel().getSelectedIndex() != -1) {
                 modifyBtn.setDisable(false);
@@ -86,6 +88,7 @@ public class CustomerManagementStage extends BaseStage {
             }
         });
 
+        //Open modify customer stage when double-clicking on a customer
         clientsTable.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
                 if (clientsTable.getSelectionModel().getSelectedIndex() != -1)
