@@ -15,7 +15,7 @@ public class Strings_fr extends Strings {
 
     @Override
     protected Object handleGetObject(String key) {
-        if (key.equals("title")) return "Gestion de Panneaux Publicitaires";
+        if (key.equals("title")) return "billmap";
         if (key.equals("file")) return "Fichier";
         if (key.equals("edit")) return "Edition";
         if (key.equals("delete")) return "Supprimer";

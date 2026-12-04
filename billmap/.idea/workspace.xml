@@ -5,8 +5,8 @@
       <change afterPath="$PROJECT_DIR$/src/windows/ImageExplorer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Maquette/maquette_V2.odg" beforeDir="false" afterPath="$PROJECT_DIR$/../Maquette/maquette_V2.odg" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/ProjetS2/nodes/BillboardCircle.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/ProjetS2/nodes/BillboardCircle.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/ProjetS2/nodes/BillboardMenu.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/ProjetS2/nodes/BillboardMenu.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/billmap/nodes/BillboardCircle.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/billmap/nodes/BillboardCircle.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/billmap/nodes/BillboardMenu.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/billmap/nodes/BillboardMenu.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/Billboard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/Billboard.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/Client.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/Client.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/Location.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/Location.java" afterDir="false" />
@@ -287,56 +287,56 @@
         <subPane>
           <expand>
             <path>
-              <item name="ProjetS2" type="b2602c69:ProjectViewProjectNode" />
-              <item name="ProjetS2" type="462c0819:PsiDirectoryNode" />
+              <item name="billmap" type="b2602c69:ProjectViewProjectNode" />
+              <item name="billmap" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
-              <item name="ProjetS2" type="b2602c69:ProjectViewProjectNode" />
-              <item name="ProjetS2" type="462c0819:PsiDirectoryNode" />
+              <item name="billmap" type="b2602c69:ProjectViewProjectNode" />
+              <item name="billmap" type="462c0819:PsiDirectoryNode" />
               <item name="maps" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
-              <item name="ProjetS2" type="b2602c69:ProjectViewProjectNode" />
-              <item name="ProjetS2" type="462c0819:PsiDirectoryNode" />
+              <item name="billmap" type="b2602c69:ProjectViewProjectNode" />
+              <item name="billmap" type="462c0819:PsiDirectoryNode" />
               <item name="res" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
-              <item name="ProjetS2" type="b2602c69:ProjectViewProjectNode" />
-              <item name="ProjetS2" type="462c0819:PsiDirectoryNode" />
+              <item name="billmap" type="b2602c69:ProjectViewProjectNode" />
+              <item name="billmap" type="462c0819:PsiDirectoryNode" />
               <item name="res" type="462c0819:PsiDirectoryNode" />
               <item name="drawable" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
-              <item name="ProjetS2" type="b2602c69:ProjectViewProjectNode" />
-              <item name="ProjetS2" type="462c0819:PsiDirectoryNode" />
+              <item name="billmap" type="b2602c69:ProjectViewProjectNode" />
+              <item name="billmap" type="462c0819:PsiDirectoryNode" />
               <item name="src" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
-              <item name="ProjetS2" type="b2602c69:ProjectViewProjectNode" />
-              <item name="ProjetS2" type="462c0819:PsiDirectoryNode" />
+              <item name="billmap" type="b2602c69:ProjectViewProjectNode" />
+              <item name="billmap" type="462c0819:PsiDirectoryNode" />
               <item name="src" type="462c0819:PsiDirectoryNode" />
               <item name="main" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
-              <item name="ProjetS2" type="b2602c69:ProjectViewProjectNode" />
-              <item name="ProjetS2" type="462c0819:PsiDirectoryNode" />
+              <item name="billmap" type="b2602c69:ProjectViewProjectNode" />
+              <item name="billmap" type="462c0819:PsiDirectoryNode" />
               <item name="src" type="462c0819:PsiDirectoryNode" />
               <item name="nodes" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
-              <item name="ProjetS2" type="b2602c69:ProjectViewProjectNode" />
-              <item name="ProjetS2" type="462c0819:PsiDirectoryNode" />
+              <item name="billmap" type="b2602c69:ProjectViewProjectNode" />
+              <item name="billmap" type="462c0819:PsiDirectoryNode" />
               <item name="src" type="462c0819:PsiDirectoryNode" />
               <item name="strings" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
-              <item name="ProjetS2" type="b2602c69:ProjectViewProjectNode" />
-              <item name="ProjetS2" type="462c0819:PsiDirectoryNode" />
+              <item name="billmap" type="b2602c69:ProjectViewProjectNode" />
+              <item name="billmap" type="462c0819:PsiDirectoryNode" />
               <item name="src" type="462c0819:PsiDirectoryNode" />
               <item name="windows" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
-              <item name="ProjetS2" type="b2602c69:ProjectViewProjectNode" />
+              <item name="billmap" type="b2602c69:ProjectViewProjectNode" />
               <item name="External Libraries" type="cb654da1:ExternalLibrariesNode" />
             </path>
           </expand>
@@ -400,7 +400,7 @@
     </configuration>
     <configuration name="Main" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="main.Main" />
-      <module name="ProjetS2" />
+      <module name="billmap" />
       <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
       <extension name="coverage">
         <pattern>
@@ -649,7 +649,7 @@
     <option name="FILTER_TARGETS" value="false" />
   </component>
   <component name="editorHistoryManager">
-    <entry file="file://$PROJECT_DIR$/ProjetS2.userlibraries">
+    <entry file="file://$PROJECT_DIR$/billmap.userlibraries">
       <provider selected="true" editor-type-id="text-editor" />
     </entry>
     <entry file="file://$PROJECT_DIR$/res/drawable/mapEx.png" />
@@ -1123,7 +1123,7 @@
       </state>
       <state key="ModuleStructureConfigurable.UI">
         <settings>
-          <last-edited>ProjetS2</last-edited>
+          <last-edited>billmap</last-edited>
           <splitter-proportions>
             <option name="proportions">
               <list>

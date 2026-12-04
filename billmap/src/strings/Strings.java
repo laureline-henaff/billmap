@@ -15,7 +15,7 @@ public class Strings extends ResourceBundle {
 
     @Override
     protected Object handleGetObject(String key) {
-        if (key.equals("title")) return "Billboards Management";
+        if (key.equals("title")) return "billmap";
         if (key.equals("file")) return "File";
         if (key.equals("edit")) return "Edit";
         if (key.equals("delete")) return "Delete";
