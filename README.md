@@ -1,8 +1,8 @@
-# affimap
+# billmap
 
 **Les panneaux publicitaires d'une ville, sur une seule carte.**
 
-affimap est une application de bureau JavaFX qui sert à gérer le parc de panneaux publicitaires d'une ville : on place les panneaux sur une carte, on gère les clients et on suit les locations. Elle s'adresse aux mairies, aux collectivités (agglomérations, départements, régions) et aux publicistes.
+billmap est une application de bureau JavaFX qui sert à gérer le parc de panneaux publicitaires d'une ville : on place les panneaux sur une carte, on gère les clients et on suit les locations. Elle s'adresse aux mairies, aux collectivités (agglomérations, départements, régions) et aux publicistes.
 
 ## Objectifs
 
@@ -31,17 +31,17 @@ affimap est une application de bureau JavaFX qui sert à gérer le parc de panne
 
 | Dossier | Contenu |
 | --- | --- |
-| `ProjetS2/src/main` | Modèle : `Billboard`, `Client`, `Location`, `Map`, `Date`, point d'entrée `Main` |
-| `ProjetS2/src/windows` | Fenêtres de l'application (fenêtre principale, gestion des clients, liste des panneaux, StreetView…) |
-| `ProjetS2/src/nodes` | Composants graphiques de la carte et des panneaux |
-| `ProjetS2/src/strings` | Textes de l'interface (français et anglais) |
+| `billmap/src/main` | Modèle : `Billboard`, `Client`, `Location`, `Map`, `Date`, point d'entrée `Main` |
+| `billmap/src/windows` | Fenêtres de l'application (fenêtre principale, gestion des clients, liste des panneaux, StreetView…) |
+| `billmap/src/nodes` | Composants graphiques de la carte et des panneaux |
+| `billmap/src/strings` | Textes de l'interface (français et anglais) |
 | `MAP/` | Exemples de cartes |
 | `Diagrammes/`, `diagramme cas d'utilisation/` | Bête à cornes, WBS, OBS, PERT, GANTT, cas d'utilisation |
 | `Documents textes/`, `Maquette/` | Fiche de définition, besoins, matrice RACI, maquettes |
 
 ## Lancer l'application
 
-1. Ouvrir le dossier `ProjetS2` dans IntelliJ IDEA (ou Eclipse).
+1. Ouvrir le dossier `billmap` dans IntelliJ IDEA (ou Eclipse).
 2. Utiliser un JDK 8 qui inclut JavaFX (Oracle JDK 8, par exemple).
 3. Exécuter la classe `main.Main`.
 
