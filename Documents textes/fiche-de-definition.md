@@ -131,18 +131,18 @@ Le diagramme des responsabilités nous a permis de répartir entre les membres d
 
 ## 6. Matrice RACI
 
-R : réalise, A : approuve, C : consulté, I : informé.
+R : réalise, A : approuve, C : consulté, I : informé. Chaque sous-lot a un seul responsable « A ».
 
 | Lot | Sous-lot | Louis | Yanis | Valentin | Laureline | Robin |
 |---|---|:-:|:-:|:-:|:-:|:-:|
-| Lot 1 | A : Ajouter des panneaux | R | A | I | I | A |
+| Lot 1 | A : Ajouter des panneaux | R | A | I | I | C |
 | | B : Gérer un panneau existant | R | A | I | I | |
-| Lot 2 | C : Afficher la facture correspondant à la location | C | C | R, A | | A |
+| Lot 2 | C : Afficher la facture correspondant à la location | C | C | R, A | | C |
 | | D : Utilisation de la location | A | R | I | I | |
 | | E : Consulter la liste des panneaux loués | C | C | C | R, A | |
-| Lot 3 | F : Gestion d'un client | | C | I | | R |
+| Lot 3 | F : Gestion d'un client | | C | I | | R, A |
 | | G : Gestion des réservations | | I | R, A | I | C |
-| Lot 4 | H : Informations au survol | A | C | | R, A | A |
+| Lot 4 | H : Informations au survol | C | C | | R, A | C |
 | | I : Informations complémentaires après un clic | A | R | | C | |
 
 ## 7. Diagramme de PERT
