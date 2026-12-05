@@ -1,0 +1,560 @@
+/*
+ * billmap stylesheet.
+ * Palette : fond #F4F5F7, texte #14171F, texte secondaire #5B6473, bordures #E3E6EB,
+ * disponible #1D4ED8 (bleu), bientôt libre #F5B83D (ambre), loué #3A4250 (ardoise).
+ */
+
+.root {
+    -fx-font-size: 13px;
+    -fx-background-color: #F4F5F7;
+    -fx-focus-color: #1D4ED8;
+    -fx-faint-focus-color: rgba(29, 78, 216, 0.15);
+}
+
+.label {
+    -fx-text-fill: #14171F;
+}
+
+.muted {
+    -fx-text-fill: #5B6473;
+}
+
+/* ---------- Boutons ---------- */
+
+.button, .toggle-button {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #E3E6EB;
+    -fx-border-radius: 10;
+    -fx-padding: 0 16 0 16;
+    -fx-min-height: 40;
+    -fx-text-fill: #14171F;
+    -fx-cursor: hand;
+}
+
+.button:hover, .toggle-button:hover {
+    -fx-background-color: #F4F5F7;
+}
+
+.button:pressed {
+    -fx-background-color: #E9ECF0;
+}
+
+.button.primary {
+    -fx-background-color: #14171F;
+    -fx-border-color: transparent;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.button.primary:hover {
+    -fx-background-color: #2A303B;
+}
+
+.button.accent {
+    -fx-background-color: #1D4ED8;
+    -fx-border-color: transparent;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-min-height: 44;
+}
+
+.button.accent:hover {
+    -fx-background-color: #1E40AF;
+}
+
+.button.danger {
+    -fx-text-fill: #B42318;
+    -fx-border-color: #F1C7C7;
+    -fx-min-height: 44;
+}
+
+.button.secondary {
+    -fx-min-height: 44;
+}
+
+/* ---------- Champs, listes, tableaux (toutes les fenêtres) ---------- */
+
+.text-field {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #E3E6EB;
+    -fx-border-radius: 10;
+    -fx-padding: 8 12 8 12;
+}
+
+.text-field:focused {
+    -fx-border-color: #1D4ED8;
+}
+
+.list-view, .table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-border-color: #E3E6EB;
+    -fx-border-radius: 12;
+    -fx-padding: 4;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #FFFFFF;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #E3E6EB transparent;
+    -fx-size: 36;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #5B6473;
+    -fx-font-weight: bold;
+}
+
+.list-cell:selected, .table-row-cell:selected {
+    -fx-background-color: #EEF2FF;
+}
+
+.list-cell:selected .text, .table-row-cell:selected .text {
+    -fx-fill: #1D4ED8;
+}
+
+.context-menu {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #E3E6EB;
+    -fx-border-radius: 10;
+    -fx-padding: 6;
+}
+
+.context-menu .menu-item {
+    -fx-background-radius: 6;
+    -fx-padding: 8 12 8 12;
+}
+
+.context-menu .menu-item:focused {
+    -fx-background-color: #EEF2FF;
+}
+
+.context-menu .menu-item:focused .label {
+    -fx-text-fill: #1D4ED8;
+}
+
+/* ---------- Barre du haut ---------- */
+
+.header {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #E3E6EB transparent;
+    -fx-padding: 12 24 12 24;
+    -fx-spacing: 16;
+    -fx-alignment: center-left;
+}
+
+.logo-box {
+    -fx-background-color: #14171F;
+    -fx-background-radius: 10;
+    -fx-min-width: 34;
+    -fx-min-height: 34;
+    -fx-max-width: 34;
+    -fx-max-height: 34;
+}
+
+.logo-icon {
+    -fx-stroke: #FFFFFF;
+    -fx-stroke-width: 2.2;
+    -fx-fill: transparent;
+}
+
+.logo-text {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.map-picker .label {
+    -fx-text-fill: #14171F;
+}
+
+.search-box {
+    -fx-background-color: #F4F5F7;
+    -fx-background-radius: 10;
+    -fx-padding: 0 0 0 14;
+    -fx-alignment: center-left;
+    -fx-spacing: 4;
+    -fx-min-height: 40;
+}
+
+.search-box .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* ---------- Icônes ---------- */
+
+.icon {
+    -fx-stroke: #3A4250;
+    -fx-stroke-width: 2;
+    -fx-fill: transparent;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.icon.muted-icon {
+    -fx-stroke: #5B6473;
+}
+
+/* ---------- Menu de gauche ---------- */
+
+.sidebar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent #E3E6EB transparent transparent;
+    -fx-padding: 20 14 20 14;
+    -fx-spacing: 4;
+    -fx-pref-width: 220;
+}
+
+.nav-item {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-alignment: center-left;
+    -fx-min-height: 44;
+    -fx-padding: 0 12 0 12;
+}
+
+.nav-item .label {
+    -fx-text-fill: #3A4250;
+    -fx-font-size: 14px;
+}
+
+.nav-item:hover {
+    -fx-background-color: #F4F5F7;
+}
+
+.nav-item.active {
+    -fx-background-color: #EEF2FF;
+}
+
+.nav-item.active .label {
+    -fx-text-fill: #1D4ED8;
+    -fx-font-weight: bold;
+}
+
+.nav-item.active .icon {
+    -fx-stroke: #1D4ED8;
+}
+
+.nav-item .nav-count {
+    -fx-text-fill: #5B6473;
+    -fx-font-size: 12px;
+    -fx-font-weight: normal;
+}
+
+.section-label {
+    -fx-text-fill: #5B6473;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.sidebar-footer {
+    -fx-border-color: #E3E6EB transparent transparent transparent;
+    -fx-padding: 14 0 0 0;
+    -fx-spacing: 2;
+}
+
+.link-item {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-alignment: center-left;
+    -fx-min-height: 36;
+    -fx-padding: 0 12 0 12;
+    -fx-text-fill: #3A4250;
+}
+
+.link-item:hover {
+    -fx-background-color: #F4F5F7;
+}
+
+/* ---------- Carte ---------- */
+
+.map-area {
+    -fx-padding: 20;
+}
+
+.map-frame {
+    -fx-background-color: #ECEFF3;
+    -fx-background-radius: 16;
+    -fx-border-color: #E3E6EB;
+    -fx-border-radius: 16;
+}
+
+.floating-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-padding: 6;
+    -fx-spacing: 6;
+    -fx-effect: dropshadow(gaussian, rgba(20, 23, 31, 0.14), 16, 0, 0, 4);
+}
+
+.chip {
+    -fx-background-color: #F4F5F7;
+    -fx-border-color: #C9CED6;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-min-height: 36;
+    -fx-padding: 0 12 0 12;
+}
+
+.chip:selected {
+    -fx-background-color: #F4F5F7;
+}
+
+.chip:hover {
+    -fx-background-color: #E9ECF0;
+}
+
+.chip.off {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E3E6EB;
+    -fx-opacity: 0.55;
+}
+
+.chip-count {
+    -fx-text-fill: #5B6473;
+}
+
+.zoom-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(20, 23, 31, 0.14), 16, 0, 0, 4);
+}
+
+.zoom-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-min-width: 44;
+    -fx-min-height: 44;
+    -fx-max-width: 44;
+    -fx-max-height: 44;
+    -fx-padding: 0;
+    -fx-font-size: 20px;
+}
+
+.zoom-separator {
+    -fx-background-color: #E3E6EB;
+    -fx-min-height: 1;
+    -fx-max-height: 1;
+}
+
+.label.hint {
+    -fx-background-color: rgba(20, 23, 31, 0.82);
+    -fx-background-radius: 10;
+    -fx-padding: 8 12 8 12;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+}
+
+.empty-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Pastilles des panneaux ---------- */
+
+.pin {
+    -fx-cursor: hand;
+}
+
+.pin-circle {
+    -fx-stroke: #FFFFFF;
+    -fx-stroke-width: 3;
+    -fx-effect: dropshadow(gaussian, rgba(20, 23, 31, 0.30), 6, 0, 0, 2);
+}
+
+.pin-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.pin-dispo .pin-circle {
+    -fx-fill: #1D4ED8;
+}
+
+.pin-bientot .pin-circle {
+    -fx-fill: #F5B83D;
+}
+
+.pin-bientot .pin-label {
+    -fx-text-fill: #14171F;
+}
+
+.pin-loue .pin-circle {
+    -fx-fill: #3A4250;
+}
+
+.pin.selected .pin-circle {
+    -fx-effect: dropshadow(gaussian, rgba(29, 78, 216, 0.60), 14, 0.45, 0, 0);
+}
+
+/* ---------- Fiche du panneau ---------- */
+
+.detail-panel {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent transparent #E3E6EB;
+    -fx-padding: 24;
+    -fx-spacing: 18;
+}
+
+.overline {
+    -fx-text-fill: #5B6473;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.detail-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.badge {
+    -fx-background-radius: 999;
+    -fx-padding: 4 10 4 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.badge-dispo {
+    -fx-background-color: #E0E9FF;
+    -fx-text-fill: #1E3A8A;
+}
+
+.badge-bientot {
+    -fx-background-color: #FDF0D2;
+    -fx-text-fill: #7A4A00;
+}
+
+.badge-loue {
+    -fx-background-color: #E6E8EC;
+    -fx-text-fill: #2A303B;
+}
+
+.photo-placeholder {
+    -fx-background-color: #F4F5F7;
+    -fx-background-radius: 12;
+    -fx-border-color: #C9CED6;
+    -fx-border-style: segments(6, 4);
+    -fx-border-radius: 12;
+    -fx-min-height: 140;
+    -fx-spacing: 6;
+    -fx-alignment: center;
+}
+
+.stat-card {
+    -fx-background-color: #F4F5F7;
+    -fx-background-radius: 12;
+    -fx-padding: 12;
+    -fx-spacing: 4;
+}
+
+.stat-label {
+    -fx-text-fill: #5B6473;
+    -fx-font-size: 12px;
+}
+
+.stat-value {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.info-box {
+    -fx-border-color: #E3E6EB;
+    -fx-border-radius: 12;
+    -fx-padding: 14;
+    -fx-spacing: 10;
+}
+
+.info-value {
+    -fx-font-weight: bold;
+}
+
+/* ---------- Fenêtres secondaires ---------- */
+
+.dialog {
+    -fx-background-color: #FFFFFF;
+}
+
+.dialog-header {
+    -fx-padding: 24 24 8 24;
+    -fx-spacing: 4;
+}
+
+.dialog-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.dialog-content {
+    -fx-padding: 16 24 24 24;
+}
+
+.dialog-footer {
+    -fx-background-color: #F9FAFB;
+    -fx-border-color: #E3E6EB transparent transparent transparent;
+    -fx-padding: 14 24 14 24;
+    -fx-spacing: 8;
+    -fx-alignment: center-right;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.field-error {
+    -fx-text-fill: #B42318;
+    -fx-font-size: 12px;
+}
+
+.button:disabled, .button.danger:disabled {
+    -fx-opacity: 0.45;
+}
+
+.table-view .placeholder .label, .list-view .placeholder .label {
+    -fx-text-fill: #5B6473;
+}
+
+.table-row-cell, .table-row-cell:odd {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #EEF0F3 transparent;
+    -fx-cell-size: 40;
+}
+
+.table-row-cell:empty {
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: #F4F5F7;
+}
+
+.table-cell {
+    -fx-border-color: transparent;
+    -fx-padding: 0 12 0 12;
+    -fx-alignment: center-left;
+}
+
+.table-view .column-header .label {
+    -fx-alignment: center-left;
+    -fx-padding: 0 11 0 11;
+}
+
+.list-cell, .list-cell:odd {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 10 12 10 12;
+}
+
+.list-cell:filled:hover {
+    -fx-background-color: #F4F5F7;
+}
+
+.list-cell:filled:selected, .table-row-cell:filled:selected {
+    -fx-background-color: #EEF2FF;
+}

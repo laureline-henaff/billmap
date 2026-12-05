@@ -1,89 +1,120 @@
 package nodes;
 
-import javafx.scene.Cursor;
 import javafx.scene.control.ContextMenu;
+import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
 import javafx.scene.input.MouseButton;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.paint.Color;
+import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Circle;
 import main.Billboard;
+import main.Displayable;
+import main.Main;
 
 /**
- * Class to display a billboard on a map
+ * Class to display a billboard on a map, as a pin numbered with the billboard's reference
  *
  * @author Yanis Buis
  */
-public class BillboardCircle extends Circle {
-    private Billboard billboard;
-    private final Color PAS_OK = Color.RED;
-    private final Color BIENTOT_OK = Color.YELLOW;
-    private final Color OK = Color.GREEN;
-    private BillboardMenu menu;
-    private ContextMenu contextMenu;
+public class BillboardCircle extends StackPane implements Displayable {
+    private static final double SIZE = 44; // Clickable area
+    private static final double RADIUS = 14;
+    private static final double SELECTED_RADIUS = 17;
 
+    private Billboard billboard;
+    private Circle circle;
+    private ContextMenu contextMenu;
 
     public BillboardCircle(Billboard billboard) {
         this.billboard = billboard;
 
-        //Set color in function of the availability of the billboard
-        switch (billboard.getDisponible()) {
-            case 1:
-                this.setFill(OK);
-                break;
-            case 0:
-                this.setFill(BIENTOT_OK);
-                break;
-            case -1:
-                this.setFill(PAS_OK);
-                break;
-        }
+        circle = new Circle(RADIUS);
+        circle.getStyleClass().add("pin-circle");
+        Label ref = new Label(String.valueOf(billboard.getReferencePanneau()));
+        ref.getStyleClass().add("pin-label");
+        ref.setMouseTransparent(true);
+        getChildren().addAll(circle, ref);
 
-        setCenterX(billboard.getPosX());
-        setCenterY(billboard.getPosY());
+        //Set the color in function of the availability of the billboard
+        getStyleClass().addAll("pin", "pin-" + getStatus());
 
-        this.setRadius(20);
-        this.setCursor(Cursor.HAND);
+        setPrefSize(SIZE, SIZE);
+        setMaxSize(SIZE, SIZE);
+        setPickOnBounds(false);
+
+        //posX and posY are the center of the pin
+        setLayoutX(billboard.getPosX() - SIZE / 2);
+        setLayoutY(billboard.getPosY() - SIZE / 2);
+
         initContextMenu();
         handleClicks();
+    }
+
+    /**
+     * @return "dispo" (available), "bientot" (almost available) or "loue" (not available)
+     */
+    public String getStatus() {
+        return statusOf(billboard);
+    }
+
+    /**
+     * @return the status of a billboard: "dispo", "bientot" or "loue"
+     */
+    public static String statusOf(Billboard billboard) {
+        switch (billboard.getDisponible()) {
+            case 1:
+                return "dispo";
+            case 0:
+                return "bientot";
+            default:
+                return "loue";
+        }
+    }
+
+    /**
+     * Update the color of the pin after the rental of its billboard changed
+     */
+    public void updateStatus() {
+        getStyleClass().removeAll("pin-dispo", "pin-bientot", "pin-loue");
+        getStyleClass().add("pin-" + getStatus());
     }
 
     public Billboard getBillboard() {
         return billboard;
     }
 
+    /**
+     * Highlight the pin when its billboard is shown in the details panel
+     */
+    public void setSelected(boolean selected) {
+        getStyleClass().remove("selected");
+        if (selected)
+            getStyleClass().add("selected");
+        circle.setRadius(selected ? SELECTED_RADIUS : RADIUS);
+        if (selected)
+            toFront();
+    }
+
     private void handleClicks() {
         this.setOnMouseClicked(mouseEvent -> {
-            AnchorPane root = (AnchorPane) getScene().getRoot();
-            if (mouseEvent.getButton() == MouseButton.PRIMARY) {
-                //If the menu is displayed
-                if (root.getChildren().contains(menu)) {
-                    menu.playHideAnim();
-                } else { //If there is no menu displayed
-                    menu = new BillboardMenu(billboard);
-                    root.getChildren().add(menu);
-                    AnchorPane.setBottomAnchor(menu, 0.0);
-                    AnchorPane.setTopAnchor(menu, 25.0);
-                    menu.layoutXProperty().set(getScene().getWidth());
-                    menu.playShowAnim();
-                }
+            if (mouseEvent.getButton() == MouseButton.PRIMARY && mouseEvent.isStillSincePress()) {
+                if (Main.getMainStage() != null)
+                    Main.getMainStage().selectBillboard(this);
             }
+            mouseEvent.consume();
         });
     }
 
     private void initContextMenu() {
         contextMenu = new ContextMenu();
-        MenuItem delete = new MenuItem("Supprimer le panneau");
+        MenuItem delete = new MenuItem(strings.getString("deleteBillboard"));
         delete.setOnAction(event -> {
-            MapNode parent = (MapNode) this.getParent();
-            parent.getChildren().remove(this);
-            parent.getMap().getBillboards().remove(billboard);
+            if (getParent() instanceof MapNode)
+                ((MapNode) getParent()).removeBillboard(this);
         });
         contextMenu.getItems().addAll(delete);
-        setOnContextMenuRequested(event -> contextMenu.show(this, event.getSceneX(), event.getSceneY()));
-    }
-
-    public BillboardMenu getMenu() {
-        return menu;
+        setOnContextMenuRequested(event -> {
+            contextMenu.show(this, event.getScreenX(), event.getScreenY());
+            event.consume();
+        });
     }
 }

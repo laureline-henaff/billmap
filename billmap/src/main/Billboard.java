@@ -1,6 +1,7 @@
 package main;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 /**
  * Class which allows billboard creation, update and to rent one of them.
@@ -9,6 +10,11 @@ import java.io.Serializable;
  */
 
 public class Billboard implements Serializable {
+    //Same value as before the rental changes, so that the maps saved earlier can still be opened
+    private static final long serialVersionUID = 7392349613553314190L;
+
+    //A rental ending in this number of days or less makes the billboard "almost available"
+    public static final int SOON_DAYS = 7;
 
     private static int referencePanneauAuto = 0;
 
@@ -33,28 +39,94 @@ public class Billboard implements Serializable {
         this.loca = null;
     }
 
+    /**
+     * End the rental if its last day is past
+     */
     public void finLoue() {
-        Date dateToday = new Date();
-        if (dateToday == this.loca.getDateFin()) {
-            this.client = null;
-            this.loca = null;
-            this.disponible = 1;
+        if (this.loca != null && this.loca.getDateFin() != null && this.loca.getDateFin().daysFromToday() <= 0) {
+            annulerLocation();
             System.out.println("La location est terminée.");
         } else {
-            System.out.println("La location n'est pas terminée"); // TODO: error message.
+            System.out.println("La location n'est pas terminée");
         }
     }
 
     public void loue(int nbTrancheReserve, String contenu, Client cli) {
+        loue(cli, nbTrancheReserve, LocalDate.now(), contenu);
+    }
+
+    /**
+     * Rent this billboard
+     *
+     * @param cli              the client who rents the billboard
+     * @param nbTrancheReserve the number of minimum durations rented
+     * @param debut            the first day of the rental
+     * @param contenu          what will be displayed on the billboard
+     * @return true if the billboard has been rented
+     */
+    public boolean loue(Client cli, int nbTrancheReserve, LocalDate debut, String contenu) {
         if (this.client != null) {
-            System.out.println("Le panneau est déjà loué !"); // TODO: error message.
+            System.out.println("Le panneau est déjà loué !");
+            return false;
         } else if (cli == null) {
-            System.out.println("Le client qui veut louer le panneau n'est pas valide !"); // TODO: error message.
-        } else {
-            Location loc = new Location(this.client, this, nbTrancheReserve, this.tarif, contenu);
-            this.loca = loc;
-            setClient(cli);
+            System.out.println("Le client qui veut louer le panneau n'est pas valide !");
+            return false;
+        }
+        setLocation(cli, nbTrancheReserve, debut, contenu);
+        return true;
+    }
+
+    /**
+     * Change the client, the dates or the content of the current rental
+     */
+    public void modifierLocation(Client cli, int nbTrancheReserve, LocalDate debut, String contenu) {
+        if (this.loca != null && cli != null)
+            setLocation(cli, nbTrancheReserve, debut, contenu);
+    }
+
+    /**
+     * Extend the current rental
+     *
+     * @param nbTranches the number of minimum durations to add
+     */
+    public void renouveler(int nbTranches) {
+        if (this.loca != null && this.loca.getDateFin() != null) {
+            this.loca.prolonger(nbTranches, this.tarif);
+            updateDisponibilite();
+        }
+    }
+
+    /**
+     * Cancel the current rental: the billboard becomes available
+     */
+    public void annulerLocation() {
+        this.client = null;
+        this.loca = null;
+        this.disponible = 1;
+    }
+
+    private void setLocation(Client cli, int nbTrancheReserve, LocalDate debut, String contenu) {
+        this.loca = new Location(cli, this, nbTrancheReserve, this.tarif, contenu, debut);
+        setClient(cli);
+        updateDisponibilite();
+    }
+
+    /**
+     * Update the availability from the dates of the rental. A finished rental is removed.
+     */
+    public void updateDisponibilite() {
+        if (this.loca == null) {
+            this.disponible = 1;
+        } else if (this.loca.getDateFin() == null) {
             this.disponible = -1;
+        } else {
+            long daysLeft = this.loca.getDateFin().daysFromToday();
+            if (daysLeft <= 0)
+                annulerLocation();
+            else if (daysLeft <= SOON_DAYS)
+                this.disponible = 0;
+            else
+                this.disponible = -1;
         }
     }
 

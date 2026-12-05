@@ -1,6 +1,6 @@
 package nodes;
 
-import javafx.geometry.Rectangle2D;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ContextMenu;
@@ -9,23 +9,30 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.stage.Modality;
-import javafx.stage.Screen;
 import main.Billboard;
+import main.Displayable;
 import main.Map;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
-public class MapNode extends Pane {
-    private double startPosX, startPosY, offsetX, offsetY = 0;
+/**
+ * Displays the image of a map and the billboards placed on it.
+ * Moving and zooming the map is handled by {@link MapViewport}.
+ */
+public class MapNode extends Pane implements Displayable {
     private Image image;
     private ImageView imageView;
-    private double screenWidth, screenHeight;
     private Map map;
     private ContextMenu contextMenu;
+    private double menuX, menuY;
+    private double pinScale = 1;
+    private Runnable onChange;
 
     /**
      * Construct a map with a background image. To use when creating a new map, not when loading one
@@ -50,7 +57,7 @@ public class MapNode extends Pane {
 
             Optional<ButtonType> result = alert.showAndWait();
             if (result.isPresent()) {
-                if (result.get() == delete)
+                if (result.get() == delete && map.getFile() != null)
                     map.getFile().delete();
 
             }
@@ -59,91 +66,101 @@ public class MapNode extends Pane {
         imageView = new ImageView(image);
         this.getChildren().add(imageView);
 
-        //Get screen height and width
-        Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
-        screenWidth = screenBounds.getWidth();
-        screenHeight = screenBounds.getHeight();
-
-        //Set map container width and height
-        this.setWidth(width());
-        this.setHeight(height());
         initContextMenu();
-        handleDrag();
         placeBillboards();
-    }
-
-    /**
-     * Method to handle the dragging of the map and specify the borders
-     */
-    private void handleDrag() {
-        this.setOnMousePressed(mouseEvent -> {
-            startPosX = mouseEvent.getSceneX();
-            startPosY = mouseEvent.getSceneY();
-            mouseEvent.consume();
-        });
-
-        this.setOnMouseDragged(mouseEvent -> {
-            offsetX = mouseEvent.getSceneX() - startPosX;
-            offsetY = mouseEvent.getSceneY() - startPosY;
-
-            this.setLayoutX(offsetX + this.getLayoutX());
-            this.setLayoutY(offsetY + this.getLayoutY());
-
-            startPosX = mouseEvent.getSceneX();
-            startPosY = mouseEvent.getSceneY();
-
-            //Verify if the image is going out of the pane. If so, put it back in
-            if (this.getLayoutX() <= 0 && this.getLayoutX() + width() <= screenWidth) {
-                this.setLayoutX(screenWidth - width());
-            } else if (this.getLayoutX() + width() >= screenWidth && this.getLayoutX() >= 150) {
-                this.setLayoutX(150);
-            }
-
-            if (this.getLayoutY() <= 0 && this.getLayoutY() + height() <= screenHeight) {
-                this.setLayoutY(screenHeight - height());
-            } else if (this.getLayoutY() + height() >= screenHeight && this.getLayoutY() >= 11) {
-                this.setLayoutY(11.0);
-            }
-
-            mouseEvent.consume();
-        });
     }
 
     private void placeBillboards() {
         for (Billboard b : map.getBillboards()) {
-            BillboardCircle circle = new BillboardCircle(b);
-            this.getChildren().add(circle);
+            //Rentals may have started or ended since the map was saved
+            b.updateDisponibilite();
+            addCircle(b);
         }
     }
 
-    public void addBillboard(Billboard b, double posX, double posY) {
+    private BillboardCircle addCircle(Billboard b) {
+        BillboardCircle circle = new BillboardCircle(b);
+        circle.setScaleX(pinScale);
+        circle.setScaleY(pinScale);
+        this.getChildren().add(circle);
+        return circle;
+    }
+
+    public BillboardCircle addBillboard(Billboard b, double posX, double posY) {
         b.setPosX(posX);
         b.setPosY(posY);
         map.getBillboards().add(b);
-        placeBillboards();
+        BillboardCircle circle = addCircle(b);
+        fireChange();
+        return circle;
+    }
+
+    public void removeBillboard(BillboardCircle circle) {
+        getChildren().remove(circle);
+        map.getBillboards().remove(circle.getBillboard());
+        fireChange();
+    }
+
+    /**
+     * @return the pins of all the billboards of this map
+     */
+    public List<BillboardCircle> getBillboardCircles() {
+        List<BillboardCircle> circles = new ArrayList<>();
+        for (Node n : getChildren()) {
+            if (n instanceof BillboardCircle)
+                circles.add((BillboardCircle) n);
+        }
+        return circles;
+    }
+
+    /**
+     * @return the pin of a billboard, or null if it is not on this map
+     */
+    public BillboardCircle getCircle(Billboard billboard) {
+        for (BillboardCircle circle : getBillboardCircles()) {
+            if (circle.getBillboard() == billboard)
+                return circle;
+        }
+        return null;
+    }
+
+    /**
+     * Set the scale of the pins, so that they keep the same size on screen when the map is zoomed
+     */
+    void setPinScale(double pinScale) {
+        this.pinScale = pinScale;
+        for (BillboardCircle circle : getBillboardCircles()) {
+            circle.setScaleX(pinScale);
+            circle.setScaleY(pinScale);
+        }
+    }
+
+    /**
+     * @param onChange called when a billboard is added or removed
+     */
+    public void setOnChange(Runnable onChange) {
+        this.onChange = onChange;
+    }
+
+    private void fireChange() {
+        if (onChange != null)
+            onChange.run();
     }
 
     private void initContextMenu() {
         contextMenu = new ContextMenu();
-        MenuItem addBillboard = new MenuItem("Ajouter Panneau");
+        MenuItem addBillboard = new MenuItem(strings.getString("addBillboardHere"));
         addBillboard.setOnAction(event -> {
-            //Handle Billboard positioning when the map has been moved
-            double layoutX = getLayoutX();
-            double layoutY = getLayoutY();
-            if (layoutX < 150)
-                layoutX = -layoutX;
-            else
-                layoutX = -contextMenu.getWidth();
-
-            if (layoutY < 11)
-                layoutY = -layoutY;
-
-            //Place the new billboard
-            addBillboard(new Billboard(55, "lannion", 78), contextMenu.getX() + layoutX, contextMenu.getY() + layoutY);
+            //Place the new billboard where the user right-clicked
+            addBillboard(new Billboard(55, "lannion", 78), menuX, menuY);
         });
         contextMenu.getItems().addAll(addBillboard);
         this.setOnContextMenuRequested(event -> {
+            //Coordinates in the map, whatever the zoom and the position of the map
+            menuX = event.getX();
+            menuY = event.getY();
             contextMenu.show(this, event.getScreenX(), event.getScreenY());
+            event.consume();
         });
     }
 

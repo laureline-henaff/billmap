@@ -2,14 +2,15 @@ package windows;
 
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonBar;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
-import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import main.Displayable;
 import main.Map;
 import nodes.MapNode;
+import nodes.Ui;
 
 import java.io.File;
 
@@ -20,9 +21,10 @@ import java.io.File;
  */
 public class MapChanger extends Stage implements Displayable {
     //Nodes
-    private AnchorPane root;
+    private BorderPane root;
     private Scene scene;
     private ListView<String> mapsList;
+    private Button addMap, change, cancel;
     private MainStage ownerWindow;
     private MapNode firstMap;
     private MapNode newMap;
@@ -44,16 +46,17 @@ public class MapChanger extends Stage implements Displayable {
         newMap = null;
         setTitle(strings.getString("changeMap"));
         getIcons().add(icon);
-        root = new AnchorPane();
-        scene = new Scene(root);
-        setScene(scene);
         setResizable(false);
-        setWidth(500);
-        setHeight(500);
         initModality(Modality.APPLICATION_MODAL);
 
         setList();
         setButtons();
+
+        Label subtitle = new Label(strings.getString("changeMapHint"));
+        root = Ui.dialog(strings.getString("changeMap"), subtitle, mapsList, addMap, Ui.spacer(), cancel, change);
+        scene = new Scene(root, 520, 520);
+        setScene(scene);
+        Ui.style(scene);
     }
 
     /**
@@ -63,11 +66,12 @@ public class MapChanger extends Stage implements Displayable {
         File mapsDir = new File("maps");
         File[] maps = mapsDir.listFiles();
         mapsList = new ListView<>();
-        assert maps != null;
-        for (File map : maps) {
-            mapsList.getItems().add(map.getName());
+        mapsList.setPlaceholder(new Label("Aucune carte enregistrée pour l'instant."));
+        if (maps != null) {
+            for (File map : maps) {
+                mapsList.getItems().add(map.getName());
+            }
         }
-        root.getChildren().add(mapsList);
         mapsList.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             chosen = new File("maps/" + newValue);
         });
@@ -77,10 +81,8 @@ public class MapChanger extends Stage implements Displayable {
      * Initialize the buttons of the window : Add Map, Ok, Cancel
      */
     private void setButtons() {
-        ButtonBar buttonBar = new ButtonBar();
-
         //Create the button for add a map from an image and set its effect
-        Button addMap = new Button(strings.getString("addMap..."));
+        addMap = new Button(strings.getString("addMap..."));
         addMap.setOnAction(event -> {
             explorer = new ImageExplorer();
             File chosen = explorer.showOpenDialog(this);
@@ -92,7 +94,9 @@ public class MapChanger extends Stage implements Displayable {
         });
 
         //Create the button for applying changes and set its effect
-        Button change = new Button("Ok");
+        change = new Button(strings.getString("open"));
+        change.getStyleClass().add("primary");
+        change.setDefaultButton(true);
         change.setOnAction(event -> {
             if (chosen != null) {
                 Map map = Map.fromFile(chosen);
@@ -103,17 +107,11 @@ public class MapChanger extends Stage implements Displayable {
             }
             close();
         });
-        Button cancel = new Button(strings.getString("cancel"));
+        cancel = new Button(strings.getString("cancel"));
+        cancel.setCancelButton(true);
         cancel.setOnAction(event -> {
             ownerWindow.setMapNode(firstMap);
             close();
         });
-
-        buttonBar.getButtons().addAll(addMap, change, cancel);
-        buttonBar.setButtonMinWidth(100);
-
-        root.getChildren().add(buttonBar);
-        AnchorPane.setBottomAnchor(buttonBar, 10.0);
-        AnchorPane.setRightAnchor(buttonBar, 10.0);
     }
 }

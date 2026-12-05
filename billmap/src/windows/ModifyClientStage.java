@@ -11,7 +11,8 @@ import main.Main;
 public class ModifyClientStage extends AddClientStage {
 
     public ModifyClientStage(Client client, int index) {
-        setTitle("Modifier un client");
+        setHeading("Modifier un client");
+        getOkBtn().setText("Enregistrer");
 
         setName(client.getName());
         setAddress(client.getAdresse());
@@ -24,5 +25,7 @@ public class ModifyClientStage extends AddClientStage {
             Main.getMainStage().getMapNode().getMap().getClients().add(index, newClient);
             close();
         });
+        //The fields are already filled
+        getOkBtn().setDisable(false);
     }
 }
