@@ -19,7 +19,6 @@ billmap est une application de bureau JavaFX qui sert à gérer le parc de panne
 - **Filtres et recherche** : la légende de la carte affiche ou masque les panneaux par état, et la barre de recherche filtre par référence, adresse ou client.
 - **Clients** : ajouter, modifier et supprimer les clients d'une carte (nom, adresse, e-mail, téléphone).
 - **Locations** : depuis la fiche d'un panneau, le réserver pour un client (date de début, nombre de périodes, contenu affiché, montant calculé automatiquement), modifier ou renouveler sa location, ou l'annuler après confirmation. L'état du panneau se met à jour selon les dates : « bientôt libre » dans les 7 derniers jours, puis disponible à la fin de la location.
-- **Vue « StreetView »** : prototype de vue 3D.
 - **Interface bilingue** : français et anglais.
 
 ## Technologies
@@ -33,7 +32,7 @@ billmap est une application de bureau JavaFX qui sert à gérer le parc de panne
 | Dossier | Contenu |
 | --- | --- |
 | `billmap/src/main` | Modèle : `Billboard`, `Client`, `Location`, `Map`, `Date`, point d'entrée `Main` |
-| `billmap/src/windows` | Fenêtres de l'application (fenêtre principale, gestion des clients, liste des panneaux, StreetView…) |
+| `billmap/src/windows` | Fenêtres de l'application (fenêtre principale, gestion des clients, liste des panneaux…), ainsi que `StreetView`, un prototype de vue 3D qu'aucune fenêtre n'ouvre |
 | `billmap/src/nodes` | Composants graphiques de la carte et des panneaux |
 | `billmap/src/strings` | Textes de l'interface (français et anglais) |
 | `MAP/` | Exemples de cartes |
