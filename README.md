@@ -39,6 +39,7 @@ billmap est une application de bureau JavaFX qui sert à gérer le parc de panne
 | `Diagrammes/` | Diagrammes de gestion de projet et modèles UML, en PNG et SVG (voir [Diagrammes](#diagrammes)) |
 | `Documents textes/` | Fiche de définition étendue, en [Markdown](Documents%20textes/fiche-de-definition.md) et en ODT d'origine |
 | `Maquette/` | Maquettes des écrans, en PDF, PNG et SVG (voir [Maquettes](#maquettes)) |
+| `Exemples-serialisation/` | Exemples de cours (2016) d'enregistrement d'objets Java dans un fichier avec `ObjectOutputStream`, la technique reprise pour sauvegarder les cartes : `liste-de-livres/` enregistre une `LinkedList`, `tableau-de-livres/` un tableau |
 
 ## Diagrammes
 
