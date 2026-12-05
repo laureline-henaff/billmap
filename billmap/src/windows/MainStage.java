@@ -314,6 +314,20 @@ public class MainStage extends Stage implements Displayable {
         details.setBillboard(circle.getBillboard());
     }
 
+    /**
+     * Update the pin, the counters and the details panel after the rental of a billboard changed
+     */
+    public void billboardUpdated(Billboard billboard) {
+        if (mapNode == null)
+            return;
+        BillboardCircle circle = mapNode.getCircle(billboard);
+        if (circle != null)
+            circle.updateStatus();
+        refresh();
+        if (selected != null && selected.getBillboard() == billboard)
+            details.setBillboard(billboard);
+    }
+
     public void clearSelection() {
         if (selected != null)
             selected.setSelected(false);

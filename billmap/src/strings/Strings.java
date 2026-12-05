@@ -58,6 +58,10 @@ public class Strings extends ResourceBundle {
         if (key.equals("selectBillboardHint")) return "Click a pin to see its details and manage its rental.";
         if (key.equals("open")) return "Open";
         if (key.equals("changeMapHint")) return "Open a saved map, or create one from an image.";
+        if (key.equals("period")) return "Period";
+        if (key.equals("cancelRentalHeader")) return "Cancel the rental of billboard #";
+        if (key.equals("cancelRentalText")) return "The billboard will become available again. This cannot be undone.";
+        if (key.equals("keepRental")) return "Keep the rental";
 
         return null;
     }
@@ -69,6 +73,6 @@ public class Strings extends ResourceBundle {
 
     @Override
     protected Set<String> handleKeySet() {
-        return new HashSet<>(Arrays.asList("title", "file", "edit", "delete", "save", "whatNameMap", "changeMap", "cancel", "addMap...", "close", "newMap", "map", "billboards", "clients", "shortcuts", "addClient", "search", "newBillboard", "available", "soonAvailable", "rented", "rightClickHint", "noMap", "zoomIn", "zoomOut", "addBillboardHere", "deleteBillboard", "billboardNo", "price", "minDuration", "days", "client", "content", "amount", "noPhoto", "reserve", "renew", "modify", "cancelRental", "selectBillboard", "selectBillboardHint", "open", "changeMapHint"));
+        return new HashSet<>(Arrays.asList("title", "file", "edit", "delete", "save", "whatNameMap", "changeMap", "cancel", "addMap...", "close", "newMap", "map", "billboards", "clients", "shortcuts", "addClient", "search", "newBillboard", "available", "soonAvailable", "rented", "rightClickHint", "noMap", "zoomIn", "zoomOut", "addBillboardHere", "deleteBillboard", "billboardNo", "price", "minDuration", "days", "client", "content", "amount", "noPhoto", "reserve", "renew", "modify", "cancelRental", "selectBillboard", "selectBillboardHint", "open", "changeMapHint", "period", "cancelRentalHeader", "cancelRentalText", "keepRental"));
     }
 }

@@ -1,7 +1,10 @@
 package nodes;
 
 import javafx.geometry.Pos;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -11,6 +14,11 @@ import javafx.scene.shape.SVGPath;
 import main.Billboard;
 import main.Displayable;
 import main.Location;
+import main.Main;
+import windows.MainStage;
+import windows.RentalStage;
+
+import java.util.Optional;
 
 /**
  * Panel on the right of the main window. It displays information on the selected Billboard
@@ -115,6 +123,9 @@ public class BillboardMenu extends VBox implements Displayable {
             info.getChildren().add(infoRow(strings.getString("client"),
                     billboard.getClient() != null ? billboard.getClient().getName() : "—"));
             if (location != null) {
+                if (location.getDateDebut() != null && location.getDateFin() != null)
+                    info.getChildren().add(infoRow(strings.getString("period"),
+                            location.getDateDebut() + " → " + location.getDateFin()));
                 String content = location.getDescriptionContenu();
                 info.getChildren().add(infoRow(strings.getString("content"),
                         content != null && !content.isEmpty() ? content : "—"));
@@ -137,6 +148,10 @@ public class BillboardMenu extends VBox implements Displayable {
         for (Button b : new Button[]{reserveBtn, renewBtn, cancelRentalBtn, modifyRentalBtn}) {
             b.setMaxWidth(Double.MAX_VALUE);
         }
+        reserveBtn.setOnAction(event -> openRental(RentalStage.Mode.RESERVE));
+        renewBtn.setOnAction(event -> openRental(RentalStage.Mode.RENEW));
+        modifyRentalBtn.setOnAction(event -> openRental(RentalStage.Mode.MODIFY));
+        cancelRentalBtn.setOnAction(event -> cancelRental());
 
         HBox rentalBtns = new HBox(8, modifyRentalBtn, cancelRentalBtn);
         HBox.setHgrow(modifyRentalBtn, Priority.ALWAYS);
@@ -159,6 +174,42 @@ public class BillboardMenu extends VBox implements Displayable {
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
         getChildren().addAll(spacer, actions);
+    }
+
+    /**
+     * Open the window to book the billboard, modify or renew its rental
+     */
+    private void openRental(RentalStage.Mode mode) {
+        MainStage mainStage = Main.getMainStage();
+        if (mainStage == null || mainStage.getMapNode() == null)
+            return;
+        Billboard current = billboard;
+        RentalStage stage = new RentalStage(current, mainStage.getMapNode().getMap().getClients(), mode);
+        stage.showAndWait();
+        if (stage.isConfirmed())
+            mainStage.billboardUpdated(current);
+    }
+
+    /**
+     * Ask for a confirmation, then cancel the rental of the billboard
+     */
+    private void cancelRental() {
+        Billboard current = billboard;
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle(strings.getString("cancelRental"));
+        alert.setHeaderText(strings.getString("cancelRentalHeader") + " " + current.getReferencePanneau() + " ?");
+        alert.setContentText(strings.getString("cancelRentalText"));
+        ButtonType yes = new ButtonType(strings.getString("cancelRental"), ButtonBar.ButtonData.OK_DONE);
+        ButtonType no = new ButtonType(strings.getString("keepRental"), ButtonBar.ButtonData.CANCEL_CLOSE);
+        alert.getButtonTypes().setAll(no, yes);
+        Ui.style(alert.getDialogPane());
+        ((Button) alert.getDialogPane().lookupButton(yes)).getStyleClass().add("danger");
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == yes) {
+            current.annulerLocation();
+            if (Main.getMainStage() != null)
+                Main.getMainStage().billboardUpdated(current);
+        }
     }
 
     private String statusKey() {

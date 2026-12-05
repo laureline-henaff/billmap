@@ -72,6 +72,8 @@ public class MapNode extends Pane implements Displayable {
 
     private void placeBillboards() {
         for (Billboard b : map.getBillboards()) {
+            //Rentals may have started or ended since the map was saved
+            b.updateDisponibilite();
             addCircle(b);
         }
     }
@@ -109,6 +111,17 @@ public class MapNode extends Pane implements Displayable {
                 circles.add((BillboardCircle) n);
         }
         return circles;
+    }
+
+    /**
+     * @return the pin of a billboard, or null if it is not on this map
+     */
+    public BillboardCircle getCircle(Billboard billboard) {
+        for (BillboardCircle circle : getBillboardCircles()) {
+            if (circle.getBillboard() == billboard)
+                return circle;
+        }
+        return null;
     }
 
     /**

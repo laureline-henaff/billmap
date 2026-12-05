@@ -58,6 +58,10 @@ public class Strings_fr extends Strings {
         if (key.equals("selectBillboardHint")) return "Cliquez sur une pastille pour voir sa fiche et gérer sa location.";
         if (key.equals("open")) return "Ouvrir";
         if (key.equals("changeMapHint")) return "Ouvrez une carte enregistrée, ou créez-en une à partir d'une image.";
+        if (key.equals("period")) return "Période";
+        if (key.equals("cancelRentalHeader")) return "Annuler la location du panneau n°";
+        if (key.equals("cancelRentalText")) return "Le panneau redeviendra disponible. Cette action est définitive.";
+        if (key.equals("keepRental")) return "Garder la location";
         return null;
     }
 

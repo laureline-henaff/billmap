@@ -41,6 +41,14 @@ public final class Ui {
     }
 
     /**
+     * Apply the billmap stylesheet to an alert or a dialog
+     */
+    public static void style(javafx.scene.control.DialogPane pane) {
+        if (STYLESHEET != null)
+            pane.getStylesheets().add(STYLESHEET.toExternalForm());
+    }
+
+    /**
      * Create a stroke icon drawn on a 24x24 grid
      *
      * @param path the SVG path of the icon

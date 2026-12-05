@@ -70,6 +70,14 @@ public class BillboardCircle extends StackPane implements Displayable {
         }
     }
 
+    /**
+     * Update the color of the pin after the rental of its billboard changed
+     */
+    public void updateStatus() {
+        getStyleClass().removeAll("pin-dispo", "pin-bientot", "pin-loue");
+        getStyleClass().add("pin-" + getStatus());
+    }
+
     public Billboard getBillboard() {
         return billboard;
     }
