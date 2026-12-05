@@ -41,6 +41,16 @@ billmap est une application de bureau JavaFX qui sert à gérer le parc de panne
 | `Maquette/` | Maquettes des écrans, en PDF, PNG et SVG (voir [Maquettes](#maquettes)) |
 | `Exemples-serialisation/` | Exemples de cours (2016) d'enregistrement d'objets Java dans un fichier avec `ObjectOutputStream`, la technique reprise pour sauvegarder les cartes : `liste-de-livres/` enregistre une `LinkedList`, `tableau-de-livres/` un tableau |
 
+## Branches
+
+| Branche | Rôle |
+| --- | --- |
+| `develop` | Branche par défaut, où se fait le travail. Chaque modification y arrive par une pull request. |
+| `master` | Version à jour du projet, alignée sur `develop` par une pull request de `develop` vers `master`, fusionnée avec un commit de fusion (« Create a merge commit »), pas en squash. |
+| [`rendu-final`](https://github.com/laureline-henaff/billmap/tree/rendu-final) | Archive du projet tel qu'il a été rendu le 22 juin 2019, à ne pas modifier. Elle contient le code final [`ProjetS2/`](https://github.com/laureline-henaff/billmap/tree/rendu-final/ProjetS2), le [rapport de projet](https://github.com/laureline-henaff/billmap/blob/rendu-final/Rapports%20de%20projet/Rapport_de_projet.pdf), le [manuel d'utilisation](https://github.com/laureline-henaff/billmap/blob/rendu-final/Rapports%20de%20projet/Manuel_d_utilisation_du_logiciel.txt), la [Javadoc](https://github.com/laureline-henaff/billmap/tree/rendu-final/Rapports%20de%20projet/Javadoc), le [diaporama de la soutenance](https://github.com/laureline-henaff/billmap/tree/rendu-final/Zone%20de%20d%C3%A9p%C3%B4t%20pour%20le%20diaporama) et l'application packagée dans [`Exécutables/`](https://github.com/laureline-henaff/billmap/tree/rendu-final/Ex%C3%A9cutables). |
+
+`develop` part de l'état du projet au 7 juin 2019 : le code de `billmap/` n'intègre donc pas les deux dernières semaines de développement de 2019, qui ne sont que sur `rendu-final`.
+
 ## Diagrammes
 
 Les diagrammes du projet sont dans `Diagrammes/`. Chacun existe en PNG et en SVG ; le SVG sert de source modifiable.
