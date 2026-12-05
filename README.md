@@ -37,7 +37,7 @@ billmap est une application de bureau JavaFX qui sert à gérer le parc de panne
 | `billmap/src/strings` | Textes de l'interface (français et anglais) |
 | `MAP/` | Exemples de cartes |
 | `Diagrammes/` | Diagrammes de gestion de projet et modèles UML, en PNG et SVG (voir [Diagrammes](#diagrammes)) |
-| `Documents textes/` | [Fiche de définition étendue](Documents%20textes/fiche-de-definition.md) et [comptes rendus des réunions de projet](Documents%20textes/comptes-rendus-reunions.md), en Markdown et en ODT d'origine |
+| `Documents textes/` | [Fiche de définition étendue](Documents%20textes/fiche-de-definition.md) et [comptes rendus des réunions de projet](Documents%20textes/comptes-rendus-reunions.md), en Markdown et en ODT d'origine (voir [Réunions de projet](#réunions-de-projet)) |
 | `Maquette/` | Maquettes des écrans, en PDF, PNG et SVG (voir [Maquettes](#maquettes)) |
 | `Exemples-serialisation/` | Exemples de cours (2016) d'enregistrement d'objets Java dans un fichier avec `ObjectOutputStream`, la technique reprise pour sauvegarder les cartes : `liste-de-livres/` enregistre une `LinkedList`, `tableau-de-livres/` un tableau |
 
@@ -86,6 +86,16 @@ Les maquettes décrivent les écrans prévus pour l'application, une situation p
 | V2 (juin 2019) | [`maquette-v2.pdf`](Maquette/maquette-v2.pdf) | Les mêmes, plus la liste des panneaux, l'ajout de cartes et le choix de la langue (dossier [`Maquette/v2`](Maquette/v2)) |
 
 ![Maquette V2, écran au lancement](Maquette/v2/01-lancement.png)
+
+## Réunions de projet
+
+L'équipe a fait le point sur l'avancement lors de trois réunions de suivi. Le détail est dans les [comptes rendus des réunions](Documents%20textes/comptes-rendus-reunions.md).
+
+| Réunion | Terminé | En cours ou à faire | Problèmes et questions |
+| --- | --- | --- | --- |
+| 2 avril 2019 | Bête à cornes, besoins fonctionnels et non fonctionnels, contraintes, exclusions, diagrammes des tâches et des responsabilités | En cours : maquette, acteurs et risques, matrice RACI. À faire : diagrammes de PERT et de GANTT | Faut-il ajouter les clients des mairies et des publicistes dans la bête à cornes ? |
+| 30 avril 2019 | Diagramme des cas d'utilisation | Diagramme de classes, SNI | Placement des panneaux sur la carte, importance à donner à chaque classe |
+| 14 mai 2019 | Diagramme des cas d'utilisation | SNI (changement de carte, planches), diagramme de classes, modification des maquettes | |
 
 ## Lancer l'application
 
