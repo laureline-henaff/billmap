@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" role="img" aria-label="Maquette V2, page 4 : Liste des clients">
+<title>Maquette V2, page 4 : Liste des clients</title>
+<defs></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="40.0" y="52.0" font-size="24" font-weight="600" fill="#14171F" text-anchor="start">Liste des clients</text>
+<text x="40.0" y="78.0" font-size="14" font-weight="400" fill="#5B6473" text-anchor="start">Maquette V2 · page 4 sur 8 · Après un clic sur « Voir liste clients »</text>
+<rect x="40.0" y="110.0" width="1200.0" height="710.0" rx="12" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<path d="M40.6 121.6 a11 11 0 0 1 11 -11 h1176.8 a11 11 0 0 1 11 11 v25 h-1198.8 z" fill="#F4F5F7"/>
+<path d="M40.0 146.0 H1240.0" fill="none" stroke="#C9CED6" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="56.0" y="133.0" font-size="13" font-weight="600" fill="#5B6473" text-anchor="start">Liste des clients</text>
+<rect x="64.0" y="170.0" width="76.0" height="40.0" rx="6" fill="#EEF2FF" stroke="#1D4ED8" stroke-width="1.0"/>
+<text x="102.0" y="195.0" font-size="13" font-weight="600" fill="#1E3A8A" text-anchor="middle">Num</text>
+<rect x="64.0" y="218.0" width="76.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="64.0" y="252.0" width="76.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="64.0" y="286.0" width="76.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="64.0" y="320.0" width="76.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="64.0" y="354.0" width="76.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="64.0" y="388.0" width="76.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="64.0" y="422.0" width="76.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="64.0" y="456.0" width="76.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="64.0" y="490.0" width="76.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="64.0" y="524.0" width="76.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="144.0" y="170.0" width="216.0" height="40.0" rx="6" fill="#EEF2FF" stroke="#1D4ED8" stroke-width="1.0"/>
+<text x="252.0" y="195.0" font-size="13" font-weight="600" fill="#1E3A8A" text-anchor="middle">Nom client</text>
+<rect x="144.0" y="218.0" width="216.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="144.0" y="252.0" width="216.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="144.0" y="286.0" width="216.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="144.0" y="320.0" width="216.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="144.0" y="354.0" width="216.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="144.0" y="388.0" width="216.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="144.0" y="422.0" width="216.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="144.0" y="456.0" width="216.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="144.0" y="490.0" width="216.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="144.0" y="524.0" width="216.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="364.0" y="170.0" width="296.0" height="40.0" rx="6" fill="#EEF2FF" stroke="#1D4ED8" stroke-width="1.0"/>
+<text x="512.0" y="195.0" font-size="13" font-weight="600" fill="#1E3A8A" text-anchor="middle">Adresse client</text>
+<rect x="364.0" y="218.0" width="296.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="364.0" y="252.0" width="296.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="364.0" y="286.0" width="296.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="364.0" y="320.0" width="296.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="364.0" y="354.0" width="296.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="364.0" y="388.0" width="296.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="364.0" y="422.0" width="296.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="364.0" y="456.0" width="296.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="364.0" y="490.0" width="296.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="364.0" y="524.0" width="296.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="664.0" y="170.0" width="246.0" height="40.0" rx="6" fill="#EEF2FF" stroke="#1D4ED8" stroke-width="1.0"/>
+<text x="787.0" y="195.0" font-size="13" font-weight="600" fill="#1E3A8A" text-anchor="middle">Adresse mail</text>
+<rect x="664.0" y="218.0" width="246.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="664.0" y="252.0" width="246.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="664.0" y="286.0" width="246.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="664.0" y="320.0" width="246.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="664.0" y="354.0" width="246.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="664.0" y="388.0" width="246.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="664.0" y="422.0" width="246.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="664.0" y="456.0" width="246.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="664.0" y="490.0" width="246.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="664.0" y="524.0" width="246.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="914.0" y="170.0" width="156.0" height="40.0" rx="6" fill="#EEF2FF" stroke="#1D4ED8" stroke-width="1.0"/>
+<text x="992.0" y="195.0" font-size="13" font-weight="600" fill="#1E3A8A" text-anchor="middle">Téléphone</text>
+<rect x="914.0" y="218.0" width="156.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="914.0" y="252.0" width="156.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="914.0" y="286.0" width="156.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="914.0" y="320.0" width="156.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="914.0" y="354.0" width="156.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="914.0" y="388.0" width="156.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="914.0" y="422.0" width="156.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="914.0" y="456.0" width="156.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="914.0" y="490.0" width="156.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="914.0" y="524.0" width="156.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="1074.0" y="170.0" width="134.0" height="40.0" rx="6" fill="#EEF2FF" stroke="#1D4ED8" stroke-width="1.0"/>
+<text x="1141.0" y="195.0" font-size="13" font-weight="600" fill="#1E3A8A" text-anchor="middle">Nb panneaux</text>
+<rect x="1074.0" y="218.0" width="134.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="1074.0" y="252.0" width="134.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="1074.0" y="286.0" width="134.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="1074.0" y="320.0" width="134.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="1074.0" y="354.0" width="134.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="1074.0" y="388.0" width="134.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="1074.0" y="422.0" width="134.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="1074.0" y="456.0" width="134.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="1074.0" y="490.0" width="134.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="1074.0" y="524.0" width="134.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.0"/>
+<rect x="1131.3" y="758.0" width="84.7" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="1173.6" y="782.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="middle">Retour</text>
+<rect x="1022.4" y="758.0" width="96.9" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="1070.8" y="782.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="middle">Modifier</text>
+<rect x="899.4" y="758.0" width="111.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+<text x="954.9" y="782.0" font-size="14" font-weight="600" fill="#B91C1C" text-anchor="middle">Supprimer</text>
+<rect x="724.3" y="758.0" width="163.1" height="38.0" rx="8" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.2"/>
+<text x="805.9" y="782.0" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Enregistrer clients</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="860" viewBox="0 0 1240 860" font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" role="img" aria-label="Schéma de navigation des interfaces (SNI) du projet G2.2">
+<title>Schéma de navigation des interfaces (SNI) du projet G2.2</title>
+<defs><marker id="arrow-8A93A3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A93A3"/></marker></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="40.0" y="52.0" font-size="24" font-weight="600" fill="#14171F" text-anchor="start">Schéma de navigation des interfaces</text>
+<text x="40.0" y="78.0" font-size="14" font-weight="400" fill="#5B6473" text-anchor="start">SNI du projet Gestion de panneaux publicitaires, groupe G2.2</text>
+<rect x="450.0" y="120.0" width="300.0" height="80.0" rx="12" fill="#14171F" stroke="#14171F" stroke-width="1.2"/>
+<text x="600.0" y="146.0" font-size="11" font-weight="600" fill="#C9CED6" text-anchor="middle">ÉCRAN PRINCIPAL</text>
+<text x="600.0" y="168.0" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="middle">Carte (liste des panneaux)</text>
+<rect x="40.0" y="110.0" width="270.0" height="132.0" rx="10" fill="#F4F5F7" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="58.0" y="136.0" font-size="11" font-weight="600" fill="#5B6473" text-anchor="start">ACTIONS SUR LA CARTE</text>
+<text x="58.0" y="162.0" font-size="14" font-weight="400" fill="#14171F" text-anchor="start">• Rechercher une adresse</text>
+<text x="58.0" y="184.0" font-size="14" font-weight="400" fill="#14171F" text-anchor="start">• Ajouter un panneau</text>
+<text x="58.0" y="206.0" font-size="14" font-weight="400" fill="#14171F" text-anchor="start">• Supprimer un panneau</text>
+<text x="58.0" y="228.0" font-size="14" font-weight="400" fill="#14171F" text-anchor="start">• Changer de carte</text>
+<path d="M450 145 H312" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<rect x="356.9" y="124.0" width="48.3" height="21.0" rx="4" fill="#FFFFFF" stroke="none" stroke-width="0.0"/>
+<text x="381.0" y="139.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="middle">Action</text>
+<path d="M310 180 H448" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<rect x="354.4" y="179.0" width="49.2" height="21.0" rx="4" fill="#FFFFFF" stroke="none" stroke-width="0.0"/>
+<text x="379.0" y="194.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="middle">Retour</text>
+<polygon points="86.0,380.0 430.0,380.0 414.0,470.0 70.0,470.0" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="250.0" y="406.0" font-size="11" font-weight="600" fill="#1D4ED8" text-anchor="middle">FORMULAIRE</text>
+<text x="250.0" y="428.0" font-size="16" font-weight="600" fill="#14171F" text-anchor="middle">Enregistrer un client</text>
+<text x="250.0" y="450.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="middle">numcli, nomcli, adresse, mail, tél., nbpanneau</text>
+<path d="M480 200 V300 H210 V378" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<rect x="291.0" y="289.0" width="108.0" height="21.0" rx="4" fill="#FFFFFF" stroke="none" stroke-width="0.0"/>
+<text x="345.0" y="304.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="middle">Enregistrer client</text>
+<path d="M290 380 V330 H520 V202" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<rect x="343.9" y="319.0" width="122.2" height="21.0" rx="4" fill="#FFFFFF" stroke="none" stroke-width="0.0"/>
+<text x="405.0" y="334.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="middle">Enregistrer / Retour</text>
+<rect x="790.0" y="380.0" width="380.0" height="90.0" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<path d="M802.0 380.0 V470.0 M1158.0 380.0 V470.0" fill="none" stroke="#1D4ED8" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="980.0" y="406.0" font-size="11" font-weight="600" fill="#1D4ED8" text-anchor="middle">LISTE</text>
+<text x="980.0" y="428.0" font-size="16" font-weight="600" fill="#14171F" text-anchor="middle">Liste des clients</text>
+<text x="980.0" y="450.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="middle">numcli, nomcli, adresse, mail, tél., nbpanneau</text>
+<path d="M720 200 V300 H1000 V378" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<rect x="809.5" y="289.0" width="100.9" height="21.0" rx="4" fill="#FFFFFF" stroke="none" stroke-width="0.0"/>
+<text x="860.0" y="304.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="middle">Voir liste clients</text>
+<path d="M930 380 V330 H680 V202" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<rect x="780.4" y="319.0" width="49.2" height="21.0" rx="4" fill="#FFFFFF" stroke="none" stroke-width="0.0"/>
+<text x="805.0" y="334.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="middle">Retour</text>
+<polygon points="576.0,640.0 900.0,640.0 884.0,730.0 560.0,730.0" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="730.0" y="666.0" font-size="11" font-weight="600" fill="#1D4ED8" text-anchor="middle">FORMULAIRE</text>
+<text x="730.0" y="688.0" font-size="16" font-weight="600" fill="#14171F" text-anchor="middle">Modifier un client</text>
+<text x="730.0" y="710.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="middle">numcli, nomcli, adresse, mail, tél., nbpanneau</text>
+<polygon points="936.0,640.0 1220.0,640.0 1204.0,730.0 920.0,730.0" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="1070.0" y="666.0" font-size="11" font-weight="600" fill="#1D4ED8" text-anchor="middle">FORMULAIRE</text>
+<text x="1070.0" y="688.0" font-size="16" font-weight="600" fill="#14171F" text-anchor="middle">Supprimer un client</text>
+<text x="1070.0" y="710.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="middle">numcli, nomcli, adresse, mail, tél., nbpanneau</text>
+<path d="M850 470 V560 H690 V638" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<rect x="680.6" y="549.0" width="178.8" height="21.0" rx="4" fill="#FFFFFF" stroke="none" stroke-width="0.0"/>
+<text x="770.0" y="564.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="middle">Modifier (1 client sélectionné)</text>
+<path d="M790 640 V590 H880 V472" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<rect x="798.0" y="579.0" width="74.0" height="21.0" rx="4" fill="#FFFFFF" stroke="none" stroke-width="0.0"/>
+<text x="835.0" y="594.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="middle">Enregistrer</text>
+<path d="M1030 470 V638" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)" stroke-dasharray="6 5"/>
+<rect x="968.9" y="515.0" width="122.2" height="21.0" rx="4" fill="#FFFFFF" stroke="none" stroke-width="0.0"/>
+<text x="1030.0" y="530.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="middle">Supprimer (1 client)</text>
+<path d="M1130 640 V472" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<rect x="1095.4" y="585.0" width="69.1" height="21.0" rx="4" fill="#FFFFFF" stroke="none" stroke-width="0.0"/>
+<text x="1130.0" y="600.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="middle">Confirmer</text>
+<rect x="40.0" y="786.0" width="34.0" height="20.0" rx="5" fill="#14171F" stroke="#14171F" stroke-width="1.2"/>
+<text x="84.0" y="801.0" font-size="13" font-weight="400" fill="#5B6473" text-anchor="start">Écran</text>
+<polygon points="166,786 196,786 190,806 160,806" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="206.0" y="801.0" font-size="13" font-weight="400" fill="#5B6473" text-anchor="start">Formulaire</text>
+<rect x="310.0" y="786.0" width="34.0" height="20.0" rx="3" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<path d="M316 786 V806 M338 786 V806" fill="none" stroke="#1D4ED8" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="354.0" y="801.0" font-size="13" font-weight="400" fill="#5B6473" text-anchor="start">Liste</text>
+<path d="M430 796 H470" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<text x="480.0" y="801.0" font-size="13" font-weight="400" fill="#5B6473" text-anchor="start">Navigation</text>
+<path d="M580 796 H620" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)" stroke-dasharray="6 5"/>
+<text x="630.0" y="801.0" font-size="13" font-weight="400" fill="#5B6473" text-anchor="start">Action qui supprime des données</text>
+</svg>

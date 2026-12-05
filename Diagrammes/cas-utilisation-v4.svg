@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1416" height="1104" viewBox="0 0 1416 1104" font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" role="img" aria-label="Diagramme de cas d'utilisation, version 4 (28 mai 2019)">
+<title>Diagramme de cas d'utilisation, version 4 (28 mai 2019)</title>
+<defs><marker id="arrow-1D4ED8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1D4ED8"/></marker><marker id="arrow-EA580C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA580C"/></marker><marker id="gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1 1L11 6L1 11z" fill="#FFFFFF" stroke="#14171F" stroke-width="1.2"/></marker><marker id="open-14171F" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1 1L11 6L1 11" fill="none" stroke="#14171F" stroke-width="1.4"/></marker></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="40.0" y="52.0" font-size="24" font-weight="600" fill="#14171F" text-anchor="start">Diagramme de cas d'utilisation · version 4</text>
+<text x="40.0" y="78.0" font-size="14" font-weight="400" fill="#5B6473" text-anchor="start">Projet BOUML Gestion_Panneaux_pub_v4.zip, enregistré le 28 mai 2019</text>
+<rect x="220.0" y="120.0" width="1156.0" height="900.0" rx="16" fill="#F4F5F7" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="244.0" y="148.0" font-size="11" font-weight="600" fill="#5B6473" text-anchor="start">SYSTÈME DE GESTION DE PANNEAUX PUBLICITAIRES</text>
+<g fill="none" stroke="#14171F" stroke-width="2" stroke-linecap="round"><circle cx="100" cy="524" r="14" fill="#FFFFFF"/><path d="M100 538 V578 M78 552 H122 M100 578 L82 610 M100 578 L118 610"/></g>
+<text x="100.0" y="634.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="middle">Utilisateur</text>
+<path d="M126.0 560.0 L369.1 219.3" fill="none" stroke="#8A93A3" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M126.0 560.0 L299.8 599.5" fill="none" stroke="#8A93A3" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M126.0 560.0 L360.7 328.8" fill="none" stroke="#8A93A3" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M126.0 560.0 L307.9 525.5" fill="none" stroke="#8A93A3" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M126.0 560.0 L356.3 751.9" fill="none" stroke="#8A93A3" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M459.8 800.6 L760.2 889.4" fill="none" stroke="#8A93A3" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M126.0 560.0 L343.7 436.3" fill="none" stroke="#8A93A3" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M737.8 221.6 L482.2 198.4" fill="none" stroke="#1D4ED8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-1D4ED8)"/>
+<path d="M744.4 243.6 L482.1 285.4" fill="none" stroke="#1D4ED8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-1D4ED8)"/>
+<path d="M771.7 253.8 L448.3 386.2" fill="none" stroke="#1D4ED8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-1D4ED8)"/>
+<path d="M760.2 299.4 L459.8 210.6" fill="none" stroke="#1D4ED8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-1D4ED8)"/>
+<path d="M735.0 315.7 L494.2 304.7" fill="none" stroke="#1D4ED8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-1D4ED8)"/>
+<path d="M779.1 384.6 L440.9 215.4" fill="none" stroke="#1D4ED8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-1D4ED8)"/>
+<path d="M755.0 391.3 L469.2 319.8" fill="none" stroke="#1D4ED8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-1D4ED8)"/>
+<path d="M734.0 410.0 L486.0 410.0" fill="none" stroke="#1D4ED8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-1D4ED8)"/>
+<path d="M482.2 771.6 L724.4 749.6" fill="none" stroke="#EA580C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-EA580C)"/>
+<path d="M482.2 788.4 L714.5 809.5" fill="none" stroke="#EA580C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-EA580C)"/>
+<path d="M728.6 589.2 L505.6 609.5" fill="none" stroke="#14171F" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#gen)"/>
+<path d="M725.6 650.5 L505.6 630.5" fill="none" stroke="#14171F" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#gen)"/>
+<path d="M1109.3 879.8 L920.7 900.2" fill="none" stroke="#14171F" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#gen)"/>
+<path d="M1109.3 940.2 L920.7 919.8" fill="none" stroke="#14171F" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#gen)"/>
+<ellipse cx="390.0" cy="190.0" rx="96.0" ry="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="390.0" y="195.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="middle">Voir liste client</text>
+<ellipse cx="830.0" cy="230.0" rx="96.0" ry="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="830.0" y="235.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="middle">Ajouter</text>
+<ellipse cx="390.0" cy="300.0" rx="105.5" ry="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="390.0" y="305.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="middle">Gestion des panneaux</text>
+<ellipse cx="390.0" cy="510.0" rx="96.0" ry="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="390.0" y="515.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="middle">Changer de map</text>
+<ellipse cx="830.0" cy="320.0" rx="96.0" ry="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="830.0" y="325.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="middle">Modifier</text>
+<ellipse cx="830.0" cy="410.0" rx="96.0" ry="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="830.0" y="415.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="middle">Supprimer</text>
+<ellipse cx="390.0" cy="780.0" rx="96.0" ry="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="390.0" y="785.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="middle">Réserver panneaux</text>
+<ellipse cx="390.0" cy="620.0" rx="123.4" ry="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="390.0" y="625.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="middle">Voir informations panneaux</text>
+<ellipse cx="830.0" cy="580.0" rx="106.5" ry="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="830.0" y="585.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="middle">Informations primaires</text>
+<ellipse cx="830.0" cy="660.0" rx="110.1" ry="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="830.0" y="665.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="middle">Informations complètes</text>
+<ellipse cx="830.0" cy="740.0" rx="111.4" ry="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="830.0" y="745.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="middle">Choisir durée et période</text>
+<ellipse cx="830.0" cy="910.0" rx="96.0" ry="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="830.0" y="915.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="middle">Payer</text>
+<ellipse cx="830.0" cy="820.0" rx="123.3" ry="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="830.0" y="825.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="middle">Mettre contenu du panneau</text>
+<ellipse cx="1200.0" cy="870.0" rx="96.0" ry="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="1200.0" y="875.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="middle">Virement</text>
+<ellipse cx="1200.0" cy="950.0" rx="96.0" ry="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="1200.0" y="955.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="middle">Carte bancaire</text>
+<ellipse cx="390.0" cy="410.0" rx="96.0" ry="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="390.0" y="415.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="middle">Gérer Maps</text>
+<path d="M40 1049 H84" fill="none" stroke="#8A93A3" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="94.0" y="1054.0" font-size="13" font-weight="400" fill="#5B6473" text-anchor="start">Association</text>
+<path d="M205 1049 H249" fill="none" stroke="#1D4ED8" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-1D4ED8)"/>
+<text x="259.2" y="1054.0" font-size="13" font-weight="400" fill="#5B6473" text-anchor="start">«extend»</text>
+<path d="M356 1049 H400" fill="none" stroke="#EA580C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-EA580C)"/>
+<text x="410.4" y="1054.0" font-size="13" font-weight="400" fill="#5B6473" text-anchor="start">«include»</text>
+<path d="M510 1049 H554" fill="none" stroke="#14171F" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#gen)"/>
+<text x="564.2" y="1054.0" font-size="13" font-weight="400" fill="#5B6473" text-anchor="start">Généralisation</text>
+</svg>

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" role="img" aria-label="Maquette V2, page 2 : Survol d'un panneau">
+<title>Maquette V2, page 2 : Survol d'un panneau</title>
+<defs></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="40.0" y="52.0" font-size="24" font-weight="600" fill="#14171F" text-anchor="start">Survol d'un panneau</text>
+<text x="40.0" y="78.0" font-size="14" font-weight="400" fill="#5B6473" text-anchor="start">Maquette V2 · page 2 sur 8 · Une bulle résume le panneau survolé ; son contenu dépend de l'état du panneau</text>
+<rect x="40.0" y="104.0" width="1200.0" height="56.0" rx="10" fill="#F4F5F7" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="60.0" y="137.0" font-size="11" font-weight="600" fill="#5B6473" text-anchor="start">LÉGENDE</text>
+<circle cx="151.0" cy="132.0" r="11" fill="#16A34A"/>
+<text x="151.0" y="136.5" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="170.0" y="137.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">Panneau libre</text>
+<circle cx="300.8" cy="132.0" r="11" fill="#F97316"/>
+<text x="300.8" y="136.5" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="319.8" y="137.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">Location qui expire bientôt</text>
+<circle cx="529.8" cy="132.0" r="11" fill="#DC2626"/>
+<text x="529.8" y="136.5" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="548.8" y="137.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">Panneau loué</text>
+<rect x="40.0" y="184.0" width="1200.0" height="636.0" rx="12" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<path d="M40.6 195.6 a11 11 0 0 1 11 -11 h1176.8 a11 11 0 0 1 11 11 v25 h-1198.8 z" fill="#F4F5F7"/>
+<path d="M40.0 220.0 H1240.0" fill="none" stroke="#C9CED6" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="56.0" y="207.0" font-size="13" font-weight="600" fill="#5B6473" text-anchor="start">Gestion de panneaux publicitaires</text>
+<svg x="56.0" y="236.0" width="852" height="532" viewBox="0 0 852 532">
+<rect width="852" height="532" rx="8" fill="#CBD5E1"/>
+<rect x="6" y="6" width="118" height="58" rx="6" fill="#DBEAFE"/>
+<rect x="6" y="116" width="118" height="158" rx="6" fill="#DBEAFE"/>
+<rect x="6" y="326" width="118" height="118" rx="6" fill="#DBEAFE"/>
+<rect x="6" y="496" width="118" height="30" rx="6" fill="#DBEAFE"/>
+<rect x="176" y="6" width="218" height="58" rx="6" fill="#DBEAFE"/>
+<rect x="176" y="116" width="218" height="158" rx="6" fill="#DBEAFE"/>
+<rect x="176" y="326" width="218" height="118" rx="6" fill="#DBEAFE"/>
+<rect x="176" y="496" width="218" height="30" rx="6" fill="#DBEAFE"/>
+<rect x="446" y="6" width="168" height="58" rx="6" fill="#DBEAFE"/>
+<rect x="446" y="116" width="168" height="158" rx="6" fill="#DBEAFE"/>
+<rect x="446" y="326" width="168" height="118" rx="6" fill="#DBEAFE"/>
+<rect x="446" y="496" width="168" height="30" rx="6" fill="#DBEAFE"/>
+<rect x="666" y="6" width="180" height="58" rx="6" fill="#DBEAFE"/>
+<rect x="666" y="116" width="180" height="158" rx="6" fill="#DBEAFE"/>
+<rect x="666" y="326" width="180" height="118" rx="6" fill="#DBEAFE"/>
+<rect x="666" y="496" width="180" height="30" rx="6" fill="#DBEAFE"/>
+<circle cx="60.0" cy="90.0" r="12" fill="#F97316" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="150.0" cy="200.0" r="12" fill="#16A34A" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="640.0" cy="220.0" r="12" fill="#DC2626" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="420.0" cy="380.0" r="12" fill="#16A34A" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="720.0" cy="470.0" r="12" fill="#F97316" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="150.0" cy="470.0" r="12" fill="#16A34A" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="290.0" cy="300.0" r="12" fill="#DC2626" stroke="#FFFFFF" stroke-width="3"/>
+</svg>
+<rect x="166.0" y="310.0" width="330" height="104" rx="10" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2" style="filter: drop-shadow(0 4px 10px rgba(20,23,31,.14))"/>
+<path d="M196.0 413.4 L206.0 421.0 L216.0 413.4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<path d="M197.0 413.4 H215.0" stroke="#FFFFFF" stroke-width="2.4"/>
+<circle cx="166.0" cy="310.0" r="11" fill="#16A34A"/>
+<text x="166.0" y="314.5" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="180.0" y="324.0" width="64.0" height="56.0" rx="8" fill="#F4F5F7" stroke="#C9CED6" stroke-width="1.0"/>
+<path d="M190.0 362.0 l14 -16 l10 10 l7 -7 l14 13 z" fill="#8A93A3"/>
+<circle cx="224.0" cy="340.0" r="5" fill="#8A93A3"/>
+<text x="258.0" y="338.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="start">Tarif :</text>
+<rect x="300.5" y="329.0" width="181.5" height="10.0" rx="3" fill="#EEF0F3" stroke="none" stroke-width="0.0"/>
+<text x="258.0" y="357.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="start">Localisation :</text>
+<rect x="342.5" y="348.0" width="139.5" height="10.0" rx="3" fill="#EEF0F3" stroke="none" stroke-width="0.0"/>
+<text x="258.0" y="376.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="start">Réf. panneau :</text>
+<rect x="349.3" y="367.0" width="132.7" height="10.0" rx="3" fill="#EEF0F3" stroke="none" stroke-width="0.0"/>
+<text x="258.0" y="395.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="start">Durée location :</text>
+<rect x="357.2" y="386.0" width="124.8" height="10.0" rx="3" fill="#EEF0F3" stroke="none" stroke-width="0.0"/>
+<rect x="526.0" y="292.0" width="330" height="142" rx="10" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2" style="filter: drop-shadow(0 4px 10px rgba(20,23,31,.14))"/>
+<path d="M686.0 433.4 L696.0 441.0 L706.0 433.4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<path d="M687.0 433.4 H705.0" stroke="#FFFFFF" stroke-width="2.4"/>
+<circle cx="526.0" cy="292.0" r="11" fill="#DC2626"/>
+<text x="526.0" y="296.5" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="540.0" y="306.0" width="64.0" height="56.0" rx="8" fill="#F4F5F7" stroke="#C9CED6" stroke-width="1.0"/>
+<path d="M550.0 344.0 l14 -16 l10 10 l7 -7 l14 13 z" fill="#8A93A3"/>
+<circle cx="584.0" cy="322.0" r="5" fill="#8A93A3"/>
+<text x="618.0" y="320.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="start">Tarif :</text>
+<rect x="660.5" y="311.0" width="181.5" height="10.0" rx="3" fill="#EEF0F3" stroke="none" stroke-width="0.0"/>
+<text x="618.0" y="339.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="start">Localisation :</text>
+<rect x="702.5" y="330.0" width="139.5" height="10.0" rx="3" fill="#EEF0F3" stroke="none" stroke-width="0.0"/>
+<text x="618.0" y="358.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="start">Réf. panneau :</text>
+<rect x="709.3" y="349.0" width="132.7" height="10.0" rx="3" fill="#EEF0F3" stroke="none" stroke-width="0.0"/>
+<text x="618.0" y="377.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="start">Durée location :</text>
+<rect x="717.2" y="368.0" width="124.8" height="10.0" rx="3" fill="#EEF0F3" stroke="none" stroke-width="0.0"/>
+<text x="618.0" y="396.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="start">Locataire :</text>
+<rect x="687.5" y="387.0" width="154.5" height="10.0" rx="3" fill="#EEF0F3" stroke="none" stroke-width="0.0"/>
+<text x="618.0" y="415.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="start">Description du contenu :</text>
+<rect x="767.1" y="406.0" width="74.9" height="10.0" rx="3" fill="#EEF0F3" stroke="none" stroke-width="0.0"/>
+<rect x="556.0" y="523.0" width="330" height="161" rx="10" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2" style="filter: drop-shadow(0 4px 10px rgba(20,23,31,.14))"/>
+<path d="M766.0 683.4 L776.0 691.0 L786.0 683.4" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<path d="M767.0 683.4 H785.0" stroke="#FFFFFF" stroke-width="2.4"/>
+<circle cx="556.0" cy="523.0" r="11" fill="#F97316"/>
+<text x="556.0" y="527.5" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">2</text>
+<rect x="570.0" y="537.0" width="64.0" height="56.0" rx="8" fill="#F4F5F7" stroke="#C9CED6" stroke-width="1.0"/>
+<path d="M580.0 575.0 l14 -16 l10 10 l7 -7 l14 13 z" fill="#8A93A3"/>
+<circle cx="614.0" cy="553.0" r="5" fill="#8A93A3"/>
+<text x="648.0" y="551.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="start">Tarif :</text>
+<rect x="690.5" y="542.0" width="181.5" height="10.0" rx="3" fill="#EEF0F3" stroke="none" stroke-width="0.0"/>
+<text x="648.0" y="570.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="start">Localisation :</text>
+<rect x="732.5" y="561.0" width="139.5" height="10.0" rx="3" fill="#EEF0F3" stroke="none" stroke-width="0.0"/>
+<text x="648.0" y="589.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="start">Réf. panneau :</text>
+<rect x="739.3" y="580.0" width="132.7" height="10.0" rx="3" fill="#EEF0F3" stroke="none" stroke-width="0.0"/>
+<text x="648.0" y="608.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="start">Durée location :</text>
+<rect x="747.2" y="599.0" width="124.8" height="10.0" rx="3" fill="#EEF0F3" stroke="none" stroke-width="0.0"/>
+<text x="648.0" y="627.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="start">Locataire :</text>
+<rect x="717.5" y="618.0" width="154.5" height="10.0" rx="3" fill="#EEF0F3" stroke="none" stroke-width="0.0"/>
+<text x="648.0" y="646.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="start">Description du contenu :</text>
+<rect x="797.1" y="637.0" width="74.9" height="10.0" rx="3" fill="#EEF0F3" stroke="none" stroke-width="0.0"/>
+<text x="648.0" y="665.0" font-size="12" font-weight="400" fill="#5B6473" text-anchor="start">Temps restant :</text>
+<rect x="745.6" y="656.0" width="126.4" height="10.0" rx="3" fill="#EEF0F3" stroke="none" stroke-width="0.0"/>
+<rect x="924.0" y="236.0" width="300.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="1074.0" y="260.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="middle">Voir liste clients</text>
+<rect x="924.0" y="286.0" width="300.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="1074.0" y="310.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="middle">Voir liste panneaux</text>
+<rect x="924.0" y="336.0" width="300.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="1074.0" y="360.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="middle">Recherche adresse</text>
+<rect x="924.0" y="386.0" width="300.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="1074.0" y="410.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="middle">Ajouter panneaux</text>
+<rect x="924.0" y="436.0" width="300.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="1074.0" y="460.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="middle">Enregistrer clients</text>
+<rect x="924.0" y="486.0" width="300.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="1074.0" y="510.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="middle">Changer Map</text>
+<rect x="924.0" y="536.0" width="300.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="1074.0" y="560.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="middle">Ajouter Map</text>
+</svg>

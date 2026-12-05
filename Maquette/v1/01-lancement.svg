@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" role="img" aria-label="Maquette V1, page 1 : Au lancement">
+<title>Maquette V1, page 1 : Au lancement</title>
+<defs></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="40.0" y="52.0" font-size="24" font-weight="600" fill="#14171F" text-anchor="start">Au lancement</text>
+<text x="40.0" y="78.0" font-size="14" font-weight="400" fill="#5B6473" text-anchor="start">Maquette V1 · page 1 sur 7 · Écran principal : la carte des panneaux et les actions</text>
+<rect x="40.0" y="104.0" width="1200.0" height="56.0" rx="10" fill="#F4F5F7" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="60.0" y="137.0" font-size="11" font-weight="600" fill="#5B6473" text-anchor="start">LÉGENDE</text>
+<circle cx="150.0" cy="132.0" r="9" fill="#16A34A" stroke="#FFFFFF" stroke-width="3"/>
+<text x="168.0" y="137.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">Panneau libre</text>
+<circle cx="297.8" cy="132.0" r="9" fill="#F97316" stroke="#FFFFFF" stroke-width="3"/>
+<text x="315.8" y="137.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">Location qui expire bientôt</text>
+<circle cx="524.8" cy="132.0" r="9" fill="#DC2626" stroke="#FFFFFF" stroke-width="3"/>
+<text x="542.8" y="137.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">Panneau loué</text>
+<rect x="40.0" y="184.0" width="1200.0" height="636.0" rx="12" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<path d="M40.6 195.6 a11 11 0 0 1 11 -11 h1176.8 a11 11 0 0 1 11 11 v25 h-1198.8 z" fill="#F4F5F7"/>
+<path d="M40.0 220.0 H1240.0" fill="none" stroke="#C9CED6" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="56.0" y="207.0" font-size="13" font-weight="600" fill="#5B6473" text-anchor="start">Gestion de panneaux publicitaires</text>
+<svg x="56.0" y="236.0" width="852" height="532" viewBox="0 0 852 532">
+<rect width="852" height="532" rx="8" fill="#CBD5E1"/>
+<rect x="6" y="6" width="118" height="58" rx="6" fill="#DBEAFE"/>
+<rect x="6" y="116" width="118" height="158" rx="6" fill="#DBEAFE"/>
+<rect x="6" y="326" width="118" height="118" rx="6" fill="#DBEAFE"/>
+<rect x="6" y="496" width="118" height="30" rx="6" fill="#DBEAFE"/>
+<rect x="176" y="6" width="218" height="58" rx="6" fill="#DBEAFE"/>
+<rect x="176" y="116" width="218" height="158" rx="6" fill="#DBEAFE"/>
+<rect x="176" y="326" width="218" height="118" rx="6" fill="#DBEAFE"/>
+<rect x="176" y="496" width="218" height="30" rx="6" fill="#DBEAFE"/>
+<rect x="446" y="6" width="168" height="58" rx="6" fill="#DBEAFE"/>
+<rect x="446" y="116" width="168" height="158" rx="6" fill="#DBEAFE"/>
+<rect x="446" y="326" width="168" height="118" rx="6" fill="#DBEAFE"/>
+<rect x="446" y="496" width="168" height="30" rx="6" fill="#DBEAFE"/>
+<rect x="666" y="6" width="180" height="58" rx="6" fill="#DBEAFE"/>
+<rect x="666" y="116" width="180" height="158" rx="6" fill="#DBEAFE"/>
+<rect x="666" y="326" width="180" height="118" rx="6" fill="#DBEAFE"/>
+<rect x="666" y="496" width="180" height="30" rx="6" fill="#DBEAFE"/>
+<circle cx="60.0" cy="90.0" r="12" fill="#F97316" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="150.0" cy="200.0" r="12" fill="#16A34A" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="640.0" cy="220.0" r="12" fill="#DC2626" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="420.0" cy="380.0" r="12" fill="#16A34A" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="720.0" cy="470.0" r="12" fill="#F97316" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="150.0" cy="470.0" r="12" fill="#16A34A" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="290.0" cy="300.0" r="12" fill="#DC2626" stroke="#FFFFFF" stroke-width="3"/>
+</svg>
+<rect x="924.0" y="236.0" width="300.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="1074.0" y="260.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="middle">Voir liste clients</text>
+<rect x="924.0" y="286.0" width="300.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="1074.0" y="310.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="middle">Enregistrer clients</text>
+<rect x="924.0" y="336.0" width="300.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="1074.0" y="360.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="middle">Recherche adresse</text>
+<rect x="924.0" y="386.0" width="300.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="1074.0" y="410.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="middle">Ajouter panneau</text>
+<rect x="924.0" y="436.0" width="300.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="1074.0" y="460.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="middle">Supprimer</text>
+<rect x="924.0" y="486.0" width="300.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="1074.0" y="510.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="middle">Changer Map</text>
+</svg>
