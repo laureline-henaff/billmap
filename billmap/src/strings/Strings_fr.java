@@ -23,7 +23,7 @@ public class Strings_fr extends Strings {
         if (key.equals("whatNameMap")) return "Quel nom voulez-vous donner à cette carte ?";
         if (key.equals("changeMap")) return "Changer de carte";
         if (key.equals("cancel")) return "Annuler";
-        if (key.equals("addMap...")) return "Ajouter carte...";
+        if (key.equals("addMap...")) return "Ajouter une carte…";
         if (key.equals("close")) return "Fermer";
         if (key.equals("newMap")) return "Nouvelle carte";
         if (key.equals("map")) return "Carte";
@@ -56,6 +56,8 @@ public class Strings_fr extends Strings {
         if (key.equals("cancelRental")) return "Annuler la location";
         if (key.equals("selectBillboard")) return "Sélectionnez un panneau sur la carte";
         if (key.equals("selectBillboardHint")) return "Cliquez sur une pastille pour voir sa fiche et gérer sa location.";
+        if (key.equals("open")) return "Ouvrir";
+        if (key.equals("changeMapHint")) return "Ouvrez une carte enregistrée, ou créez-en une à partir d'une image.";
         return null;
     }
 

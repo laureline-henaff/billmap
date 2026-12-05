@@ -137,7 +137,8 @@ public class MainStage extends Stage implements Displayable {
         billboardsCount = new Label("0");
         billboardsCount.getStyleClass().add("nav-count");
         Button billboardsItem = navItem(Ui.ICON_BILLBOARD, strings.getString("billboards"), billboardsCount);
-        billboardsItem.setOnAction(event -> new BillboardListStage().show());
+        billboardsItem.setOnAction(event -> new BillboardListStage(
+                mapNode != null ? mapNode.getMap().getBillboards() : new java.util.ArrayList<>()).show());
 
         Button clientsItem = navItem(Ui.ICON_CLIENTS, strings.getString("clients"), null);
         clientsItem.setOnAction(event -> {

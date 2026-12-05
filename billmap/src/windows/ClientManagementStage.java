@@ -3,14 +3,15 @@ package windows;
 import javafx.collections.FXCollections;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonBar;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import main.Client;
+import nodes.Ui;
 
 import java.util.ArrayList;
 
@@ -20,10 +21,10 @@ import java.util.ArrayList;
  * @author Yanis Buis
  */
 public class ClientManagementStage extends Stage {
-    private AnchorPane root;
+    private BorderPane root;
+    private Label count;
     private TableView<Client> clientsTable;
     private ArrayList<Client> clients;
-    private ButtonBar buttonBar;
     private Button addBtn;
     private Button deleteBtn;
     private Button modifyBtn;
@@ -35,15 +36,15 @@ public class ClientManagementStage extends Stage {
         ownerWindow = owner;
         setTitle("Gérer les clients");
         initModality(Modality.APPLICATION_MODAL);
-        setMinWidth(800);
-        setMinHeight(500);
         setResizable(false);
-        root = new AnchorPane();
         initTable();
         setButtons();
 
-        setScene(new Scene(root));
-        nodes.Ui.style(getScene());
+        count = new Label();
+        root = Ui.dialog("Clients", count, clientsTable, addBtn, Ui.spacer(), modifyBtn, deleteBtn, backBtn);
+        updateCount();
+        setScene(new Scene(root, 900, 560));
+        Ui.style(getScene());
     }
 
     private void initTable() {
@@ -51,6 +52,7 @@ public class ClientManagementStage extends Stage {
         //TODO: translate all
         TableColumn<Client, String> idCol = new TableColumn<>("ID");
         idCol.setCellValueFactory(new PropertyValueFactory<>("id"));
+        idCol.setMaxWidth(80);
 
         TableColumn<Client, String> nameCol = new TableColumn<>("Nom");
         nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
@@ -78,15 +80,13 @@ public class ClientManagementStage extends Stage {
             }
         });
 
-        root.getChildren().add(clientsTable);
-        AnchorPane.setLeftAnchor(clientsTable, 0.0);
-        AnchorPane.setTopAnchor(clientsTable, 0.0);
-        AnchorPane.setRightAnchor(clientsTable, 0.0);
-        AnchorPane.setBottomAnchor(clientsTable, 50.0);
+        clientsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        clientsTable.setPlaceholder(new Label("Aucun client pour l'instant. Ajoutez-en un avec « Nouveau client »."));
     }
 
     private void setButtons() {
-        addBtn = new Button("Nouveau Client...");
+        addBtn = new Button("Nouveau client");
+        addBtn.getStyleClass().add("primary");
         addBtn.setOnAction(event -> {
             //Let the user create a new Client and wait for the creation to update the list
             new AddClientStage().showAndWait();
@@ -94,6 +94,7 @@ public class ClientManagementStage extends Stage {
         });
 
         deleteBtn = new Button("Supprimer");
+        deleteBtn.getStyleClass().add("danger");
         deleteBtn.setDisable(true);
         deleteBtn.setOnAction(event -> {
             ownerWindow.getMapNode().getMap().getClients().remove(clientsTable.getSelectionModel().getSelectedItem());
@@ -107,21 +108,20 @@ public class ClientManagementStage extends Stage {
             updateList();
         });
 
-        backBtn = new Button("Retour");
+        backBtn = new Button("Fermer");
+        backBtn.setCancelButton(true);
         backBtn.setOnAction(event -> close());
 
-        buttonBar = new ButtonBar();
-
-        buttonBar.getButtons().addAll(addBtn, modifyBtn, deleteBtn, backBtn);
-        buttonBar.setButtonMinWidth(130);
-
-        root.getChildren().add(buttonBar);
-        AnchorPane.setRightAnchor(buttonBar, 10.0);
-        AnchorPane.setBottomAnchor(buttonBar, 10.0);
     }
 
     private void updateList() {
         clients = ownerWindow.getMapNode().getMap().getClients();
         clientsTable.setItems(FXCollections.observableArrayList(clients));
+        updateCount();
+    }
+
+    private void updateCount() {
+        int n = clients.size();
+        count.setText(n == 0 ? "Aucun client sur cette carte." : n + (n > 1 ? " clients" : " client") + " sur cette carte.");
     }
 }

@@ -1,6 +1,14 @@
 package nodes;
 
+import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.shape.SVGPath;
 
 import java.net.URL;
@@ -43,5 +51,45 @@ public final class Ui {
         icon.setContent(path);
         icon.getStyleClass().add("icon");
         return icon;
+    }
+
+    /**
+     * Layout shared by the secondary windows: a title, a content and a bar of buttons at the bottom
+     *
+     * @param title    the title shown at the top of the window
+     * @param subtitle a short explanation under the title, or null
+     * @param content  the content of the window
+     * @param footer   the buttons of the bottom bar; use {@link #spacer()} to push the next ones to the right
+     * @return the root of the window
+     */
+    public static BorderPane dialog(String title, Label subtitle, Node content, Node... footer) {
+        Label titleLbl = new Label(title);
+        titleLbl.getStyleClass().add("dialog-title");
+        VBox header = new VBox(titleLbl);
+        header.getStyleClass().add("dialog-header");
+        if (subtitle != null) {
+            subtitle.getStyleClass().add("muted");
+            subtitle.setWrapText(true);
+            header.getChildren().add(subtitle);
+        }
+
+        StackPane body = new StackPane(content);
+        body.getStyleClass().add("dialog-content");
+
+        HBox bar = new HBox(footer);
+        bar.getStyleClass().add("dialog-footer");
+
+        BorderPane root = new BorderPane(body, header, null, bar, null);
+        root.getStyleClass().add("dialog");
+        return root;
+    }
+
+    /**
+     * @return an empty space that grows, to separate the buttons of a bar
+     */
+    public static Region spacer() {
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        return spacer;
     }
 }

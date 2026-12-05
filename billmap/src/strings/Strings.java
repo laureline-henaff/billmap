@@ -23,7 +23,7 @@ public class Strings extends ResourceBundle {
         if (key.equals("whatNameMap")) return "How would you like to name this map ?";
         if (key.equals("changeMap")) return "Change map";
         if (key.equals("cancel")) return "Cancel";
-        if (key.equals("addMap...")) return "Add map...";
+        if (key.equals("addMap...")) return "Add a map…";
         if(key.equals("close")) return "Close";
         if(key.equals("newMap")) return "New map";
         if (key.equals("map")) return "Map";
@@ -56,6 +56,8 @@ public class Strings extends ResourceBundle {
         if (key.equals("cancelRental")) return "Cancel the rental";
         if (key.equals("selectBillboard")) return "Select a billboard on the map";
         if (key.equals("selectBillboardHint")) return "Click a pin to see its details and manage its rental.";
+        if (key.equals("open")) return "Open";
+        if (key.equals("changeMapHint")) return "Open a saved map, or create one from an image.";
 
         return null;
     }
@@ -67,6 +69,6 @@ public class Strings extends ResourceBundle {
 
     @Override
     protected Set<String> handleKeySet() {
-        return new HashSet<>(Arrays.asList("title", "file", "edit", "delete", "save", "whatNameMap", "changeMap", "cancel", "addMap...", "close", "newMap", "map", "billboards", "clients", "shortcuts", "addClient", "search", "newBillboard", "available", "soonAvailable", "rented", "rightClickHint", "noMap", "zoomIn", "zoomOut", "addBillboardHere", "deleteBillboard", "billboardNo", "price", "minDuration", "days", "client", "content", "amount", "noPhoto", "reserve", "renew", "modify", "cancelRental", "selectBillboard", "selectBillboardHint"));
+        return new HashSet<>(Arrays.asList("title", "file", "edit", "delete", "save", "whatNameMap", "changeMap", "cancel", "addMap...", "close", "newMap", "map", "billboards", "clients", "shortcuts", "addClient", "search", "newBillboard", "available", "soonAvailable", "rented", "rightClickHint", "noMap", "zoomIn", "zoomOut", "addBillboardHere", "deleteBillboard", "billboardNo", "price", "minDuration", "days", "client", "content", "amount", "noPhoto", "reserve", "renew", "modify", "cancelRental", "selectBillboard", "selectBillboardHint", "open", "changeMapHint"));
     }
 }
