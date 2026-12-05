@@ -14,10 +14,11 @@ billmap est une application de bureau JavaFX qui sert à gérer le parc de panne
 
 ## Fonctionnalités
 
-- **Cartes** : créer une carte à partir d'une image, en changer, l'enregistrer et la recharger (fichiers stockés dans le dossier `maps/`).
-- **Panneaux** : ajouter un panneau d'un clic droit sur la carte, le supprimer de la même façon. Chaque panneau s'affiche sous forme de point ; un clic ouvre sa fiche (tarif, adresse, référence) et les actions de location selon son état : disponible, bientôt disponible ou loué.
+- **Cartes** : créer une carte à partir d'une image, en changer, l'enregistrer et la recharger (fichiers stockés dans le dossier `maps/`). La carte se déplace en la faisant glisser et se zoome à la molette ou avec les boutons + et −.
+- **Panneaux** : ajouter un panneau d'un clic droit sur la carte ou avec le bouton « Nouveau panneau », le supprimer d'un clic droit sur sa pastille. Chaque panneau s'affiche sous forme de pastille numérotée, dont la couleur indique l'état : bleu pour disponible, jaune pour bientôt libre, gris foncé pour loué. Un clic ouvre sa fiche dans le panneau de droite (adresse, tarif, durée minimale, client et location).
+- **Filtres et recherche** : la légende de la carte affiche ou masque les panneaux par état, et la barre de recherche filtre par référence, adresse ou client.
 - **Clients** : ajouter, modifier et supprimer les clients d'une carte (nom, adresse, e-mail, téléphone).
-- **Locations** : réserver un panneau, renouveler, modifier ou annuler une location.
+- **Locations** : la fiche d'un panneau propose de le réserver, de renouveler, modifier ou annuler sa location. Ces boutons ne sont pas encore reliés à des actions.
 - **Vue « StreetView »** : prototype de vue 3D.
 - **Interface bilingue** : français et anglais.
 

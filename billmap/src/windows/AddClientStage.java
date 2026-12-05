@@ -47,6 +47,7 @@ public class AddClientStage extends Stage implements Displayable {
         setFields();
         setButtons();
         setScene(new Scene(root));
+        nodes.Ui.style(getScene());
         setMinWidth(550);
         setMinHeight(350);
         setResizable(false);

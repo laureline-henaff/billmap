@@ -47,6 +47,7 @@ public class MapChanger extends Stage implements Displayable {
         root = new AnchorPane();
         scene = new Scene(root);
         setScene(scene);
+        nodes.Ui.style(scene);
         setResizable(false);
         setWidth(500);
         setHeight(500);

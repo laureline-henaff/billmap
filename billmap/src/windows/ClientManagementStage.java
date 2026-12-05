@@ -43,6 +43,7 @@ public class ClientManagementStage extends Stage {
         setButtons();
 
         setScene(new Scene(root));
+        nodes.Ui.style(getScene());
     }
 
     private void initTable() {

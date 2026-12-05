@@ -33,6 +33,7 @@ public class BillboardListStage extends Stage implements Displayable {
         this.setTitle("Liste des panneaux");
         scene = new Scene(root);
         this.setScene(scene);
+        nodes.Ui.style(scene);
         this.getIcons().add(icon);
         this.setResizable(true);
         this.setHeight(600);
