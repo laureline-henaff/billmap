@@ -59,11 +59,13 @@ Nos partenaires potentiels sont les communes, les villes, les agglomérations, l
 
 **Contrainte** : réaliser une application de gestion de panneaux publicitaires complète, sans prérequis, accessible, et dans un délai restreint.
 
-**Exclusions** :
+**Exclusions** : trois fonctions étaient exclues du projet en 2019. Deux ont été réalisées depuis.
 
-- Street View
-- Rendu visuel soigné (aspect graphique)
-- Recherche d'un panneau à partir d'une adresse
+| Exclusion de 2019 | Dans l'application actuelle |
+|---|---|
+| Street View | **Toujours exclue.** Le code contient un prototype de vue 3D (`StreetView.java` : quatre blocs qu'on fait tourner à la souris), mais aucune fenêtre de l'application ne l'ouvre. |
+| Rendu visuel soigné (aspect graphique) | **Réalisé.** L'interface JavaFX a été modernisée avec une feuille de style (`billmap.css`), des icônes et des pastilles de couleur selon l'état des panneaux. |
+| Recherche d'un panneau à partir d'une adresse | **Réalisée.** La barre de recherche filtre les panneaux par référence, adresse ou client. |
 
 ### C) Maquette du logiciel
 
