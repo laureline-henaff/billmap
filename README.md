@@ -38,7 +38,8 @@ billmap est une application de bureau JavaFX qui sert à gérer le parc de panne
 | `billmap/src/strings` | Textes de l'interface (français et anglais) |
 | `MAP/` | Exemples de cartes |
 | `Diagrammes/` | Diagrammes de gestion de projet et modèles UML, en PNG et SVG (voir [Diagrammes](#diagrammes)) |
-| `Documents textes/`, `Maquette/` | Fiche de définition, besoins, matrice RACI, maquettes |
+| `Documents textes/` | Fiche de définition, besoins, matrice RACI |
+| `Maquette/` | Maquettes des écrans, en PDF, PNG et SVG (voir [Maquettes](#maquettes)) |
 
 ## Diagrammes
 
@@ -74,6 +75,17 @@ Version finale :
 ![Diagramme de cas d'utilisation, version 5](Diagrammes/cas-utilisation-v5.png)
 
 ![Diagramme de classes, version 5](Diagrammes/classes-v5.png)
+
+## Maquettes
+
+Les maquettes décrivent les écrans prévus pour l'application, une situation par page. Elles existent en deux versions, chacune en PDF (toutes les pages) et en une image PNG et SVG par page.
+
+| Version | PDF | Pages |
+| --- | --- | --- |
+| V1 (avril 2019) | [`maquette-v1.pdf`](Maquette/maquette-v1.pdf) | Lancement, survol d'un panneau, liste des clients, enregistrement d'un client, clic sur un panneau libre, bientôt libre ou loué (dossier [`Maquette/v1`](Maquette/v1)) |
+| V2 (juin 2019) | [`maquette-v2.pdf`](Maquette/maquette-v2.pdf) | Les mêmes, plus la liste des panneaux, l'ajout de cartes et le choix de la langue (dossier [`Maquette/v2`](Maquette/v2)) |
+
+![Maquette V2, écran au lancement](Maquette/v2/01-lancement.png)
 
 ## Lancer l'application
 
