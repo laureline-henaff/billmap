@@ -37,7 +37,7 @@ billmap est une application de bureau JavaFX qui sert à gérer le parc de panne
 | `billmap/src/nodes` | Composants graphiques de la carte et des panneaux |
 | `billmap/src/strings` | Textes de l'interface (français et anglais) |
 | `MAP/` | Exemples de cartes |
-| `Diagrammes/` | Bête à cornes, WBS, OBS, PERT, GANTT, SNI, cas d'utilisation et modèles UML BOUML (`Gestion_Panneaux_pub*.zip`, avec un diagramme de cas d'utilisation et un diagramme de classes par version, en PNG et SVG) |
+| `Diagrammes/` | Bête à cornes, WBS, OBS, PERT, GANTT, SNI, cas d'utilisation et modèles UML BOUML (`Gestion_Panneaux_pub*.zip`, redessinés dans `cas-utilisation-vN` et `classes-vN`, en PNG et SVG) |
 | `Documents textes/`, `Maquette/` | Fiche de définition, besoins, matrice RACI, maquettes |
 
 ## Lancer l'application
