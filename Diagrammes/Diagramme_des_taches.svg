@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="703" viewBox="0 0 1360 703" font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" role="img" aria-label="Diagramme des tâches (WBS) du projet de gestion de panneaux publicitaires">
+<title>Diagramme des tâches (WBS) du projet de gestion de panneaux publicitaires</title>
+<defs></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="40.0" y="52.0" font-size="24" font-weight="600" fill="#14171F" text-anchor="start">Diagramme des tâches</text>
+<text x="40.0" y="78.0" font-size="14" font-weight="400" fill="#5B6473" text-anchor="start">Découpage du projet par fonctionnalités (WBS)</text>
+<rect x="483.5" y="112.0" width="393.0" height="63.0" rx="10" fill="#14171F" stroke="#14171F" stroke-width="1.4"/>
+<text x="680.0" y="137.0" font-size="11" font-weight="600" fill="#C9CED6" text-anchor="middle">PROJET</text>
+<text x="680.0" y="158.0" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Gestion des panneaux publicitaires d'une ville</text>
+<path d="M680.0 175.0 V203.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M188.0 203.0 H1172.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M188.0 203.0 V231.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="38.0" y="231.0" width="300.0" height="63.0" rx="10" fill="#EEF2FF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="52.0" y="256.0" font-size="11" font-weight="600" fill="#1D4ED8" text-anchor="start">LOT 1</text>
+<text x="52.0" y="277.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="start">Gestion des emplacements</text>
+<rect x="64.0" y="312.0" width="274.0" height="63.0" rx="10" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="78.0" y="337.0" font-size="11" font-weight="600" fill="#5B6473" text-anchor="start">SOUS-LOT 1.1</text>
+<text x="78.0" y="358.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="start">Ajouter des panneaux</text>
+<path d="M52.0 338.0 H64.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="64.0" y="389.0" width="274.0" height="63.0" rx="10" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="78.0" y="414.0" font-size="11" font-weight="600" fill="#5B6473" text-anchor="start">SOUS-LOT 1.2</text>
+<text x="78.0" y="435.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="start">Gérer les panneaux existants</text>
+<path d="M52.0 415.0 H64.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M52.0 294.0 V415.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M516.0 203.0 V231.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="366.0" y="231.0" width="300.0" height="63.0" rx="10" fill="#EEF2FF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="380.0" y="256.0" font-size="11" font-weight="600" fill="#1D4ED8" text-anchor="start">LOT 2</text>
+<text x="380.0" y="277.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="start">Gestion de la location des panneaux</text>
+<rect x="392.0" y="312.0" width="274.0" height="63.0" rx="10" fill="#F4F5F7" stroke="#C9CED6" stroke-width="1.4"/>
+<text x="406.0" y="337.0" font-size="11" font-weight="600" fill="#5B6473" text-anchor="start">SOUS-LOT 2.1</text>
+<text x="406.0" y="358.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="start">Location</text>
+<path d="M380.0 338.0 H392.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="418.0" y="389.0" width="248.0" height="82.0" rx="10" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="432.0" y="414.0" font-size="11" font-weight="600" fill="#5B6473" text-anchor="start">SOUS-LOT 2.1.1</text>
+<text x="432.0" y="435.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="start">Afficher la facture</text>
+<text x="432.0" y="454.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="start">correspondant à la location</text>
+<path d="M406.0 415.0 H418.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="418.0" y="485.0" width="248.0" height="82.0" rx="10" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="432.0" y="510.0" font-size="11" font-weight="600" fill="#5B6473" text-anchor="start">SOUS-LOT 2.1.2</text>
+<text x="432.0" y="531.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="start">Utilisation de la location</text>
+<text x="432.0" y="550.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="start">(réservation)</text>
+<path d="M406.0 511.0 H418.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M406.0 375.0 V511.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="392.0" y="581.0" width="274.0" height="82.0" rx="10" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="406.0" y="606.0" font-size="11" font-weight="600" fill="#5B6473" text-anchor="start">SOUS-LOT 2.2</text>
+<text x="406.0" y="627.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="start">Consulter la liste des panneaux</text>
+<text x="406.0" y="646.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="start">loués</text>
+<path d="M380.0 607.0 H392.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M380.0 294.0 V607.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M844.0 203.0 V231.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="694.0" y="231.0" width="300.0" height="63.0" rx="10" fill="#EEF2FF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="708.0" y="256.0" font-size="11" font-weight="600" fill="#1D4ED8" text-anchor="start">LOT 3</text>
+<text x="708.0" y="277.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="start">Gestion de la liste des clients</text>
+<rect x="720.0" y="312.0" width="274.0" height="63.0" rx="10" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="734.0" y="337.0" font-size="11" font-weight="600" fill="#5B6473" text-anchor="start">SOUS-LOT 3.1</text>
+<text x="734.0" y="358.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="start">Gestion d'un client</text>
+<path d="M708.0 338.0 H720.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="720.0" y="389.0" width="274.0" height="63.0" rx="10" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="734.0" y="414.0" font-size="11" font-weight="600" fill="#5B6473" text-anchor="start">SOUS-LOT 3.2</text>
+<text x="734.0" y="435.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="start">Gestion de la facture de la location</text>
+<path d="M708.0 415.0 H720.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M708.0 294.0 V415.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M1172.0 203.0 V231.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="1022.0" y="231.0" width="300.0" height="63.0" rx="10" fill="#EEF2FF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="1036.0" y="256.0" font-size="11" font-weight="600" fill="#1D4ED8" text-anchor="start">LOT 4</text>
+<text x="1036.0" y="277.0" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="start">Gestion des informations d'un panneau</text>
+<rect x="1048.0" y="312.0" width="274.0" height="63.0" rx="10" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="1062.0" y="337.0" font-size="11" font-weight="600" fill="#5B6473" text-anchor="start">SOUS-LOT 4.1</text>
+<text x="1062.0" y="358.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="start">Information au survol</text>
+<path d="M1036.0 338.0 H1048.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="1048.0" y="389.0" width="274.0" height="82.0" rx="10" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="1062.0" y="414.0" font-size="11" font-weight="600" fill="#5B6473" text-anchor="start">SOUS-LOT 4.2</text>
+<text x="1062.0" y="435.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="start">Informations complémentaires</text>
+<text x="1062.0" y="454.0" font-size="14" font-weight="600" fill="#14171F" text-anchor="start">après un clic</text>
+<path d="M1036.0 415.0 H1048.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M1036.0 294.0 V415.0" fill="none" stroke="#8A93A3" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

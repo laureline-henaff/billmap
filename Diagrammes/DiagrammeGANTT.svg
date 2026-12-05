@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="632" viewBox="0 0 1260 632" font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" role="img" aria-label="Diagramme de GANTT du projet, avril à juin 2019">
+<title>Diagramme de GANTT du projet, avril à juin 2019</title>
+<defs><marker id="arrow-8A93A3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A93A3"/></marker></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="40.0" y="52.0" font-size="24" font-weight="600" fill="#14171F" text-anchor="start">Diagramme de GANTT</text>
+<text x="40.0" y="78.0" font-size="14" font-weight="400" fill="#5B6473" text-anchor="start">Planning du projet, du 12 avril au 14 juin 2019 (durées en jours ouvrés)</text>
+<rect x="375.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="388.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="466.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="479.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="557.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="570.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="648.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="661.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="739.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="752.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="830.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="843.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="921.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="934.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="1012.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="1025.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="1103.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="1116.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="1194.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<rect x="1207.0" y="140.0" width="13.0" height="402.0" rx="0" fill="#F4F5F7" stroke="none" stroke-width="0.0"/>
+<path d="M401.0 140 V542" fill="none" stroke="#E3E6EB" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="405.0" y="158.0" font-size="11" font-weight="400" fill="#5B6473" text-anchor="start">S16 · 15/04</text>
+<path d="M492.0 140 V542" fill="none" stroke="#E3E6EB" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="496.0" y="158.0" font-size="11" font-weight="400" fill="#5B6473" text-anchor="start">S17 · 22/04</text>
+<path d="M583.0 140 V542" fill="none" stroke="#E3E6EB" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="587.0" y="158.0" font-size="11" font-weight="400" fill="#5B6473" text-anchor="start">S18 · 29/04</text>
+<text x="368.0" y="130.0" font-size="13" font-weight="600" fill="#14171F" text-anchor="start">avril 2019</text>
+<path d="M362.0 112 V140" fill="none" stroke="#C9CED6" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M674.0 140 V542" fill="none" stroke="#E3E6EB" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="678.0" y="158.0" font-size="11" font-weight="400" fill="#5B6473" text-anchor="start">S19 · 06/05</text>
+<path d="M765.0 140 V542" fill="none" stroke="#E3E6EB" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="769.0" y="158.0" font-size="11" font-weight="400" fill="#5B6473" text-anchor="start">S20 · 13/05</text>
+<path d="M856.0 140 V542" fill="none" stroke="#E3E6EB" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="860.0" y="158.0" font-size="11" font-weight="400" fill="#5B6473" text-anchor="start">S21 · 20/05</text>
+<path d="M947.0 140 V542" fill="none" stroke="#E3E6EB" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="951.0" y="158.0" font-size="11" font-weight="400" fill="#5B6473" text-anchor="start">S22 · 27/05</text>
+<text x="615.0" y="130.0" font-size="13" font-weight="600" fill="#14171F" text-anchor="start">mai 2019</text>
+<path d="M609.0 112 V140" fill="none" stroke="#C9CED6" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M1038.0 140 V542" fill="none" stroke="#E3E6EB" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="1042.0" y="158.0" font-size="11" font-weight="400" fill="#5B6473" text-anchor="start">S23 · 03/06</text>
+<path d="M1129.0 140 V542" fill="none" stroke="#E3E6EB" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="1133.0" y="158.0" font-size="11" font-weight="400" fill="#5B6473" text-anchor="start">S24 · 10/06</text>
+<text x="1018.0" y="130.0" font-size="13" font-weight="600" fill="#14171F" text-anchor="start">juin 2019</text>
+<path d="M1012.0 112 V140" fill="none" stroke="#C9CED6" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="48.0" y="158.0" font-size="12" font-weight="600" fill="#5B6473" text-anchor="start">Tâche</text>
+<text x="118.0" y="158.0" font-size="12" font-weight="600" fill="#5B6473" text-anchor="start">Début</text>
+<text x="204.0" y="158.0" font-size="12" font-weight="600" fill="#5B6473" text-anchor="start">Fin</text>
+<text x="290.0" y="158.0" font-size="12" font-weight="600" fill="#5B6473" text-anchor="start">Durée</text>
+<path d="M40 168 H1220.0" fill="none" stroke="#C9CED6" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="48.0" y="190.0" font-size="13" font-weight="600" fill="#9A3412" text-anchor="start">Début</text>
+<text x="118.0" y="190.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">12/04/19</text>
+<text x="204.0" y="190.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">12/04/19</text>
+<text x="290.0" y="190.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">0 j</text>
+<path d="M40 202 H1220.0" fill="none" stroke="#EEF0F3" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M368.5 178.0 l7 7 l-7 7 l-7 -7z" fill="#EA580C"/>
+<text x="48.0" y="224.0" font-size="13" font-weight="600" fill="#14171F" text-anchor="start">A</text>
+<text x="118.0" y="224.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">12/04/19</text>
+<text x="204.0" y="224.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">02/05/19</text>
+<text x="290.0" y="224.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">15 j</text>
+<path d="M40 236 H1220.0" fill="none" stroke="#EEF0F3" stroke-width="1.0" stroke-linejoin="round"/>
+<rect x="362.0" y="211.0" width="273.0" height="16.0" rx="4" fill="#1D4ED8" stroke="none" stroke-width="0.0"/>
+<text x="48.0" y="258.0" font-size="13" font-weight="600" fill="#9A3412" text-anchor="start">B</text>
+<text x="118.0" y="258.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">12/04/19</text>
+<text x="204.0" y="258.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">09/05/19</text>
+<text x="290.0" y="258.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">20 j</text>
+<path d="M40 270 H1220.0" fill="none" stroke="#EEF0F3" stroke-width="1.0" stroke-linejoin="round"/>
+<rect x="362.0" y="245.0" width="364.0" height="16.0" rx="4" fill="#EA580C" stroke="none" stroke-width="0.0"/>
+<text x="48.0" y="292.0" font-size="13" font-weight="600" fill="#14171F" text-anchor="start">C</text>
+<text x="118.0" y="292.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">03/05/19</text>
+<text x="204.0" y="292.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">09/05/19</text>
+<text x="290.0" y="292.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">5 j</text>
+<path d="M40 304 H1220.0" fill="none" stroke="#EEF0F3" stroke-width="1.0" stroke-linejoin="round"/>
+<rect x="635.0" y="279.0" width="91.0" height="16.0" rx="4" fill="#1D4ED8" stroke="none" stroke-width="0.0"/>
+<text x="48.0" y="326.0" font-size="13" font-weight="600" fill="#14171F" text-anchor="start">D</text>
+<text x="118.0" y="326.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">03/05/19</text>
+<text x="204.0" y="326.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">16/05/19</text>
+<text x="290.0" y="326.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">10 j</text>
+<path d="M40 338 H1220.0" fill="none" stroke="#EEF0F3" stroke-width="1.0" stroke-linejoin="round"/>
+<rect x="635.0" y="313.0" width="182.0" height="16.0" rx="4" fill="#1D4ED8" stroke="none" stroke-width="0.0"/>
+<text x="48.0" y="360.0" font-size="13" font-weight="600" fill="#9A3412" text-anchor="start">E</text>
+<text x="118.0" y="360.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">24/05/19</text>
+<text x="204.0" y="360.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">13/06/19</text>
+<text x="290.0" y="360.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">15 j</text>
+<path d="M40 372 H1220.0" fill="none" stroke="#EEF0F3" stroke-width="1.0" stroke-linejoin="round"/>
+<rect x="908.0" y="347.0" width="273.0" height="16.0" rx="4" fill="#EA580C" stroke="none" stroke-width="0.0"/>
+<text x="48.0" y="394.0" font-size="13" font-weight="600" fill="#14171F" text-anchor="start">F</text>
+<text x="118.0" y="394.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">12/04/19</text>
+<text x="204.0" y="394.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">02/05/19</text>
+<text x="290.0" y="394.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">15 j</text>
+<path d="M40 406 H1220.0" fill="none" stroke="#EEF0F3" stroke-width="1.0" stroke-linejoin="round"/>
+<rect x="362.0" y="381.0" width="273.0" height="16.0" rx="4" fill="#1D4ED8" stroke="none" stroke-width="0.0"/>
+<text x="48.0" y="428.0" font-size="13" font-weight="600" fill="#14171F" text-anchor="start">G</text>
+<text x="118.0" y="428.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">17/05/19</text>
+<text x="204.0" y="428.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">06/06/19</text>
+<text x="290.0" y="428.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">15 j</text>
+<path d="M40 440 H1220.0" fill="none" stroke="#EEF0F3" stroke-width="1.0" stroke-linejoin="round"/>
+<rect x="817.0" y="415.0" width="273.0" height="16.0" rx="4" fill="#1D4ED8" stroke="none" stroke-width="0.0"/>
+<text x="48.0" y="462.0" font-size="13" font-weight="600" fill="#9A3412" text-anchor="start">H</text>
+<text x="118.0" y="462.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">10/05/19</text>
+<text x="204.0" y="462.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">23/05/19</text>
+<text x="290.0" y="462.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">10 j</text>
+<path d="M40 474 H1220.0" fill="none" stroke="#EEF0F3" stroke-width="1.0" stroke-linejoin="round"/>
+<rect x="726.0" y="449.0" width="182.0" height="16.0" rx="4" fill="#EA580C" stroke="none" stroke-width="0.0"/>
+<text x="48.0" y="496.0" font-size="13" font-weight="600" fill="#9A3412" text-anchor="start">I</text>
+<text x="118.0" y="496.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">10/05/19</text>
+<text x="204.0" y="496.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">23/05/19</text>
+<text x="290.0" y="496.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">10 j</text>
+<path d="M40 508 H1220.0" fill="none" stroke="#EEF0F3" stroke-width="1.0" stroke-linejoin="round"/>
+<rect x="726.0" y="483.0" width="182.0" height="16.0" rx="4" fill="#EA580C" stroke="none" stroke-width="0.0"/>
+<text x="48.0" y="530.0" font-size="13" font-weight="600" fill="#9A3412" text-anchor="start">Fin</text>
+<text x="118.0" y="530.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">14/06/19</text>
+<text x="204.0" y="530.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">14/06/19</text>
+<text x="290.0" y="530.0" font-size="13" font-weight="400" fill="#14171F" text-anchor="start">0 j</text>
+<path d="M40 542 H1220.0" fill="none" stroke="#EEF0F3" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M1187.5 518.0 l7 7 l-7 7 l-7 -7z" fill="#EA580C"/>
+<path d="M371.5 192.0 V211.0" fill="none" stroke="#8A93A3" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<path d="M371.5 192.0 V245.0" fill="none" stroke="#8A93A3" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<path d="M638.0 382.0 V295.0" fill="none" stroke="#8A93A3" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<path d="M638.0 382.0 V329.0" fill="none" stroke="#8A93A3" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<path d="M911.0 450.0 V363.0" fill="none" stroke="#8A93A3" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<path d="M911.0 484.0 V363.0" fill="none" stroke="#8A93A3" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<path d="M911.0 294.0 V347.0" fill="none" stroke="#8A93A3" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<path d="M371.5 192.0 V381.0" fill="none" stroke="#8A93A3" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<path d="M820.0 328.0 V415.0" fill="none" stroke="#8A93A3" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<path d="M729.0 226.0 V449.0" fill="none" stroke="#8A93A3" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<path d="M729.0 260.0 V449.0" fill="none" stroke="#8A93A3" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<path d="M729.0 226.0 V483.0" fill="none" stroke="#8A93A3" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<path d="M729.0 260.0 V483.0" fill="none" stroke="#8A93A3" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<path d="M1190.5 362.0 V517.0" fill="none" stroke="#8A93A3" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<path d="M1190.5 430.0 V517.0" fill="none" stroke="#8A93A3" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#arrow-8A93A3)"/>
+<rect x="40.0" y="571.0" width="26.0" height="12.0" rx="3" fill="#1D4ED8" stroke="none" stroke-width="0.0"/>
+<text x="74.0" y="582.0" font-size="13" font-weight="400" fill="#5B6473" text-anchor="start">Tâche</text>
+<rect x="140.0" y="571.0" width="26.0" height="12.0" rx="3" fill="#EA580C" stroke="none" stroke-width="0.0"/>
+<text x="174.0" y="582.0" font-size="13" font-weight="400" fill="#5B6473" text-anchor="start">Tâche du chemin critique</text>
+<text x="370.0" y="582.0" font-size="13" font-weight="400" fill="#5B6473" text-anchor="start">Les bandes grises sont les week-ends.</text>
+</svg>
