@@ -38,7 +38,7 @@ billmap est une application de bureau JavaFX qui sert à gérer le parc de panne
 | `billmap/src/strings` | Textes de l'interface (français et anglais) |
 | `MAP/` | Exemples de cartes |
 | `Diagrammes/` | Diagrammes de gestion de projet et modèles UML, en PNG et SVG (voir [Diagrammes](#diagrammes)) |
-| `Documents textes/` | Fiche de définition, besoins, matrice RACI |
+| `Documents textes/` | Fiche de définition étendue, en [Markdown](Documents%20textes/fiche-de-definition.md) et en ODT d'origine |
 | `Maquette/` | Maquettes des écrans, en PDF, PNG et SVG (voir [Maquettes](#maquettes)) |
 
 ## Diagrammes
