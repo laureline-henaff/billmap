@@ -37,8 +37,43 @@ billmap est une application de bureau JavaFX qui sert à gérer le parc de panne
 | `billmap/src/nodes` | Composants graphiques de la carte et des panneaux |
 | `billmap/src/strings` | Textes de l'interface (français et anglais) |
 | `MAP/` | Exemples de cartes |
-| `Diagrammes/` | Bête à cornes, WBS, OBS, PERT, GANTT, SNI, cas d'utilisation (`cas-utilisation-vN`) et diagrammes de classes (`classes-vN`), en PNG et SVG |
+| `Diagrammes/` | Diagrammes de gestion de projet et modèles UML, en PNG et SVG (voir [Diagrammes](#diagrammes)) |
 | `Documents textes/`, `Maquette/` | Fiche de définition, besoins, matrice RACI, maquettes |
+
+## Diagrammes
+
+Les diagrammes du projet sont dans `Diagrammes/`. Chacun existe en PNG et en SVG ; le SVG sert de source modifiable.
+
+### Gestion de projet
+
+| Diagramme | Fichier | Contenu |
+| --- | --- | --- |
+| Bête à cornes | [`Bête_à_cornes.PNG`](Diagrammes/B%C3%AAte_%C3%A0_cornes.PNG) | Expression du besoin : à qui le système rend service, sur quoi il agit, dans quel but |
+| Diagramme des tâches (WBS) | [`Diagramme_des_taches.png`](Diagrammes/Diagramme_des_taches.png) | Découpage du projet en 4 lots et leurs sous-lots |
+| Diagramme des responsabilités (OBS) | [`diagrammeResponsabilites.png`](Diagrammes/diagrammeResponsabilites.png) | Répartition des lots entre les membres du groupe |
+| Réseau PERT | [`PertProject.png`](Diagrammes/PertProject.png) | Enchaînement des tâches et chemin critique (45 jours ouvrés) |
+| GANTT | [`DiagrammeGANTT.png`](Diagrammes/DiagrammeGANTT.png) | Planning du 12 avril au 14 juin 2019 |
+| SNI | [`SNI_panneaux__version1_.png`](Diagrammes/SNI_panneaux__version1_.png) | Schéma de navigation entre les écrans |
+
+![Diagramme de GANTT](Diagrammes/DiagrammeGANTT.png)
+
+### Modèle UML
+
+Le modèle UML a été réalisé avec BOUML en cinq versions successives, chacune avec un diagramme de cas d'utilisation et, à partir de la version 2, un diagramme de classes.
+
+| Version | Date | Cas d'utilisation | Classes | Nouveautés |
+| --- | --- | --- | --- | --- |
+| 1 | 23/04/2019 | [`cas-utilisation-v1.png`](Diagrammes/cas-utilisation-v1.png) | — | Premiers cas d'utilisation |
+| 2 | 30/04/2019 | [`cas-utilisation-v2.png`](Diagrammes/cas-utilisation-v2.png) | [`classes-v2.png`](Diagrammes/classes-v2.png) | Relations « extend » et « include », paiement ; classes Client, Panneau et Location |
+| 3 | 14/05/2019 | [`cas-utilisation-v3.png`](Diagrammes/cas-utilisation-v3.png) | [`classes-v3.png`](Diagrammes/classes-v3.png) | Cas « Gérer Maps » ; classes Map et Facture |
+| 4 | 28/05/2019 | [`cas-utilisation-v4.png`](Diagrammes/cas-utilisation-v4.png) | [`classes-v4.png`](Diagrammes/classes-v4.png) | Classe ListeMap |
+| 5 | 28/05/2019 | [`cas-utilisation-v5.png`](Diagrammes/cas-utilisation-v5.png) | [`classes-v5.png`](Diagrammes/classes-v5.png) | Multiplicités corrigées, calcul de la facture totale d'un client |
+
+Version finale :
+
+![Diagramme de cas d'utilisation, version 5](Diagrammes/cas-utilisation-v5.png)
+
+![Diagramme de classes, version 5](Diagrammes/classes-v5.png)
 
 ## Lancer l'application
 
