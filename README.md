@@ -98,3 +98,5 @@ Les maquettes décrivent les écrans prévus pour l'application, une situation p
 Projet de S2, IUT de Lannion, département Informatique, 2018-2019 (groupe G2.2).
 
 Équipe : Laureline Hénaff, Louis Gaubert, Valentin Helary, Yanis Buis, Robin Jauzelon.
+
+Évaluation finale : une soutenance orale le 18 juin 2019 et un rapport écrit en PDF, en trois parties (gestion de projet, conception, développement) qui commencent chacune par un paragraphe d'introduction.
