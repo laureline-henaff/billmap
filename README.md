@@ -124,7 +124,7 @@ mvn clean javafx:run
 
 ## Mises à jour des versions
 
-Dependabot vérifie chaque lundi les dépendances Maven (dont OpenJFX) et les actions GitHub, puis propose les mises à jour par pull request vers `develop`. La CI lance `mvn verify` avec Java 21 et la dernière version stable de Temurin sur les pull requests et chaque semaine. Une montée de version du JDK minimum demande une modification du `pom.xml` et de la matrice de CI.
+Dependabot vérifie chaque lundi les dépendances Maven (dont les correctifs d’OpenJFX 21 LTS) et les actions GitHub, puis propose les mises à jour par pull request vers `develop`. La CI lance `mvn verify` avec Java 21 et la dernière version stable de Temurin sur les pull requests et chaque semaine. Une montée de version du JDK minimum demande une modification du `pom.xml` et de la matrice de CI.
 
 ## Contexte
 
