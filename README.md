@@ -23,7 +23,15 @@ billmap est une application de bureau JavaFX qui sert à gérer le parc de panne
 
 ## Technologies
 
-- Java 21 et JavaFX 21 (OpenJFX)
+<!-- readme-sync:start -->
+
+| Tool | Version |
+| --- | --- |
+| Java (version minimale) | `21` |
+| JavaFX (OpenJFX) | `21.0.13.1` |
+
+<!-- readme-sync:end -->
+
 - Maven pour compiler et lancer l’application
 - Configuration historique IntelliJ IDEA et Eclipse pour Java 8 avec JavaFX
 
