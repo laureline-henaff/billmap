@@ -23,9 +23,9 @@ billmap est une application de bureau JavaFX qui sert à gérer le parc de panne
 
 ## Technologies
 
-- Java 8
-- JavaFX
-- Projet IntelliJ IDEA (fichiers Eclipse également fournis)
+- Java 21 et JavaFX 21 (OpenJFX)
+- Maven pour compiler et lancer l’application
+- Configuration historique IntelliJ IDEA et Eclipse pour Java 8 avec JavaFX
 
 ## Organisation du dépôt
 
@@ -109,9 +109,22 @@ L'équipe a fait le point sur l'avancement lors de trois réunions de suivi. Le 
 
 ## Lancer l'application
 
+Avec un JDK 21 et Maven, exécuter depuis la racine du dépôt :
+
+```sh
+cd billmap
+mvn clean javafx:run
+```
+
+### Lancement historique depuis l’IDE
+
 1. Ouvrir le dossier `billmap` dans IntelliJ IDEA (ou Eclipse).
 2. Utiliser un JDK 8 qui inclut JavaFX (Oracle JDK 8, par exemple).
 3. Exécuter la classe `main.Main`.
+
+## Mises à jour des versions
+
+Dependabot vérifie chaque lundi les dépendances Maven (dont OpenJFX) et les actions GitHub, puis propose les mises à jour par pull request vers `develop`. La CI lance `mvn verify` avec Java 21 et la dernière version stable de Temurin sur les pull requests et chaque semaine. Une montée de version du JDK minimum demande une modification du `pom.xml` et de la matrice de CI.
 
 ## Contexte
 
